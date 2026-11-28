@@ -21,4 +21,4 @@ ENTRY HEXは firmware/DAO_SS001_ENTRY-V1.00.hex を固定入力として使用�
 
 ## GitHub Releases
 
-配布用EXEとHEXはGitHub ReleasesのV1.00に登録します。ソースリポジトリにはビルド入力とアプリのソースを保存します。
+配布用EXEとHEXは[GitHub Releases V1.00](https://github.com/okapi2dx/DAO-Configurator/releases/tag/V1.00)からダウンロードできます。ソースリポジトリにはビルド入力とアプリのソースを保存しています。
