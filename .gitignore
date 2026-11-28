@@ -1,6 +1,7 @@
-__pycache__/
-.pytest_cache/
-build/
+/__pycache__/
+/.pytest_cache/
+/build/
+/release/
 *.py[cod]
 *.log
 app/**/node_modules/
@@ -9,4 +10,3 @@ app/**/dist/
 app/**/.svelte-kit/
 app/**/.vite/
 app/**/work/
-release/*.exe
