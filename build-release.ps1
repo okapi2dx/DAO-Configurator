@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 
 $root = $PSScriptRoot
-$firmwareInput = Join-Path $root 'release-inputs\DAO_SS001_ENTRY-V1.00.hex'
+$firmwareInput = Join-Path $root 'firmware\DAO_SS001_ENTRY-V1.00.hex'
 $avrdudeExecutable = Join-Path $root 'app\beef-tool\avrdude\avrdude.exe'
 $avrdudeConfig = Join-Path $root 'app\beef-tool\avrdude\avrdude.conf'
 $releaseDirectory = Join-Path $root 'release'
