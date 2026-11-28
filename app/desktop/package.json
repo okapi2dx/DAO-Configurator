@@ -1,0 +1,72 @@
+{
+  "name": "beef-board-desktop",
+  "version": "1.0.1",
+  "description": "Windows desktop configurator for DAO controllers",
+  "author": "Beef Board contributors",
+  "license": "GPL-3.0-only",
+  "main": "main.cjs",
+  "scripts": {
+    "build:ui": "npm --prefix ../beef-config run sync && node ../beef-config/build-desktop.mjs",
+    "start": "electron .",
+    "test": "node --test policy.test.cjs firmware.test.cjs native-flash.test.cjs ss001-updater.test.cjs ss001-firmware-reconnect.test.cjs update-check.test.cjs hid-chooser.test.cjs",
+    "dist": "npm run build:ui && electron-builder --win portable --x64",
+    "version:sync": "node ../scripts/sync-version.mjs",
+    "version:check": "node ../scripts/sync-version.mjs --check",
+    "predist": "npm run version:check"
+  },
+  "build": {
+    "appId": "io.github.hwxlr8.beefboard.desktop",
+    "productName": "Beef Board Configurator",
+    "asar": true,
+    "directories": {
+      "output": "../build"
+    },
+    "files": [
+      "main.cjs",
+      "policy.cjs",
+      "hid-chooser.cjs",
+      "native-flash.cjs",
+      "ss001-updater.cjs",
+      "ss001-deadzone.cjs",
+      "ss001-deadzone.ps1",
+      "update-check.cjs",
+      "preload.cjs",
+      "package.json",
+      "!*/**",
+      {
+        "to": "ui",
+        "from": "../beef-config/build"
+      },
+      {
+        "to": "LICENSE",
+        "from": "../LICENSE"
+      }
+    ],
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "DAO-Configurator-V1.01.exe",
+      "unpackDirName": false
+    },
+    "extraResources": [
+      {
+        "to": "avrdude",
+        "from": "../beef-tool/avrdude",
+        "filter": [
+          "avrdude.exe",
+          "avrdude.conf"
+        ]
+      }
+    ],
+    "asarUnpack": [
+      "ss001-deadzone.ps1"
+    ]
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "electron": "44.3.0",
+    "electron-builder": "26.15.3"
+  }
+}

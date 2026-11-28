@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+build/
+*.py[cod]
+*.log
+app/**/node_modules/
+app/**/build/
+app/**/dist/
+app/**/.svelte-kit/
+app/**/.vite/
+app/**/work/
+release/*.exe
