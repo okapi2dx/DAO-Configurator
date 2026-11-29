@@ -1,0 +1,6136 @@
+; Conservative reachable standard-8051 listing. OP_xx labels are undecoded mnemonics, not unknown lengths.
+0000: 02 37 05  LJMP -> 3705
+0003: 02 0d 23  LJMP -> 0D23
+0006: 53 d1 7f  ANL direct D1,#7F
+0009: 22        RET
+000A: 22        RET
+000B: 02 2c 82  LJMP -> 2C82
+000E: 53 d2 f7  ANL direct D2,#F7
+0011: 22        RET
+0012: 22        RET
+0013: 02 19 a8  LJMP -> 19A8
+0016: 53 d2 ef  ANL direct D2,#EF
+0019: 22        RET
+001B: 02 35 b7  LJMP -> 35B7
+001E: e5 4d     MOV A,direct 4D
+0020: 54 fe     OP_54
+0022: 70 12     JNZ -> 0036
+0024: e5 4d     MOV A,direct 4D
+0026: 13        OP_13
+0027: 92 02     OP_92
+0029: 50 03     JNC -> 002E
+002B: 12 34 e8  LCALL -> 34E8
+002E: c2 03     CLR bit 03
+0030: 12 35 21  LCALL -> 3521
+0033: e4        OP_E4
+0034: f5 1a     MOV direct 1A,A
+0036: e5 4e     MOV A,direct 4E
+0038: 54 03     OP_54
+003A: 30 e1 04  JNB -> 0041
+003D: a2 e0     OP_A2
+003F: 92 05     OP_92
+0041: 22        RET
+0043: 02 24 49  LJMP -> 2449
+0799: 78 7f     OP_78
+079B: e6        OP_E6
+079C: 70 53     JNZ -> 07F1
+079E: 53 2c 7f  ANL direct 2C,#7F
+07A1: f5 38     MOV direct 38,A
+07A3: 78 75     OP_78
+07A5: f6        OP_F6
+07A6: 78 69     OP_78
+07A8: e6        OP_E6
+07A9: 54 fe     OP_54
+07AB: f6        OP_F6
+07AC: 78 92     OP_78
+07AE: e6        OP_E6
+07AF: 54 fe     OP_54
+07B1: f6        OP_F6
+07B2: 20 a5 3f  JB -> 07F4
+07B5: 7f 0a     OP_7F
+07B7: 12 37 11  LCALL -> 3711
+07BA: 20 a5 37  JB -> 07F4
+07BD: 78 69     OP_78
+07BF: e6        OP_E6
+07C0: 44 01     OP_44
+07C2: f6        OP_F6
+07C3: 43 2c 80  ORL direct 2C,#80
+07C6: 75 38 ff  MOV direct 38,#FF
+07C9: 78 92     OP_78
+07CB: e6        OP_E6
+07CC: 44 01     OP_44
+07CE: f6        OP_F6
+07CF: 78 85     OP_78
+07D1: e6        OP_E6
+07D2: ff        OP_FF
+07D3: 60 03     JZ -> 07D8
+07D5: b4 02 06  CJNE -> 07DE
+07D8: 78 75     OP_78
+07DA: 76 1d     OP_76
+07DC: 80 0d     SJMP -> 07EB
+07DE: ef        OP_EF
+07DF: 64 01     OP_64
+07E1: 60 04     JZ -> 07E7
+07E3: ef        OP_EF
+07E4: b4 03 04  CJNE -> 07EB
+07E7: 78 75     OP_78
+07E9: 76 05     OP_76
+07EB: 78 7f     OP_78
+07ED: 76 0a     OP_76
+07EF: 80 03     SJMP -> 07F4
+07F1: 78 7f     OP_78
+07F3: 16        OP_16
+07F4: 78 7a     OP_78
+07F6: e6        OP_E6
+07F7: 60 03     JZ -> 07FC
+07F9: 02 08 79  LJMP -> 0879
+07FC: 78 83     OP_78
+07FE: e6        OP_E6
+07FF: 54 fe     OP_54
+0801: f6        OP_F6
+0802: 78 69     OP_78
+0804: e6        OP_E6
+0805: 54 fd     OP_54
+0807: f6        OP_F6
+0808: 20 44 03  JB -> 080E
+080B: 30 32 08  JNB -> 0816
+080E: 53 2c fb  ANL direct 2C,#FB
+0811: e4        OP_E4
+0812: f5 39     MOV direct 39,A
+0814: 80 06     SJMP -> 081C
+0816: 53 2c fe  ANL direct 2C,#FE
+0819: 75 3b 00  MOV direct 3B,#00
+081C: e4        OP_E4
+081D: 78 71     OP_78
+081F: f6        OP_F6
+0820: 78 92     OP_78
+0822: e6        OP_E6
+0823: 54 fd     OP_54
+0825: f6        OP_F6
+0826: 20 a7 53  JB -> 087C
+0829: 7f 0a     OP_7F
+082B: 12 37 11  LCALL -> 3711
+082E: 20 a7 4b  JB -> 087C
+0831: 78 83     OP_78
+0833: e6        OP_E6
+0834: 44 01     OP_44
+0836: f6        OP_F6
+0837: 78 69     OP_78
+0839: e6        OP_E6
+083A: 44 02     OP_44
+083C: f6        OP_F6
+083D: 78 92     OP_78
+083F: e6        OP_E6
+0840: 44 02     OP_44
+0842: f6        OP_F6
+0843: 20 44 03  JB -> 0849
+0846: 30 32 08  JNB -> 0851
+0849: 43 2c 04  ORL direct 2C,#04
+084C: 75 39 ff  MOV direct 39,#FF
+084F: 80 22     SJMP -> 0873
+0851: 43 2c 01  ORL direct 2C,#01
+0854: 75 3b ff  MOV direct 3B,#FF
+0857: 78 85     OP_78
+0859: e6        OP_E6
+085A: ff        OP_FF
+085B: 60 03     JZ -> 0860
+085D: b4 02 06  CJNE -> 0866
+0860: 78 71     OP_78
+0862: 76 16     OP_76
+0864: 80 0d     SJMP -> 0873
+0866: ef        OP_EF
+0867: 64 01     OP_64
+0869: 60 04     JZ -> 086F
+086B: ef        OP_EF
+086C: b4 03 04  CJNE -> 0873
+086F: 78 71     OP_78
+0871: 76 0b     OP_76
+0873: 78 7a     OP_78
+0875: 76 0a     OP_76
+0877: 80 03     SJMP -> 087C
+0879: 78 7a     OP_78
+087B: 16        OP_16
+087C: 78 7e     OP_78
+087E: e6        OP_E6
+087F: 70 53     JNZ -> 08D4
+0881: 53 2c bf  ANL direct 2C,#BF
+0884: f5 37     MOV direct 37,A
+0886: 78 74     OP_78
+0888: f6        OP_F6
+0889: 78 69     OP_78
+088B: e6        OP_E6
+088C: 54 fb     OP_54
+088E: f6        OP_F6
+088F: 78 92     OP_78
+0891: e6        OP_E6
+0892: 54 fb     OP_54
+0894: f6        OP_F6
+0895: 20 a4 3f  JB -> 08D7
+0898: 7f 0a     OP_7F
+089A: 12 37 11  LCALL -> 3711
+089D: 20 a4 37  JB -> 08D7
+08A0: 78 69     OP_78
+08A2: e6        OP_E6
+08A3: 44 04     OP_44
+08A5: f6        OP_F6
+08A6: 43 2c 40  ORL direct 2C,#40
+08A9: 75 37 ff  MOV direct 37,#FF
+08AC: 78 92     OP_78
+08AE: e6        OP_E6
+08AF: 44 04     OP_44
+08B1: f6        OP_F6
+08B2: 78 85     OP_78
+08B4: e6        OP_E6
+08B5: ff        OP_FF
+08B6: 60 03     JZ -> 08BB
+08B8: b4 02 06  CJNE -> 08C1
+08BB: 78 74     OP_78
+08BD: 76 1b     OP_76
+08BF: 80 0d     SJMP -> 08CE
+08C1: ef        OP_EF
+08C2: 64 01     OP_64
+08C4: 60 04     JZ -> 08CA
+08C6: ef        OP_EF
+08C7: b4 03 04  CJNE -> 08CE
+08CA: 78 74     OP_78
+08CC: 76 11     OP_76
+08CE: 78 7e     OP_78
+08D0: 76 0a     OP_76
+08D2: 80 03     SJMP -> 08D7
+08D4: 78 7e     OP_78
+08D6: 16        OP_16
+08D7: 78 7c     OP_78
+08D9: e6        OP_E6
+08DA: 60 03     JZ -> 08DF
+08DC: 02 09 5c  LJMP -> 095C
+08DF: 78 83     OP_78
+08E1: e6        OP_E6
+08E2: 54 fd     OP_54
+08E4: f6        OP_F6
+08E5: 78 69     OP_78
+08E7: e6        OP_E6
+08E8: 54 f7     OP_54
+08EA: f6        OP_F6
+08EB: 20 44 03  JB -> 08F1
+08EE: 30 32 08  JNB -> 08F9
+08F1: 53 2c f7  ANL direct 2C,#F7
+08F4: e4        OP_E4
+08F5: f5 3a     MOV direct 3A,A
+08F7: 80 06     SJMP -> 08FF
+08F9: 53 2c fd  ANL direct 2C,#FD
+08FC: 75 3c 00  MOV direct 3C,#00
+08FF: e4        OP_E4
+0900: 78 72     OP_78
+0902: f6        OP_F6
+0903: 78 92     OP_78
+0905: e6        OP_E6
+0906: 54 f7     OP_54
+0908: f6        OP_F6
+0909: 20 a0 53  JB -> 095F
+090C: 7f 0a     OP_7F
+090E: 12 37 11  LCALL -> 3711
+0911: 20 a0 4b  JB -> 095F
+0914: 78 83     OP_78
+0916: e6        OP_E6
+0917: 44 02     OP_44
+0919: f6        OP_F6
+091A: 78 69     OP_78
+091C: e6        OP_E6
+091D: 44 08     OP_44
+091F: f6        OP_F6
+0920: 78 92     OP_78
+0922: e6        OP_E6
+0923: 44 08     OP_44
+0925: f6        OP_F6
+0926: 20 44 03  JB -> 092C
+0929: 30 32 08  JNB -> 0934
+092C: 43 2c 08  ORL direct 2C,#08
+092F: 75 3a ff  MOV direct 3A,#FF
+0932: 80 22     SJMP -> 0956
+0934: 43 2c 02  ORL direct 2C,#02
+0937: 75 3c ff  MOV direct 3C,#FF
+093A: 78 85     OP_78
+093C: e6        OP_E6
+093D: ff        OP_FF
+093E: 60 03     JZ -> 0943
+0940: b4 02 06  CJNE -> 0949
+0943: 78 72     OP_78
+0945: 76 07     OP_76
+0947: 80 0d     SJMP -> 0956
+0949: ef        OP_EF
+094A: 64 01     OP_64
+094C: 60 04     JZ -> 0952
+094E: ef        OP_EF
+094F: b4 03 04  CJNE -> 0956
+0952: 78 72     OP_78
+0954: 76 0d     OP_76
+0956: 78 7c     OP_78
+0958: 76 0a     OP_76
+095A: 80 03     SJMP -> 095F
+095C: 78 7c     OP_78
+095E: 16        OP_16
+095F: 78 7d     OP_78
+0961: e6        OP_E6
+0962: 70 53     JNZ -> 09B7
+0964: 53 2c df  ANL direct 2C,#DF
+0967: f5 36     MOV direct 36,A
+0969: 78 73     OP_78
+096B: f6        OP_F6
+096C: 78 69     OP_78
+096E: e6        OP_E6
+096F: 54 ef     OP_54
+0971: f6        OP_F6
+0972: 78 92     OP_78
+0974: e6        OP_E6
+0975: 54 ef     OP_54
+0977: f6        OP_F6
+0978: 20 a2 3f  JB -> 09BA
+097B: 7f 0a     OP_7F
+097D: 12 37 11  LCALL -> 3711
+0980: 20 a2 2e  JB -> 09B1
+0983: 78 69     OP_78
+0985: e6        OP_E6
+0986: 44 10     OP_44
+0988: f6        OP_F6
+0989: 43 2c 20  ORL direct 2C,#20
+098C: 75 36 ff  MOV direct 36,#FF
+098F: 78 92     OP_78
+0991: e6        OP_E6
+0992: 44 10     OP_44
+0994: f6        OP_F6
+0995: 78 85     OP_78
+0997: e6        OP_E6
+0998: ff        OP_FF
+0999: 60 03     JZ -> 099E
+099B: b4 02 06  CJNE -> 09A4
+099E: 78 73     OP_78
+09A0: 76 06     OP_76
+09A2: 80 0d     SJMP -> 09B1
+09A4: ef        OP_EF
+09A5: 64 01     OP_64
+09A7: 60 04     JZ -> 09AD
+09A9: ef        OP_EF
+09AA: b4 03 04  CJNE -> 09B1
+09AD: 78 73     OP_78
+09AF: 76 10     OP_76
+09B1: 78 7d     OP_78
+09B3: 76 0a     OP_76
+09B5: 80 03     SJMP -> 09BA
+09B7: 78 7d     OP_78
+09B9: 16        OP_16
+09BA: 78 7b     OP_78
+09BC: e6        OP_E6
+09BD: 60 03     JZ -> 09C2
+09BF: 02 0a 3f  LJMP -> 0A3F
+09C2: 78 83     OP_78
+09C4: e6        OP_E6
+09C5: 54 fb     OP_54
+09C7: f6        OP_F6
+09C8: 78 69     OP_78
+09CA: e6        OP_E6
+09CB: 54 df     OP_54
+09CD: f6        OP_F6
+09CE: 20 44 03  JB -> 09D4
+09D1: 30 32 08  JNB -> 09DC
+09D4: 53 2c fe  ANL direct 2C,#FE
+09D7: e4        OP_E4
+09D8: f5 3b     MOV direct 3B,A
+09DA: 80 06     SJMP -> 09E2
+09DC: 53 2c fb  ANL direct 2C,#FB
+09DF: 75 39 00  MOV direct 39,#00
+09E2: e4        OP_E4
+09E3: 78 70     OP_78
+09E5: f6        OP_F6
+09E6: 78 92     OP_78
+09E8: e6        OP_E6
+09E9: 54 df     OP_54
+09EB: f6        OP_F6
+09EC: 20 a6 53  JB -> 0A42
+09EF: 7f 0a     OP_7F
+09F1: 12 37 11  LCALL -> 3711
+09F4: 20 a6 4b  JB -> 0A42
+09F7: 78 83     OP_78
+09F9: e6        OP_E6
+09FA: 44 04     OP_44
+09FC: f6        OP_F6
+09FD: 78 69     OP_78
+09FF: e6        OP_E6
+0A00: 44 20     OP_44
+0A02: f6        OP_F6
+0A03: 78 92     OP_78
+0A05: e6        OP_E6
+0A06: 44 20     OP_44
+0A08: f6        OP_F6
+0A09: 20 44 03  JB -> 0A0F
+0A0C: 30 32 08  JNB -> 0A17
+0A0F: 43 2c 01  ORL direct 2C,#01
+0A12: 75 3b ff  MOV direct 3B,#FF
+0A15: 80 22     SJMP -> 0A39
+0A17: 43 2c 04  ORL direct 2C,#04
+0A1A: 75 39 ff  MOV direct 39,#FF
+0A1D: 78 85     OP_78
+0A1F: e6        OP_E6
+0A20: ff        OP_FF
+0A21: 60 03     JZ -> 0A26
+0A23: b4 02 06  CJNE -> 0A2C
+0A26: 78 70     OP_78
+0A28: 76 09     OP_76
+0A2A: 80 0d     SJMP -> 0A39
+0A2C: ef        OP_EF
+0A2D: 64 01     OP_64
+0A2F: 60 04     JZ -> 0A35
+0A31: ef        OP_EF
+0A32: b4 03 04  CJNE -> 0A39
+0A35: 78 70     OP_78
+0A37: 76 0e     OP_76
+0A39: 78 7b     OP_78
+0A3B: 76 0a     OP_76
+0A3D: 80 03     SJMP -> 0A42
+0A3F: 78 7b     OP_78
+0A41: 16        OP_16
+0A42: 78 80     OP_78
+0A44: e6        OP_E6
+0A45: 70 53     JNZ -> 0A9A
+0A47: 53 2b 7f  ANL direct 2B,#7F
+0A4A: f5 32     MOV direct 32,A
+0A4C: 78 76     OP_78
+0A4E: f6        OP_F6
+0A4F: 78 69     OP_78
+0A51: e6        OP_E6
+0A52: 54 bf     OP_54
+0A54: f6        OP_F6
+0A55: 78 92     OP_78
+0A57: e6        OP_E6
+0A58: 54 bf     OP_54
+0A5A: f6        OP_F6
+0A5B: 20 c0 3f  JB -> 0A9D
+0A5E: 7f 0a     OP_7F
+0A60: 12 37 11  LCALL -> 3711
+0A63: 20 c0 37  JB -> 0A9D
+0A66: 78 69     OP_78
+0A68: e6        OP_E6
+0A69: 44 40     OP_44
+0A6B: f6        OP_F6
+0A6C: 43 2b 80  ORL direct 2B,#80
+0A6F: 75 32 ff  MOV direct 32,#FF
+0A72: 78 92     OP_78
+0A74: e6        OP_E6
+0A75: 44 40     OP_44
+0A77: f6        OP_F6
+0A78: 78 85     OP_78
+0A7A: e6        OP_E6
+0A7B: ff        OP_FF
+0A7C: 60 03     JZ -> 0A81
+0A7E: b4 02 06  CJNE -> 0A87
+0A81: 78 76     OP_78
+0A83: 76 19     OP_76
+0A85: 80 0d     SJMP -> 0A94
+0A87: ef        OP_EF
+0A88: 64 01     OP_64
+0A8A: 60 04     JZ -> 0A90
+0A8C: ef        OP_EF
+0A8D: b4 03 04  CJNE -> 0A94
+0A90: 78 76     OP_78
+0A92: 76 36     OP_76
+0A94: 78 80     OP_78
+0A96: 76 0a     OP_76
+0A98: 80 03     SJMP -> 0A9D
+0A9A: 78 80     OP_78
+0A9C: 16        OP_16
+0A9D: 78 83     OP_78
+0A9F: e6        OP_E6
+0AA0: 54 ef     OP_54
+0AA2: f6        OP_F6
+0AA3: 20 a3 0e  JB -> 0AB4
+0AA6: 7f 0a     OP_7F
+0AA8: 12 37 11  LCALL -> 3711
+0AAB: 20 a3 06  JB -> 0AB4
+0AAE: 78 83     OP_78
+0AB0: e6        OP_E6
+0AB1: 44 10     OP_44
+0AB3: f6        OP_F6
+0AB4: 78 82     OP_78
+0AB6: e6        OP_E6
+0AB7: 70 63     JNZ -> 0B1C
+0AB9: 53 2b fd  ANL direct 2B,#FD
+0ABC: 53 2b f7  ANL direct 2B,#F7
+0ABF: f5 35     MOV direct 35,A
+0AC1: 78 77     OP_78
+0AC3: f6        OP_F6
+0AC4: 78 93     OP_78
+0AC6: e6        OP_E6
+0AC7: 54 f9     OP_54
+0AC9: f6        OP_F6
+0ACA: 78 5e     OP_78
+0ACC: e6        OP_E6
+0ACD: ff        OP_FF
+0ACE: 70 08     JNZ -> 0AD8
+0AD0: 78 93     OP_78
+0AD2: e6        OP_E6
+0AD3: 54 fd     OP_54
+0AD5: f6        OP_F6
+0AD6: 80 0a     SJMP -> 0AE2
+0AD8: ef        OP_EF
+0AD9: b4 01 06  CJNE -> 0AE2
+0ADC: 78 93     OP_78
+0ADE: e6        OP_E6
+0ADF: 54 f7     OP_54
+0AE1: f6        OP_F6
+0AE2: 78 5e     OP_78
+0AE4: e6        OP_E6
+0AE5: ff        OP_FF
+0AE6: 70 08     JNZ -> 0AF0
+0AE8: 78 93     OP_78
+0AEA: e6        OP_E6
+0AEB: 54 f3     OP_54
+0AED: f6        OP_F6
+0AEE: 80 0a     SJMP -> 0AFA
+0AF0: ef        OP_EF
+0AF1: b4 01 06  CJNE -> 0AFA
+0AF4: 78 93     OP_78
+0AF6: e6        OP_E6
+0AF7: 54 fc     OP_54
+0AF9: f6        OP_F6
+0AFA: 78 5e     OP_78
+0AFC: e6        OP_E6
+0AFD: ff        OP_FF
+0AFE: 60 08     JZ -> 0B08
+0B00: 78 86     OP_78
+0B02: e6        OP_E6
+0B03: c3        OP_C3
+0B04: 94 01     OP_94
+0B06: 40 08     JC -> 0B10
+0B08: 78 93     OP_78
+0B0A: e6        OP_E6
+0B0B: 54 fd     OP_54
+0B0D: f6        OP_F6
+0B0E: 80 0f     SJMP -> 0B1F
+0B10: ef        OP_EF
+0B11: b4 01 0b  CJNE -> 0B1F
+0B14: 78 93     OP_78
+0B16: e6        OP_E6
+0B17: 54 f7     OP_54
+0B19: f6        OP_F6
+0B1A: 80 03     SJMP -> 0B1F
+0B1C: 78 82     OP_78
+0B1E: 16        OP_16
+0B1F: 20 20 03  JB -> 0B25
+0B22: 02 0c 5c  LJMP -> 0C5C
+0B25: 78 5e     OP_78
+0B27: e6        OP_E6
+0B28: b4 01 0a  CJNE -> 0B35
+0B2B: 78 86     OP_78
+0B2D: e6        OP_E6
+0B2E: 64 02     OP_64
+0B30: 60 03     JZ -> 0B35
+0B32: 02 0c 5c  LJMP -> 0C5C
+0B35: 20 1c 0f  JB -> 0B47
+0B38: 20 1f 0c  JB -> 0B47
+0B3B: 20 2e 09  JB -> 0B47
+0B3E: 20 1b 06  JB -> 0B47
+0B41: 20 1a 03  JB -> 0B47
+0B44: 02 0b de  LJMP -> 0BDE
+0B47: 78 6b     OP_78
+0B49: 08        OP_08
+0B4A: 06        OP_06
+0B4B: e6        OP_E6
+0B4C: 18        OP_18
+0B4D: 70 01     JNZ -> 0B50
+0B4F: 06        OP_06
+0B50: 86 06     OP_86
+0B52: d3        OP_D3
+0B53: 94 5e     OP_94
+0B55: ee        OP_EE
+0B56: 64 80     OP_64
+0B58: 94 81     OP_94
+0B5A: 50 03     JNC -> 0B5F
+0B5C: 02 0b de  LJMP -> 0BDE
+0B5F: 78 6b     OP_78
+0B61: 76 01     OP_76
+0B63: 08        OP_08
+0B64: 76 5e     OP_76
+0B66: 78 60     OP_78
+0B68: 76 14     OP_76
+0B6A: 78 82     OP_78
+0B6C: 76 32     OP_76
+0B6E: 30 1a 17  JNB -> 0B88
+0B71: 43 2b 02  ORL direct 2B,#02
+0B74: 43 2b 08  ORL direct 2B,#08
+0B77: 78 93     OP_78
+0B79: e6        OP_E6
+0B7A: 44 06     OP_44
+0B7C: f6        OP_F6
+0B7D: 78 85     OP_78
+0B7F: e6        OP_E6
+0B80: 60 45     JZ -> 0BC7
+0B82: 64 01     OP_64
+0B84: 70 45     JNZ -> 0BCB
+0B86: 80 3f     SJMP -> 0BC7
+0B88: 30 2e 18  JNB -> 0BA3
+0B8B: 43 2b 02  ORL direct 2B,#02
+0B8E: 78 93     OP_78
+0B90: e6        OP_E6
+0B91: 44 04     OP_44
+0B93: f6        OP_F6
+0B94: 78 85     OP_78
+0B96: e6        OP_E6
+0B97: 60 04     JZ -> 0B9D
+0B99: 64 01     OP_64
+0B9B: 70 2e     JNZ -> 0BCB
+0B9D: 78 77     OP_78
+0B9F: 76 2a     OP_76
+0BA1: 80 28     SJMP -> 0BCB
+0BA3: 30 1c 25  JNB -> 0BCB
+0BA6: 43 2b 08  ORL direct 2B,#08
+0BA9: 78 93     OP_78
+0BAB: e6        OP_E6
+0BAC: 44 02     OP_44
+0BAE: f6        OP_F6
+0BAF: 78 85     OP_78
+0BB1: e6        OP_E6
+0BB2: ff        OP_FF
+0BB3: 60 08     JZ -> 0BBD
+0BB5: 64 01     OP_64
+0BB7: 60 04     JZ -> 0BBD
+0BB9: ef        OP_EF
+0BBA: b4 02 06  CJNE -> 0BC3
+0BBD: 78 77     OP_78
+0BBF: 76 2b     OP_76
+0BC1: 80 08     SJMP -> 0BCB
+0BC3: ef        OP_EF
+0BC4: b4 03 04  CJNE -> 0BCB
+0BC7: 78 77     OP_78
+0BC9: 76 29     OP_76
+0BCB: 30 a3 10  JNB -> 0BDE
+0BCE: e4        OP_E4
+0BCF: 78 6b     OP_78
+0BD1: f6        OP_F6
+0BD2: 08        OP_08
+0BD3: f6        OP_F6
+0BD4: c2 1a     CLR bit 1A
+0BD6: c2 1b     CLR bit 1B
+0BD8: c2 2e     CLR bit 2E
+0BDA: c2 1f     CLR bit 1F
+0BDC: c2 1c     CLR bit 1C
+0BDE: 78 81     OP_78
+0BE0: e6        OP_E6
+0BE1: 70 74     JNZ -> 0C57
+0BE3: 30 1b 0d  JNB -> 0BF3
+0BE6: 30 a3 03  JNB -> 0BEC
+0BE9: 02 0c a6  LJMP -> 0CA6
+0BEC: d2 1a     SETB bit 1A
+0BEE: 76 0a     OP_76
+0BF0: 02 0c a6  LJMP -> 0CA6
+0BF3: 30 2e 0b  JNB -> 0C01
+0BF6: 20 a3 03  JB -> 0BFC
+0BF9: 02 0c a6  LJMP -> 0CA6
+0BFC: d2 1b     SETB bit 1B
+0BFE: 02 0c a6  LJMP -> 0CA6
+0C01: 30 1f 0a  JNB -> 0C0E
+0C04: 30 a3 03  JNB -> 0C0A
+0C07: 02 0c a6  LJMP -> 0CA6
+0C0A: d2 2e     SETB bit 2E
+0C0C: 80 43     SJMP -> 0C51
+0C0E: 30 1c 0b  JNB -> 0C1C
+0C11: 20 a3 03  JB -> 0C17
+0C14: 02 0c a6  LJMP -> 0CA6
+0C17: d2 1f     SETB bit 1F
+0C19: 02 0c a6  LJMP -> 0CA6
+0C1C: 30 a3 03  JNB -> 0C22
+0C1F: 02 0c a6  LJMP -> 0CA6
+0C22: 7f 01     OP_7F
+0C24: 12 37 11  LCALL -> 3711
+0C27: 20 a3 7c  JB -> 0CA6
+0C2A: 78 86     OP_78
+0C2C: e6        OP_E6
+0C2D: ff        OP_FF
+0C2E: b4 02 04  CJNE -> 0C35
+0C31: d2 1c     SETB bit 1C
+0C33: 80 1c     SJMP -> 0C51
+0C35: 78 5e     OP_78
+0C37: e6        OP_E6
+0C38: b4 01 08  CJNE -> 0C43
+0C3B: 78 93     OP_78
+0C3D: e6        OP_E6
+0C3E: 44 08     OP_44
+0C40: f6        OP_F6
+0C41: 80 0e     SJMP -> 0C51
+0C43: ef        OP_EF
+0C44: b4 01 08  CJNE -> 0C4F
+0C47: 78 93     OP_78
+0C49: e6        OP_E6
+0C4A: 44 02     OP_44
+0C4C: f6        OP_F6
+0C4D: 80 02     SJMP -> 0C51
+0C4F: d2 1c     SETB bit 1C
+0C51: 78 81     OP_78
+0C53: 76 0a     OP_76
+0C55: 80 4f     SJMP -> 0CA6
+0C57: 78 81     OP_78
+0C59: 16        OP_16
+0C5A: 80 4a     SJMP -> 0CA6
+0C5C: 20 a3 47  JB -> 0CA6
+0C5F: 7f 01     OP_7F
+0C61: 12 37 11  LCALL -> 3711
+0C64: 20 a3 3f  JB -> 0CA6
+0C67: 43 2b 08  ORL direct 2B,#08
+0C6A: 78 5e     OP_78
+0C6C: e6        OP_E6
+0C6D: ff        OP_FF
+0C6E: 60 08     JZ -> 0C78
+0C70: 78 86     OP_78
+0C72: e6        OP_E6
+0C73: c3        OP_C3
+0C74: 94 01     OP_94
+0C76: 40 08     JC -> 0C80
+0C78: 78 93     OP_78
+0C7A: e6        OP_E6
+0C7B: 44 02     OP_44
+0C7D: f6        OP_F6
+0C7E: 80 0a     SJMP -> 0C8A
+0C80: ef        OP_EF
+0C81: b4 01 06  CJNE -> 0C8A
+0C84: 78 93     OP_78
+0C86: e6        OP_E6
+0C87: 44 08     OP_44
+0C89: f6        OP_F6
+0C8A: 78 85     OP_78
+0C8C: e6        OP_E6
+0C8D: ff        OP_FF
+0C8E: 60 08     JZ -> 0C98
+0C90: 64 01     OP_64
+0C92: 60 04     JZ -> 0C98
+0C94: ef        OP_EF
+0C95: b4 02 06  CJNE -> 0C9E
+0C98: 78 77     OP_78
+0C9A: 76 2b     OP_76
+0C9C: 80 08     SJMP -> 0CA6
+0C9E: ef        OP_EF
+0C9F: b4 03 04  CJNE -> 0CA6
+0CA2: 78 77     OP_78
+0CA4: 76 29     OP_76
+0CA6: 53 2b fe  ANL direct 2B,#FE
+0CA9: 78 83     OP_78
+0CAB: e6        OP_E6
+0CAC: 54 7f     OP_54
+0CAE: f6        OP_F6
+0CAF: e4        OP_E4
+0CB0: 78 78     OP_78
+0CB2: f6        OP_F6
+0CB3: 78 5e     OP_78
+0CB5: e6        OP_E6
+0CB6: ff        OP_FF
+0CB7: 60 08     JZ -> 0CC1
+0CB9: 78 86     OP_78
+0CBB: e6        OP_E6
+0CBC: c3        OP_C3
+0CBD: 94 01     OP_94
+0CBF: 40 08     JC -> 0CC9
+0CC1: 78 93     OP_78
+0CC3: e6        OP_E6
+0CC4: 54 fe     OP_54
+0CC6: f6        OP_F6
+0CC7: 80 0a     SJMP -> 0CD3
+0CC9: ef        OP_EF
+0CCA: b4 01 06  CJNE -> 0CD3
+0CCD: 78 93     OP_78
+0CCF: e6        OP_E6
+0CD0: 54 fb     OP_54
+0CD2: f6        OP_F6
+0CD3: 20 a1 4c  JB -> 0D22
+0CD6: 7f 0a     OP_7F
+0CD8: 12 37 11  LCALL -> 3711
+0CDB: 20 a1 44  JB -> 0D22
+0CDE: 43 2b 01  ORL direct 2B,#01
+0CE1: 78 83     OP_78
+0CE3: e6        OP_E6
+0CE4: 44 80     OP_44
+0CE6: f6        OP_F6
+0CE7: 78 5e     OP_78
+0CE9: e6        OP_E6
+0CEA: ff        OP_FF
+0CEB: 60 08     JZ -> 0CF5
+0CED: 78 86     OP_78
+0CEF: e6        OP_E6
+0CF0: c3        OP_C3
+0CF1: 94 01     OP_94
+0CF3: 40 08     JC -> 0CFD
+0CF5: 78 93     OP_78
+0CF7: e6        OP_E6
+0CF8: 44 01     OP_44
+0CFA: f6        OP_F6
+0CFB: 80 0a     SJMP -> 0D07
+0CFD: ef        OP_EF
+0CFE: b4 01 06  CJNE -> 0D07
+0D01: 78 93     OP_78
+0D03: e6        OP_E6
+0D04: 44 04     OP_44
+0D06: f6        OP_F6
+0D07: 78 85     OP_78
+0D09: e6        OP_E6
+0D0A: ff        OP_FF
+0D0B: 60 08     JZ -> 0D15
+0D0D: 64 01     OP_64
+0D0F: 60 04     JZ -> 0D15
+0D11: ef        OP_EF
+0D12: b4 02 05  CJNE -> 0D1A
+0D15: 78 78     OP_78
+0D17: 76 28     OP_76
+0D19: 22        RET
+0D1A: ef        OP_EF
+0D1B: b4 03 04  CJNE -> 0D22
+0D1E: 78 78     OP_78
+0D20: 76 2a     OP_76
+0D22: 22        RET
+0D23: c0 e0     OP_C0
+0D25: c0 83     OP_C0
+0D27: c0 82     OP_C0
+0D29: c0 d0     OP_C0
+0D2B: 75 d0 08  MOV direct D0,#08
+0D2E: 74 fe     OP_74
+0D30: 52 91     OP_52
+0D32: d2 80     SETB bit 80
+0D34: 7f ff     OP_7F
+0D36: 12 35 88  LCALL -> 3588
+0D39: 40 03     JC -> 0D3E
+0D3B: 02 11 b5  LJMP -> 11B5
+0D3E: f5 4a     MOV direct 4A,A
+0D40: 64 01     OP_64
+0D42: 60 03     JZ -> 0D47
+0D44: 02 11 b5  LJMP -> 11B5
+0D47: e5 1d     MOV A,direct 1D
+0D49: 04        OP_04
+0D4A: c3        OP_C3
+0D4B: 13        OP_13
+0D4C: ff        OP_FF
+0D4D: 74 f0     OP_74
+0D4F: 20 01 07  JB -> 0D59
+0D52: 74 70     OP_74
+0D54: 20 02 02  JB -> 0D59
+0D57: 74 40     OP_74
+0D59: 4f        OP_4F
+0D5A: ff        OP_FF
+0D5B: 12 36 5a  LCALL -> 365A
+0D5E: 40 03     JC -> 0D63
+0D60: 02 11 b5  LJMP -> 11B5
+0D63: f5 4b     MOV direct 4B,A
+0D65: 54 f0     OP_54
+0D67: 64 40     OP_64
+0D69: 60 03     JZ -> 0D6E
+0D6B: 02 11 b5  LJMP -> 11B5
+0D6E: 20 01 0f  JB -> 0D80
+0D71: e5 4b     MOV A,direct 4B
+0D73: 64 42     OP_64
+0D75: 60 09     JZ -> 0D80
+0D77: e5 4b     MOV A,direct 4B
+0D79: 64 43     OP_64
+0D7B: 60 03     JZ -> 0D80
+0D7D: 02 11 b5  LJMP -> 11B5
+0D80: 7f 5a     OP_7F
+0D82: 30 06 02  JNB -> 0D87
+0D85: 7f 00     OP_7F
+0D87: 12 36 5a  LCALL -> 365A
+0D8A: 40 03     JC -> 0D8F
+0D8C: 02 11 b5  LJMP -> 11B5
+0D8F: f5 4c     MOV direct 4C,A
+0D91: 60 0c     JZ -> 0D9F
+0D93: 30 00 09  JNB -> 0D9F
+0D96: e5 4b     MOV A,direct 4B
+0D98: 64 42     OP_64
+0D9A: 60 03     JZ -> 0D9F
+0D9C: 02 11 b5  LJMP -> 11B5
+0D9F: 90 0d aa  MOV DPTR,#0DAA
+0DA2: e5 4b     MOV A,direct 4B
+0DA4: 54 0f     OP_54
+0DA6: f8        OP_F8
+0DA7: 28        OP_28
+0DA8: 28        OP_28
+0DA9: 73        JMP @A+DPTR
+0DAA: 02 0d da  LJMP -> 0DDA
+0DAD: 02 0e 1b  LJMP -> 0E1B
+0DB0: 02 0e 6b  LJMP -> 0E6B
+0DB3: 02 0e 93  LJMP -> 0E93
+0DB6: 02 0e bf  LJMP -> 0EBF
+0DB9: 02 0e d7  LJMP -> 0ED7
+0DBC: 02 0f 18  LJMP -> 0F18
+0DBF: 02 0f 81  LJMP -> 0F81
+0DC2: 02 0f c9  LJMP -> 0FC9
+0DC5: 02 10 1c  LJMP -> 101C
+0DC8: 02 10 34  LJMP -> 1034
+0DCB: 02 10 7f  LJMP -> 107F
+0DCE: 02 10 91  LJMP -> 1091
+0DD1: 02 10 d8  LJMP -> 10D8
+0DD4: 02 10 f7  LJMP -> 10F7
+0DD7: 02 11 55  LJMP -> 1155
+0DDA: e4        OP_E4
+0DDB: ff        OP_FF
+0DDC: 12 36 5a  LCALL -> 365A
+0DDF: 50 37     JNC -> 0E18
+0DE1: f5 4d     MOV direct 4D,A
+0DE3: e4        OP_E4
+0DE4: ff        OP_FF
+0DE5: 12 36 5a  LCALL -> 365A
+0DE8: 50 2e     JNC -> 0E18
+0DEA: f5 4e     MOV direct 4E,A
+0DEC: 12 34 8b  LCALL -> 348B
+0DEF: 12 36 5a  LCALL -> 365A
+0DF2: 50 24     JNC -> 0E18
+0DF4: f5 4f     MOV direct 4F,A
+0DF6: 12 34 6a  LCALL -> 346A
+0DF9: e4        OP_E4
+0DFA: ff        OP_FF
+0DFB: 12 36 5a  LCALL -> 365A
+0DFE: 50 18     JNC -> 0E18
+0E00: f5 50     MOV direct 50,A
+0E02: e4        OP_E4
+0E03: ff        OP_FF
+0E04: 12 36 5a  LCALL -> 365A
+0E07: 50 0f     JNC -> 0E18
+0E09: f5 51     MOV direct 51,A
+0E0B: 12 34 ca  LCALL -> 34CA
+0E0E: 12 36 5a  LCALL -> 365A
+0E11: 50 05     JNC -> 0E18
+0E13: f5 52     MOV direct 52,A
+0E15: 02 11 b0  LJMP -> 11B0
+0E18: 02 11 b5  LJMP -> 11B5
+0E1B: 7f 00     OP_7F
+0E1D: 30 02 02  JNB -> 0E22
+0E20: 7f ff     OP_7F
+0E22: 12 36 5a  LCALL -> 365A
+0E25: 50 41     JNC -> 0E68
+0E27: f5 4d     MOV direct 4D,A
+0E29: 7f 00     OP_7F
+0E2B: 30 02 02  JNB -> 0E30
+0E2E: 7f ff     OP_7F
+0E30: 12 36 5a  LCALL -> 365A
+0E33: 50 33     JNC -> 0E68
+0E35: f5 4e     MOV direct 4E,A
+0E37: 7f 00     OP_7F
+0E39: 30 02 02  JNB -> 0E3E
+0E3C: 7f 03     OP_7F
+0E3E: 12 36 5a  LCALL -> 365A
+0E41: 50 25     JNC -> 0E68
+0E43: f5 4f     MOV direct 4F,A
+0E45: e4        OP_E4
+0E46: ff        OP_FF
+0E47: 12 36 5a  LCALL -> 365A
+0E4A: 50 1c     JNC -> 0E68
+0E4C: f5 50     MOV direct 50,A
+0E4E: e4        OP_E4
+0E4F: ff        OP_FF
+0E50: 12 36 5a  LCALL -> 365A
+0E53: 50 13     JNC -> 0E68
+0E55: f5 51     MOV direct 51,A
+0E57: 7f 00     OP_7F
+0E59: 30 02 02  JNB -> 0E5E
+0E5C: 7f 5a     OP_7F
+0E5E: 12 36 5a  LCALL -> 365A
+0E61: 50 05     JNC -> 0E68
+0E63: f5 52     MOV direct 52,A
+0E65: 02 11 b0  LJMP -> 11B0
+0E68: 02 11 b5  LJMP -> 11B5
+0E6B: 90 83 20  MOV DPTR,#8320
+0E6E: 78 4d     OP_78
+0E70: 74 01     OP_74
+0E72: 55 1d     OP_55
+0E74: 25 1d     OP_25
+0E76: fd        OP_FD
+0E77: e0        MOVX A,@DPTR
+0E78: ff        OP_FF
+0E79: 12 36 5a  LCALL -> 365A
+0E7C: 40 03     JC -> 0E81
+0E7E: 02 11 b5  LJMP -> 11B5
+0E81: a3        OP_A3
+0E82: e8        OP_E8
+0E83: d3        OP_D3
+0E84: 94 52     OP_94
+0E86: 50 03     JNC -> 0E8B
+0E88: a6 a3     OP_A6
+0E8A: 08        OP_08
+0E8B: dd ea     DJNZ Rn -> 0E77
+0E8D: 12 31 51  LCALL -> 3151
+0E90: 02 11 b0  LJMP -> 11B0
+0E93: 75 4d ff  MOV direct 4D,#FF
+0E96: 78 4d     OP_78
+0E98: 90 83 20  MOV DPTR,#8320
+0E9B: 74 01     OP_74
+0E9D: 55 1d     OP_55
+0E9F: 25 1d     OP_25
+0EA1: fd        OP_FD
+0EA2: e0        MOVX A,@DPTR
+0EA3: 30 01 01  JNB -> 0EA7
+0EA6: e4        OP_E4
+0EA7: ff        OP_FF
+0EA8: 12 36 5a  LCALL -> 365A
+0EAB: 50 0c     JNC -> 0EB9
+0EAD: a3        OP_A3
+0EAE: e8        OP_E8
+0EAF: d3        OP_D3
+0EB0: 94 52     OP_94
+0EB2: 50 03     JNC -> 0EB7
+0EB4: a6 a3     OP_A6
+0EB6: 08        OP_08
+0EB7: dd e9     DJNZ Rn -> 0EA2
+0EB9: 12 36 48  LCALL -> 3648
+0EBC: 02 11 b0  LJMP -> 11B0
+0EBF: 78 4d     OP_78
+0EC1: 7d 06     OP_7D
+0EC3: e4        OP_E4
+0EC4: ff        OP_FF
+0EC5: 12 36 5a  LCALL -> 365A
+0EC8: 40 03     JC -> 0ECD
+0ECA: 02 11 b5  LJMP -> 11B5
+0ECD: f6        OP_F6
+0ECE: 08        OP_08
+0ECF: dd f2     DJNZ Rn -> 0EC3
+0ED1: 12 00 1e  LCALL -> 001E
+0ED4: 02 11 b0  LJMP -> 11B0
+0ED7: 7f 03     OP_7F
+0ED9: 12 36 5a  LCALL -> 365A
+0EDC: 50 37     JNC -> 0F15
+0EDE: f5 4d     MOV direct 4D,A
+0EE0: 7f 02     OP_7F
+0EE2: 12 36 5a  LCALL -> 365A
+0EE5: 50 2e     JNC -> 0F15
+0EE7: f5 4e     MOV direct 4E,A
+0EE9: 7f 00     OP_7F
+0EEB: 30 02 02  JNB -> 0EF0
+0EEE: 7f 01     OP_7F
+0EF0: 12 36 5a  LCALL -> 365A
+0EF3: 50 20     JNC -> 0F15
+0EF5: f5 4f     MOV direct 4F,A
+0EF7: 7f 02     OP_7F
+0EF9: 12 36 5a  LCALL -> 365A
+0EFC: 50 17     JNC -> 0F15
+0EFE: f5 50     MOV direct 50,A
+0F00: 7f 01     OP_7F
+0F02: 12 36 5a  LCALL -> 365A
+0F05: 50 0e     JNC -> 0F15
+0F07: f5 51     MOV direct 51,A
+0F09: e4        OP_E4
+0F0A: ff        OP_FF
+0F0B: 12 36 5a  LCALL -> 365A
+0F0E: 50 05     JNC -> 0F15
+0F10: f5 52     MOV direct 52,A
+0F12: 02 11 b0  LJMP -> 11B0
+0F15: 02 11 b5  LJMP -> 11B5
+0F18: e4        OP_E4
+0F19: ff        OP_FF
+0F1A: 12 36 5a  LCALL -> 365A
+0F1D: 50 5f     JNC -> 0F7E
+0F1F: f5 4d     MOV direct 4D,A
+0F21: e4        OP_E4
+0F22: ff        OP_FF
+0F23: 12 36 5a  LCALL -> 365A
+0F26: 50 56     JNC -> 0F7E
+0F28: f5 4e     MOV direct 4E,A
+0F2A: 7f 00     OP_7F
+0F2C: e5 4d     MOV A,direct 4D
+0F2E: 54 fe     OP_54
+0F30: 70 02     JNZ -> 0F34
+0F32: 7f 01     OP_7F
+0F34: 12 36 5a  LCALL -> 365A
+0F37: 50 45     JNC -> 0F7E
+0F39: f5 4f     MOV direct 4F,A
+0F3B: 7f 00     OP_7F
+0F3D: e5 4d     MOV A,direct 4D
+0F3F: 54 fe     OP_54
+0F41: 70 09     JNZ -> 0F4C
+0F43: 7f 01     OP_7F
+0F45: e5 4d     MOV A,direct 4D
+0F47: 20 e0 02  JB -> 0F4C
+0F4A: 7f 02     OP_7F
+0F4C: 12 36 5a  LCALL -> 365A
+0F4F: 50 2d     JNC -> 0F7E
+0F51: f5 50     MOV direct 50,A
+0F53: e5 4d     MOV A,direct 4D
+0F55: ff        OP_FF
+0F56: 54 fe     OP_54
+0F58: 60 02     JZ -> 0F5C
+0F5A: 7f 00     OP_7F
+0F5C: 12 36 5a  LCALL -> 365A
+0F5F: 50 1d     JNC -> 0F7E
+0F61: f5 51     MOV direct 51,A
+0F63: 7f 00     OP_7F
+0F65: e5 4d     MOV A,direct 4D
+0F67: 54 fe     OP_54
+0F69: 70 09     JNZ -> 0F74
+0F6B: 7f 14     OP_7F
+0F6D: e5 4d     MOV A,direct 4D
+0F6F: 20 e0 02  JB -> 0F74
+0F72: 7f 0a     OP_7F
+0F74: 12 36 5a  LCALL -> 365A
+0F77: 50 05     JNC -> 0F7E
+0F79: f5 52     MOV direct 52,A
+0F7B: 02 11 b0  LJMP -> 11B0
+0F7E: 02 11 b5  LJMP -> 11B5
+0F81: e4        OP_E4
+0F82: ff        OP_FF
+0F83: 12 36 5a  LCALL -> 365A
+0F86: 50 3e     JNC -> 0FC6
+0F88: f5 4d     MOV direct 4D,A
+0F8A: e4        OP_E4
+0F8B: ff        OP_FF
+0F8C: 12 36 5a  LCALL -> 365A
+0F8F: 50 35     JNC -> 0FC6
+0F91: f5 4e     MOV direct 4E,A
+0F93: 7f 00     OP_7F
+0F95: e5 4d     MOV A,direct 4D
+0F97: 70 02     JNZ -> 0F9B
+0F99: 7f 02     OP_7F
+0F9B: 12 36 5a  LCALL -> 365A
+0F9E: 50 26     JNC -> 0FC6
+0FA0: f5 4f     MOV direct 4F,A
+0FA2: e4        OP_E4
+0FA3: ff        OP_FF
+0FA4: 12 36 5a  LCALL -> 365A
+0FA7: 50 1d     JNC -> 0FC6
+0FA9: f5 50     MOV direct 50,A
+0FAB: 7f 00     OP_7F
+0FAD: e5 4d     MOV A,direct 4D
+0FAF: 70 02     JNZ -> 0FB3
+0FB1: 7f 01     OP_7F
+0FB3: 12 36 5a  LCALL -> 365A
+0FB6: 50 0e     JNC -> 0FC6
+0FB8: f5 51     MOV direct 51,A
+0FBA: e4        OP_E4
+0FBB: ff        OP_FF
+0FBC: 12 36 5a  LCALL -> 365A
+0FBF: 50 05     JNC -> 0FC6
+0FC1: f5 52     MOV direct 52,A
+0FC3: 02 11 b0  LJMP -> 11B0
+0FC6: 02 11 b5  LJMP -> 11B5
+0FC9: e4        OP_E4
+0FCA: ff        OP_FF
+0FCB: 12 36 5a  LCALL -> 365A
+0FCE: 50 49     JNC -> 1019
+0FD0: f5 4d     MOV direct 4D,A
+0FD2: e4        OP_E4
+0FD3: ff        OP_FF
+0FD4: 12 36 5a  LCALL -> 365A
+0FD7: 50 40     JNC -> 1019
+0FD9: f5 4e     MOV direct 4E,A
+0FDB: e4        OP_E4
+0FDC: ff        OP_FF
+0FDD: 12 36 5a  LCALL -> 365A
+0FE0: 50 37     JNC -> 1019
+0FE2: f5 4f     MOV direct 4F,A
+0FE4: e4        OP_E4
+0FE5: ff        OP_FF
+0FE6: 12 36 5a  LCALL -> 365A
+0FE9: 50 2e     JNC -> 1019
+0FEB: f5 50     MOV direct 50,A
+0FED: 7f 00     OP_7F
+0FEF: e5 4d     MOV A,direct 4D
+0FF1: 54 fe     OP_54
+0FF3: 70 02     JNZ -> 0FF7
+0FF5: 7f 01     OP_7F
+0FF7: 12 36 5a  LCALL -> 365A
+0FFA: 50 1d     JNC -> 1019
+0FFC: f5 51     MOV direct 51,A
+0FFE: 7f 00     OP_7F
+1000: e5 4d     MOV A,direct 4D
+1002: 54 fe     OP_54
+1004: 70 09     JNZ -> 100F
+1006: af 1b     OP_AF
+1008: e5 4d     MOV A,direct 4D
+100A: 20 e0 02  JB -> 100F
+100D: af 1c     OP_AF
+100F: 12 36 5a  LCALL -> 365A
+1012: 50 05     JNC -> 1019
+1014: f5 52     MOV direct 52,A
+1016: 02 11 b0  LJMP -> 11B0
+1019: 02 11 b5  LJMP -> 11B5
+101C: 78 4d     OP_78
+101E: 7d 06     OP_7D
+1020: e4        OP_E4
+1021: ff        OP_FF
+1022: 12 36 5a  LCALL -> 365A
+1025: 40 03     JC -> 102A
+1027: 02 11 b5  LJMP -> 11B5
+102A: f6        OP_F6
+102B: 08        OP_08
+102C: dd f2     DJNZ Rn -> 1020
+102E: 12 34 26  LCALL -> 3426
+1031: 02 11 b0  LJMP -> 11B0
+1034: e4        OP_E4
+1035: ff        OP_FF
+1036: 12 36 5a  LCALL -> 365A
+1039: 50 41     JNC -> 107C
+103B: f5 4d     MOV direct 4D,A
+103D: c2 03     CLR bit 03
+103F: e5 4d     MOV A,direct 4D
+1041: b4 01 02  CJNE -> 1046
+1044: d2 03     SETB bit 03
+1046: e4        OP_E4
+1047: ff        OP_FF
+1048: 12 36 5a  LCALL -> 365A
+104B: 50 2f     JNC -> 107C
+104D: f5 4e     MOV direct 4E,A
+104F: e4        OP_E4
+1050: ff        OP_FF
+1051: 12 36 5a  LCALL -> 365A
+1054: 50 26     JNC -> 107C
+1056: f5 4f     MOV direct 4F,A
+1058: e4        OP_E4
+1059: ff        OP_FF
+105A: 12 36 5a  LCALL -> 365A
+105D: 50 1d     JNC -> 107C
+105F: f5 50     MOV direct 50,A
+1061: e4        OP_E4
+1062: ff        OP_FF
+1063: 12 36 5a  LCALL -> 365A
+1066: 50 14     JNC -> 107C
+1068: f5 51     MOV direct 51,A
+106A: e4        OP_E4
+106B: ff        OP_FF
+106C: 12 36 5a  LCALL -> 365A
+106F: 50 0b     JNC -> 107C
+1071: f5 52     MOV direct 52,A
+1073: 85 1b 5b  MOV direct 5B,direct 1B
+1076: 85 1c 5c  MOV direct 5C,direct 1C
+1079: 02 11 b0  LJMP -> 11B0
+107C: 02 11 b5  LJMP -> 11B5
+107F: 78 4d     OP_78
+1081: 7d 06     OP_7D
+1083: e4        OP_E4
+1084: ff        OP_FF
+1085: 12 36 5a  LCALL -> 365A
+1088: 50 04     JNC -> 108E
+108A: f6        OP_F6
+108B: 08        OP_08
+108C: dd f5     DJNZ Rn -> 1083
+108E: 02 11 b0  LJMP -> 11B0
+1091: e4        OP_E4
+1092: ff        OP_FF
+1093: 12 36 5a  LCALL -> 365A
+1096: 50 3d     JNC -> 10D5
+1098: f5 4d     MOV direct 4D,A
+109A: e4        OP_E4
+109B: ff        OP_FF
+109C: 12 36 5a  LCALL -> 365A
+109F: 50 34     JNC -> 10D5
+10A1: f5 4e     MOV direct 4E,A
+10A3: e4        OP_E4
+10A4: ff        OP_FF
+10A5: 12 36 5a  LCALL -> 365A
+10A8: 50 2b     JNC -> 10D5
+10AA: f5 4f     MOV direct 4F,A
+10AC: 7f 04     OP_7F
+10AE: e5 4d     MOV A,direct 4D
+10B0: 60 07     JZ -> 10B9
+10B2: 7f 07     OP_7F
+10B4: 14        OP_14
+10B5: 60 02     JZ -> 10B9
+10B7: 7f 00     OP_7F
+10B9: 12 36 5a  LCALL -> 365A
+10BC: 50 17     JNC -> 10D5
+10BE: f5 50     MOV direct 50,A
+10C0: e4        OP_E4
+10C1: ff        OP_FF
+10C2: 12 36 5a  LCALL -> 365A
+10C5: 50 0e     JNC -> 10D5
+10C7: f5 51     MOV direct 51,A
+10C9: e4        OP_E4
+10CA: ff        OP_FF
+10CB: 12 36 5a  LCALL -> 365A
+10CE: 50 05     JNC -> 10D5
+10D0: f5 52     MOV direct 52,A
+10D2: 02 11 b0  LJMP -> 11B0
+10D5: 02 11 b5  LJMP -> 11B5
+10D8: 90 83 00  MOV DPTR,#8300
+10DB: 78 4d     OP_78
+10DD: 7d 06     OP_7D
+10DF: 00        OP_00
+10E0: e0        MOVX A,@DPTR
+10E1: ff        OP_FF
+10E2: 12 36 5a  LCALL -> 365A
+10E5: 40 03     JC -> 10EA
+10E7: 02 11 b5  LJMP -> 11B5
+10EA: f0        MOVX @DPTR,A
+10EB: f6        OP_F6
+10EC: 00        OP_00
+10ED: 08        OP_08
+10EE: a3        OP_A3
+10EF: dd ee     DJNZ Rn -> 10DF
+10F1: 12 35 e4  LCALL -> 35E4
+10F4: 02 11 b0  LJMP -> 11B0
+10F7: 90 83 08  MOV DPTR,#8308
+10FA: 00        OP_00
+10FB: 00        OP_00
+10FC: 00        OP_00
+10FD: e0        MOVX A,@DPTR
+10FE: ff        OP_FF
+10FF: 20 02 02  JB -> 1104
+1102: 7f 00     OP_7F
+1104: 12 36 5a  LCALL -> 365A
+1107: 50 49     JNC -> 1152
+1109: f5 4d     MOV direct 4D,A
+110B: a3        OP_A3
+110C: 00        OP_00
+110D: 00        OP_00
+110E: 00        OP_00
+110F: e0        MOVX A,@DPTR
+1110: ff        OP_FF
+1111: 20 02 02  JB -> 1116
+1114: 7f 00     OP_7F
+1116: 12 36 5a  LCALL -> 365A
+1119: 50 37     JNC -> 1152
+111B: f5 4e     MOV direct 4E,A
+111D: a3        OP_A3
+111E: 00        OP_00
+111F: 00        OP_00
+1120: 00        OP_00
+1121: e0        MOVX A,@DPTR
+1122: ff        OP_FF
+1123: 20 02 02  JB -> 1128
+1126: 7f 00     OP_7F
+1128: 12 36 5a  LCALL -> 365A
+112B: 50 25     JNC -> 1152
+112D: f5 4f     MOV direct 4F,A
+112F: e4        OP_E4
+1130: ff        OP_FF
+1131: 12 36 5a  LCALL -> 365A
+1134: 50 1c     JNC -> 1152
+1136: f5 50     MOV direct 50,A
+1138: e4        OP_E4
+1139: ff        OP_FF
+113A: 12 36 5a  LCALL -> 365A
+113D: 50 13     JNC -> 1152
+113F: f5 51     MOV direct 51,A
+1141: 7f 00     OP_7F
+1143: 30 02 02  JNB -> 1148
+1146: 7f 5a     OP_7F
+1148: 12 36 5a  LCALL -> 365A
+114B: 50 05     JNC -> 1152
+114D: f5 52     MOV direct 52,A
+114F: 02 11 b0  LJMP -> 11B0
+1152: 02 11 b5  LJMP -> 11B5
+1155: e4        OP_E4
+1156: ff        OP_FF
+1157: 12 36 5a  LCALL -> 365A
+115A: 50 52     JNC -> 11AE
+115C: f5 4d     MOV direct 4D,A
+115E: e4        OP_E4
+115F: ff        OP_FF
+1160: 12 36 5a  LCALL -> 365A
+1163: 50 49     JNC -> 11AE
+1165: f5 4e     MOV direct 4E,A
+1167: e4        OP_E4
+1168: ff        OP_FF
+1169: 12 36 5a  LCALL -> 365A
+116C: 50 40     JNC -> 11AE
+116E: f5 4f     MOV direct 4F,A
+1170: e4        OP_E4
+1171: ff        OP_FF
+1172: 12 36 5a  LCALL -> 365A
+1175: 50 37     JNC -> 11AE
+1177: f5 50     MOV direct 50,A
+1179: e4        OP_E4
+117A: ff        OP_FF
+117B: 12 36 5a  LCALL -> 365A
+117E: 50 2e     JNC -> 11AE
+1180: f5 51     MOV direct 51,A
+1182: 7f 00     OP_7F
+1184: 30 02 1e  JNB -> 11A5
+1187: 7f ff     OP_7F
+1189: 74 fc     OP_74
+118B: 55 4f     OP_55
+118D: 45 50     OP_45
+118F: 70 14     JNZ -> 11A5
+1191: e5 4d     MOV A,direct 4D
+1193: 45 4e     OP_45
+1195: 45 4f     OP_45
+1197: 60 0c     JZ -> 11A5
+1199: 7f 5a     OP_7F
+119B: 12 36 5a  LCALL -> 365A
+119E: 50 0e     JNC -> 11AE
+11A0: 12 36 6b  LCALL -> 366B
+11A3: 80 05     SJMP -> 11AA
+11A5: 12 36 5a  LCALL -> 365A
+11A8: 50 04     JNC -> 11AE
+11AA: f5 52     MOV direct 52,A
+11AC: 80 02     SJMP -> 11B0
+11AE: 80 05     SJMP -> 11B5
+11B0: e4        OP_E4
+11B1: f5 18     MOV direct 18,A
+11B3: f5 19     MOV direct 19,A
+11B5: d2 07     SETB bit 07
+11B7: 74 01     OP_74
+11B9: 42 91     OP_42
+11BB: d0 d0     OP_D0
+11BD: d0 82     OP_D0
+11BF: d0 83     OP_D0
+11C1: d0 e0     OP_D0
+11C3: 32        RETI
+11C4: e4        OP_E4
+11C5: f5 2c     MOV direct 2C,A
+11C7: f5 2b     MOV direct 2B,A
+11C9: f5 2c     MOV direct 2C,A
+11CB: 78 83     OP_78
+11CD: f6        OP_F6
+11CE: 78 69     OP_78
+11D0: f6        OP_F6
+11D1: f5 32     MOV direct 32,A
+11D3: f5 31     MOV direct 31,A
+11D5: f5 34     MOV direct 34,A
+11D7: f5 33     MOV direct 33,A
+11D9: f5 39     MOV direct 39,A
+11DB: f5 3a     MOV direct 3A,A
+11DD: f5 3c     MOV direct 3C,A
+11DF: f5 3b     MOV direct 3B,A
+11E1: f5 35     MOV direct 35,A
+11E3: f5 37     MOV direct 37,A
+11E5: f5 38     MOV direct 38,A
+11E7: f5 3f     MOV direct 3F,A
+11E9: 75 2f 80  MOV direct 2F,#80
+11EC: 75 30 80  MOV direct 30,#80
+11EF: 75 2d 80  MOV direct 2D,#80
+11F2: 75 2e 80  MOV direct 2E,#80
+11F5: 78 6f     OP_78
+11F7: f6        OP_F6
+11F8: 08        OP_08
+11F9: f6        OP_F6
+11FA: 08        OP_08
+11FB: f6        OP_F6
+11FC: 08        OP_08
+11FD: f6        OP_F6
+11FE: 08        OP_08
+11FF: f6        OP_F6
+1200: 08        OP_08
+1201: f6        OP_F6
+1202: 08        OP_08
+1203: f6        OP_F6
+1204: 08        OP_08
+1205: f6        OP_F6
+1206: 08        OP_08
+1207: f6        OP_F6
+1208: 08        OP_08
+1209: f6        OP_F6
+120A: 20 a5 40  JB -> 124D
+120D: 7f 01     OP_7F
+120F: 12 37 11  LCALL -> 3711
+1212: 20 a5 38  JB -> 124D
+1215: 78 69     OP_78
+1217: e6        OP_E6
+1218: 44 01     OP_44
+121A: f6        OP_F6
+121B: 78 97     OP_78
+121D: e6        OP_E6
+121E: 70 08     JNZ -> 1228
+1220: 43 2c 80  ORL direct 2C,#80
+1223: 75 38 ff  MOV direct 38,#FF
+1226: 80 09     SJMP -> 1231
+1228: 43 2b 80  ORL direct 2B,#80
+122B: 75 32 ff  MOV direct 32,#FF
+122E: e4        OP_E4
+122F: f5 2f     MOV direct 2F,A
+1231: 78 85     OP_78
+1233: e6        OP_E6
+1234: ff        OP_FF
+1235: 60 03     JZ -> 123A
+1237: b4 02 06  CJNE -> 1240
+123A: 78 75     OP_78
+123C: 76 1d     OP_76
+123E: 80 0d     SJMP -> 124D
+1240: ef        OP_EF
+1241: 64 01     OP_64
+1243: 60 04     JZ -> 1249
+1245: ef        OP_EF
+1246: b4 03 04  CJNE -> 124D
+1249: 78 75     OP_78
+124B: 76 05     OP_76
+124D: 20 a7 51  JB -> 12A1
+1250: 7f 01     OP_7F
+1252: 12 37 11  LCALL -> 3711
+1255: 20 a7 49  JB -> 12A1
+1258: 78 83     OP_78
+125A: e6        OP_E6
+125B: 44 01     OP_44
+125D: f6        OP_F6
+125E: 78 69     OP_78
+1260: e6        OP_E6
+1261: 44 02     OP_44
+1263: f6        OP_F6
+1264: 20 44 03  JB -> 126A
+1267: 30 32 15  JNB -> 127F
+126A: 78 97     OP_78
+126C: e6        OP_E6
+126D: 70 08     JNZ -> 1277
+126F: 43 2c 04  ORL direct 2C,#04
+1272: 75 39 ff  MOV direct 39,#FF
+1275: 80 2a     SJMP -> 12A1
+1277: 43 2b 10  ORL direct 2B,#10
+127A: 75 33 ff  MOV direct 33,#FF
+127D: 80 22     SJMP -> 12A1
+127F: 43 2c 01  ORL direct 2C,#01
+1282: 75 3b ff  MOV direct 3B,#FF
+1285: 78 85     OP_78
+1287: e6        OP_E6
+1288: ff        OP_FF
+1289: 60 03     JZ -> 128E
+128B: b4 02 06  CJNE -> 1294
+128E: 78 71     OP_78
+1290: 76 16     OP_76
+1292: 80 0d     SJMP -> 12A1
+1294: ef        OP_EF
+1295: 64 01     OP_64
+1297: 60 04     JZ -> 129D
+1299: ef        OP_EF
+129A: b4 03 04  CJNE -> 12A1
+129D: 78 71     OP_78
+129F: 76 0b     OP_76
+12A1: 20 a4 3d  JB -> 12E1
+12A4: 7f 01     OP_7F
+12A6: 12 37 11  LCALL -> 3711
+12A9: 20 a4 35  JB -> 12E1
+12AC: 78 69     OP_78
+12AE: e6        OP_E6
+12AF: 44 04     OP_44
+12B1: f6        OP_F6
+12B2: 78 97     OP_78
+12B4: e6        OP_E6
+12B5: 70 08     JNZ -> 12BF
+12B7: 43 2c 40  ORL direct 2C,#40
+12BA: 75 37 ff  MOV direct 37,#FF
+12BD: 80 06     SJMP -> 12C5
+12BF: 43 2b 20  ORL direct 2B,#20
+12C2: 75 31 ff  MOV direct 31,#FF
+12C5: 78 85     OP_78
+12C7: e6        OP_E6
+12C8: ff        OP_FF
+12C9: 60 03     JZ -> 12CE
+12CB: b4 02 06  CJNE -> 12D4
+12CE: 78 74     OP_78
+12D0: 76 1b     OP_76
+12D2: 80 0d     SJMP -> 12E1
+12D4: ef        OP_EF
+12D5: 64 01     OP_64
+12D7: 60 04     JZ -> 12DD
+12D9: ef        OP_EF
+12DA: b4 03 04  CJNE -> 12E1
+12DD: 78 74     OP_78
+12DF: 76 11     OP_76
+12E1: 20 a0 51  JB -> 1335
+12E4: 7f 01     OP_7F
+12E6: 12 37 11  LCALL -> 3711
+12E9: 20 a0 49  JB -> 1335
+12EC: 78 83     OP_78
+12EE: e6        OP_E6
+12EF: 44 02     OP_44
+12F1: f6        OP_F6
+12F2: 78 69     OP_78
+12F4: e6        OP_E6
+12F5: 44 08     OP_44
+12F7: f6        OP_F6
+12F8: 20 44 03  JB -> 12FE
+12FB: 30 32 15  JNB -> 1313
+12FE: 78 97     OP_78
+1300: e6        OP_E6
+1301: 70 08     JNZ -> 130B
+1303: 43 2c 08  ORL direct 2C,#08
+1306: 75 3a ff  MOV direct 3A,#FF
+1309: 80 2a     SJMP -> 1335
+130B: 43 2c 40  ORL direct 2C,#40
+130E: 75 37 ff  MOV direct 37,#FF
+1311: 80 22     SJMP -> 1335
+1313: 43 2c 02  ORL direct 2C,#02
+1316: 75 3c ff  MOV direct 3C,#FF
+1319: 78 85     OP_78
+131B: e6        OP_E6
+131C: ff        OP_FF
+131D: 60 03     JZ -> 1322
+131F: b4 02 06  CJNE -> 1328
+1322: 78 72     OP_78
+1324: 76 07     OP_76
+1326: 80 0d     SJMP -> 1335
+1328: ef        OP_EF
+1329: 64 01     OP_64
+132B: 60 04     JZ -> 1331
+132D: ef        OP_EF
+132E: b4 03 04  CJNE -> 1335
+1331: 78 72     OP_78
+1333: 76 0d     OP_76
+1335: 20 a2 3d  JB -> 1375
+1338: 7f 01     OP_7F
+133A: 12 37 11  LCALL -> 3711
+133D: 20 a2 35  JB -> 1375
+1340: 78 69     OP_78
+1342: e6        OP_E6
+1343: 44 10     OP_44
+1345: f6        OP_F6
+1346: 78 97     OP_78
+1348: e6        OP_E6
+1349: 70 08     JNZ -> 1353
+134B: 43 2c 20  ORL direct 2C,#20
+134E: 75 36 ff  MOV direct 36,#FF
+1351: 80 06     SJMP -> 1359
+1353: 43 2c 80  ORL direct 2C,#80
+1356: 75 38 ff  MOV direct 38,#FF
+1359: 78 85     OP_78
+135B: e6        OP_E6
+135C: ff        OP_FF
+135D: 60 03     JZ -> 1362
+135F: b4 02 06  CJNE -> 1368
+1362: 78 73     OP_78
+1364: 76 06     OP_76
+1366: 80 0d     SJMP -> 1375
+1368: ef        OP_EF
+1369: 64 01     OP_64
+136B: 60 04     JZ -> 1371
+136D: ef        OP_EF
+136E: b4 03 04  CJNE -> 1375
+1371: 78 73     OP_78
+1373: 76 10     OP_76
+1375: 20 a6 51  JB -> 13C9
+1378: 7f 01     OP_7F
+137A: 12 37 11  LCALL -> 3711
+137D: 20 a6 49  JB -> 13C9
+1380: 78 83     OP_78
+1382: e6        OP_E6
+1383: 44 04     OP_44
+1385: f6        OP_F6
+1386: 78 69     OP_78
+1388: e6        OP_E6
+1389: 44 20     OP_44
+138B: f6        OP_F6
+138C: 20 44 03  JB -> 1392
+138F: 30 32 15  JNB -> 13A7
+1392: 78 97     OP_78
+1394: e6        OP_E6
+1395: 70 08     JNZ -> 139F
+1397: 43 2c 01  ORL direct 2C,#01
+139A: 75 3b ff  MOV direct 3B,#FF
+139D: 80 2a     SJMP -> 13C9
+139F: 43 2c 10  ORL direct 2C,#10
+13A2: 75 35 ff  MOV direct 35,#FF
+13A5: 80 22     SJMP -> 13C9
+13A7: 43 2c 04  ORL direct 2C,#04
+13AA: 75 39 ff  MOV direct 39,#FF
+13AD: 78 85     OP_78
+13AF: e6        OP_E6
+13B0: ff        OP_FF
+13B1: 60 03     JZ -> 13B6
+13B3: b4 02 06  CJNE -> 13BC
+13B6: 78 70     OP_78
+13B8: 76 09     OP_76
+13BA: 80 0d     SJMP -> 13C9
+13BC: ef        OP_EF
+13BD: 64 01     OP_64
+13BF: 60 04     JZ -> 13C5
+13C1: ef        OP_EF
+13C2: b4 03 04  CJNE -> 13C9
+13C5: 78 70     OP_78
+13C7: 76 0e     OP_76
+13C9: 20 c0 3f  JB -> 140B
+13CC: 7f 01     OP_7F
+13CE: 12 37 11  LCALL -> 3711
+13D1: 20 c0 37  JB -> 140B
+13D4: 78 69     OP_78
+13D6: e6        OP_E6
+13D7: 44 40     OP_44
+13D9: f6        OP_F6
+13DA: 78 97     OP_78
+13DC: e6        OP_E6
+13DD: 70 0a     JNZ -> 13E9
+13DF: 43 2b 80  ORL direct 2B,#80
+13E2: 75 32 ff  MOV direct 32,#FF
+13E5: f5 2f     MOV direct 2F,A
+13E7: 80 06     SJMP -> 13EF
+13E9: 43 2c 20  ORL direct 2C,#20
+13EC: 75 36 ff  MOV direct 36,#FF
+13EF: 78 85     OP_78
+13F1: e6        OP_E6
+13F2: ff        OP_FF
+13F3: 60 03     JZ -> 13F8
+13F5: b4 02 06  CJNE -> 13FE
+13F8: 78 76     OP_78
+13FA: 76 19     OP_76
+13FC: 80 0d     SJMP -> 140B
+13FE: ef        OP_EF
+13FF: 64 01     OP_64
+1401: 60 04     JZ -> 1407
+1403: ef        OP_EF
+1404: b4 03 04  CJNE -> 140B
+1407: 78 76     OP_78
+1409: 76 36     OP_76
+140B: 20 c5 2a  JB -> 1438
+140E: 7f 01     OP_7F
+1410: 12 37 11  LCALL -> 3711
+1413: 20 c5 22  JB -> 1438
+1416: 43 2c 10  ORL direct 2C,#10
+1419: 75 35 ff  MOV direct 35,#FF
+141C: 78 85     OP_78
+141E: e6        OP_E6
+141F: ff        OP_FF
+1420: 60 03     JZ -> 1425
+1422: b4 02 06  CJNE -> 142B
+1425: 78 75     OP_78
+1427: 76 1d     OP_76
+1429: 80 0d     SJMP -> 1438
+142B: ef        OP_EF
+142C: 64 01     OP_64
+142E: 60 04     JZ -> 1434
+1430: ef        OP_EF
+1431: b4 03 04  CJNE -> 1438
+1434: 78 75     OP_78
+1436: 76 05     OP_76
+1438: 20 c4 2d  JB -> 1468
+143B: 7f 01     OP_7F
+143D: 12 37 11  LCALL -> 3711
+1440: 20 c4 25  JB -> 1468
+1443: 43 2b 20  ORL direct 2B,#20
+1446: e4        OP_E4
+1447: f5 32     MOV direct 32,A
+1449: 75 2f ff  MOV direct 2F,#FF
+144C: 78 85     OP_78
+144E: e6        OP_E6
+144F: ff        OP_FF
+1450: 60 03     JZ -> 1455
+1452: b4 02 06  CJNE -> 145B
+1455: 78 76     OP_78
+1457: 76 19     OP_76
+1459: 80 0d     SJMP -> 1468
+145B: ef        OP_EF
+145C: 64 01     OP_64
+145E: 60 04     JZ -> 1464
+1460: ef        OP_EF
+1461: b4 03 04  CJNE -> 1468
+1464: 78 76     OP_78
+1466: 76 36     OP_76
+1468: 20 a3 1b  JB -> 1486
+146B: 7f 01     OP_7F
+146D: 12 37 11  LCALL -> 3711
+1470: 20 a3 13  JB -> 1486
+1473: 78 97     OP_78
+1475: e6        OP_E6
+1476: 70 05     JNZ -> 147D
+1478: 43 2b 01  ORL direct 2B,#01
+147B: 80 03     SJMP -> 1480
+147D: 75 2e ff  MOV direct 2E,#FF
+1480: 78 83     OP_78
+1482: e6        OP_E6
+1483: 44 10     OP_44
+1485: f6        OP_F6
+1486: 20 a1 37  JB -> 14C0
+1489: 7f 01     OP_7F
+148B: 12 37 11  LCALL -> 3711
+148E: 20 a1 2f  JB -> 14C0
+1491: 78 97     OP_78
+1493: e6        OP_E6
+1494: 70 05     JNZ -> 149B
+1496: 43 2b 08  ORL direct 2B,#08
+1499: 80 03     SJMP -> 149E
+149B: 75 30 ff  MOV direct 30,#FF
+149E: 78 83     OP_78
+14A0: e6        OP_E6
+14A1: 44 80     OP_44
+14A3: f6        OP_F6
+14A4: 78 85     OP_78
+14A6: e6        OP_E6
+14A7: ff        OP_FF
+14A8: 60 08     JZ -> 14B2
+14AA: 64 01     OP_64
+14AC: 60 04     JZ -> 14B2
+14AE: ef        OP_EF
+14AF: b4 02 06  CJNE -> 14B8
+14B2: 78 78     OP_78
+14B4: 76 28     OP_76
+14B6: 80 08     SJMP -> 14C0
+14B8: ef        OP_EF
+14B9: b4 03 04  CJNE -> 14C0
+14BC: 78 78     OP_78
+14BE: 76 2a     OP_76
+14C0: 30 2c 3d  JNB -> 1500
+14C3: 75 29 01  MOV direct 29,#01
+14C6: d2 0a     SETB bit 0A
+14C8: e5 29     MOV A,direct 29
+14CA: 60 05     JZ -> 14D1
+14CC: f5 3f     MOV direct 3F,A
+14CE: e4        OP_E4
+14CF: f5 29     MOV direct 29,A
+14D1: 75 30 ff  MOV direct 30,#FF
+14D4: 75 34 ff  MOV direct 34,#FF
+14D7: 43 2b 40  ORL direct 2B,#40
+14DA: e4        OP_E4
+14DB: 78 6f     OP_78
+14DD: f6        OP_F6
+14DE: 78 85     OP_78
+14E0: e6        OP_E6
+14E1: 60 03     JZ -> 14E6
+14E3: b4 02 08  CJNE -> 14EE
+14E6: 78 6f     OP_78
+14E8: e6        OP_E6
+14E9: 44 01     OP_44
+14EB: f6        OP_F6
+14EC: 80 12     SJMP -> 1500
+14EE: 78 85     OP_78
+14F0: e6        OP_E6
+14F1: ff        OP_FF
+14F2: 64 01     OP_64
+14F4: 60 04     JZ -> 14FA
+14F6: ef        OP_EF
+14F7: b4 03 06  CJNE -> 1500
+14FA: 78 6f     OP_78
+14FC: e6        OP_E6
+14FD: 44 10     OP_44
+14FF: f6        OP_F6
+1500: 30 2a 3e  JNB -> 1541
+1503: 75 29 01  MOV direct 29,#01
+1506: d2 0a     SETB bit 0A
+1508: e5 29     MOV A,direct 29
+150A: 60 08     JZ -> 1514
+150C: f4        OP_F4
+150D: f5 3f     MOV direct 3F,A
+150F: 05 3f     OP_05
+1511: e4        OP_E4
+1512: f5 29     MOV direct 29,A
+1514: e4        OP_E4
+1515: f5 30     MOV direct 30,A
+1517: 75 33 ff  MOV direct 33,#FF
+151A: 43 2b 10  ORL direct 2B,#10
+151D: 78 6f     OP_78
+151F: f6        OP_F6
+1520: 78 85     OP_78
+1522: e6        OP_E6
+1523: 60 03     JZ -> 1528
+1525: b4 02 07  CJNE -> 152F
+1528: 78 6f     OP_78
+152A: e6        OP_E6
+152B: 44 02     OP_44
+152D: f6        OP_F6
+152E: 22        RET
+152F: 78 85     OP_78
+1531: e6        OP_E6
+1532: ff        OP_FF
+1533: 64 01     OP_64
+1535: 60 04     JZ -> 153B
+1537: ef        OP_EF
+1538: b4 03 06  CJNE -> 1541
+153B: 78 6f     OP_78
+153D: e6        OP_E6
+153E: 44 20     OP_44
+1540: f6        OP_F6
+1541: 22        RET
+1542: 78 83     OP_78
+1544: e6        OP_E6
+1545: 54 90     OP_54
+1547: 64 90     OP_64
+1549: 60 03     JZ -> 154E
+154B: 02 17 0b  LJMP -> 170B
+154E: 78 69     OP_78
+1550: e6        OP_E6
+1551: 30 e0 5f  JNB -> 15B3
+1554: 20 21 62  JB -> 15B9
+1557: 78 62     OP_78
+1559: e6        OP_E6
+155A: c3        OP_C3
+155B: 94 fa     OP_94
+155D: 50 03     JNC -> 1562
+155F: 06        OP_06
+1560: 80 57     SJMP -> 15B9
+1562: d2 21     SETB bit 21
+1564: 78 86     OP_78
+1566: 06        OP_06
+1567: e6        OP_E6
+1568: d3        OP_D3
+1569: 94 02     OP_94
+156B: 40 02     JC -> 156F
+156D: e4        OP_E4
+156E: f6        OP_F6
+156F: c2 3f     CLR bit 3F
+1571: c2 3e     CLR bit 3E
+1573: c2 3d     CLR bit 3D
+1575: 78 86     OP_78
+1577: e6        OP_E6
+1578: ff        OP_FF
+1579: 70 04     JNZ -> 157F
+157B: d2 3d     SETB bit 3D
+157D: 80 0e     SJMP -> 158D
+157F: ef        OP_EF
+1580: b4 01 04  CJNE -> 1587
+1583: d2 3e     SETB bit 3E
+1585: 80 06     SJMP -> 158D
+1587: ef        OP_EF
+1588: b4 02 02  CJNE -> 158D
+158B: d2 3f     SETB bit 3F
+158D: 12 37 41  LCALL -> 3741
+1590: 78 86     OP_78
+1592: e6        OP_E6
+1593: ff        OP_FF
+1594: 78 5f     OP_78
+1596: e6        OP_E6
+1597: fe        OP_FE
+1598: 6f        OP_6F
+1599: 60 1e     JZ -> 15B9
+159B: ee        OP_EE
+159C: b4 02 04  CJNE -> 15A3
+159F: a6 07     OP_A6
+15A1: 80 0b     SJMP -> 15AE
+15A3: 78 86     OP_78
+15A5: e6        OP_E6
+15A6: ff        OP_FF
+15A7: 78 5f     OP_78
+15A9: f6        OP_F6
+15AA: ef        OP_EF
+15AB: b4 02 0b  CJNE -> 15B9
+15AE: 12 34 ab  LCALL -> 34AB
+15B1: 80 06     SJMP -> 15B9
+15B3: e4        OP_E4
+15B4: 78 62     OP_78
+15B6: f6        OP_F6
+15B7: c2 21     CLR bit 21
+15B9: 78 69     OP_78
+15BB: e6        OP_E6
+15BC: 30 e1 1a  JNB -> 15D9
+15BF: 20 22 1d  JB -> 15DF
+15C2: 78 63     OP_78
+15C4: e6        OP_E6
+15C5: c3        OP_C3
+15C6: 94 fa     OP_94
+15C8: 50 03     JNC -> 15CD
+15CA: 06        OP_06
+15CB: 80 12     SJMP -> 15DF
+15CD: d2 22     SETB bit 22
+15CF: a2 0f     OP_A2
+15D1: b3        OP_B3
+15D2: 92 0f     OP_92
+15D4: 12 37 41  LCALL -> 3741
+15D7: 80 06     SJMP -> 15DF
+15D9: e4        OP_E4
+15DA: 78 63     OP_78
+15DC: f6        OP_F6
+15DD: c2 22     CLR bit 22
+15DF: 78 69     OP_78
+15E1: e6        OP_E6
+15E2: 30 e2 25  JNB -> 160A
+15E5: 20 23 28  JB -> 1610
+15E8: 78 64     OP_78
+15EA: e6        OP_E6
+15EB: c3        OP_C3
+15EC: 94 fa     OP_94
+15EE: 50 03     JNC -> 15F3
+15F0: 06        OP_06
+15F1: 80 1d     SJMP -> 1610
+15F3: 78 86     OP_78
+15F5: e6        OP_E6
+15F6: 70 18     JNZ -> 1610
+15F8: d2 23     SETB bit 23
+15FA: 78 5e     OP_78
+15FC: 06        OP_06
+15FD: e6        OP_E6
+15FE: c3        OP_C3
+15FF: 94 02     OP_94
+1601: 40 02     JC -> 1605
+1603: e4        OP_E4
+1604: f6        OP_F6
+1605: 12 37 41  LCALL -> 3741
+1608: 80 06     SJMP -> 1610
+160A: e4        OP_E4
+160B: 78 64     OP_78
+160D: f6        OP_F6
+160E: c2 23     CLR bit 23
+1610: 78 69     OP_78
+1612: e6        OP_E6
+1613: 30 e3 25  JNB -> 163B
+1616: 78 97     OP_78
+1618: e6        OP_E6
+1619: 60 06     JZ -> 1621
+161B: 30 44 03  JNB -> 1621
+161E: 43 2b 08  ORL direct 2B,#08
+1621: 20 24 1d  JB -> 1641
+1624: 78 65     OP_78
+1626: e6        OP_E6
+1627: c3        OP_C3
+1628: 94 fa     OP_94
+162A: 50 03     JNC -> 162F
+162C: 06        OP_06
+162D: 80 12     SJMP -> 1641
+162F: d2 24     SETB bit 24
+1631: a2 18     OP_A2
+1633: b3        OP_B3
+1634: 92 18     OP_92
+1636: 12 37 41  LCALL -> 3741
+1639: 80 06     SJMP -> 1641
+163B: e4        OP_E4
+163C: 78 65     OP_78
+163E: f6        OP_F6
+163F: c2 24     CLR bit 24
+1641: 78 69     OP_78
+1643: e6        OP_E6
+1644: 30 e4 30  JNB -> 1677
+1647: 20 25 33  JB -> 167D
+164A: 78 66     OP_78
+164C: e6        OP_E6
+164D: c3        OP_C3
+164E: 94 fa     OP_94
+1650: 50 03     JNC -> 1655
+1652: 06        OP_06
+1653: 80 28     SJMP -> 167D
+1655: d2 25     SETB bit 25
+1657: 78 85     OP_78
+1659: 06        OP_06
+165A: e6        OP_E6
+165B: d3        OP_D3
+165C: 94 03     OP_94
+165E: 40 02     JC -> 1662
+1660: e4        OP_E4
+1661: f6        OP_F6
+1662: 30 44 0d  JNB -> 1672
+1665: 78 97     OP_78
+1667: e6        OP_E6
+1668: 70 04     JNZ -> 166E
+166A: 76 01     OP_76
+166C: 80 04     SJMP -> 1672
+166E: e4        OP_E4
+166F: 78 97     OP_78
+1671: f6        OP_F6
+1672: 12 37 41  LCALL -> 3741
+1675: 80 06     SJMP -> 167D
+1677: e4        OP_E4
+1678: 78 66     OP_78
+167A: f6        OP_F6
+167B: c2 25     CLR bit 25
+167D: 78 69     OP_78
+167F: e6        OP_E6
+1680: 30 e5 19  JNB -> 169C
+1683: 20 26 1c  JB -> 16A2
+1686: 78 67     OP_78
+1688: e6        OP_E6
+1689: c3        OP_C3
+168A: 94 fa     OP_94
+168C: 50 03     JNC -> 1691
+168E: 06        OP_06
+168F: 80 11     SJMP -> 16A2
+1691: 78 84     OP_78
+1693: 76 fa     OP_76
+1695: d2 26     SETB bit 26
+1697: 12 37 41  LCALL -> 3741
+169A: 80 06     SJMP -> 16A2
+169C: e4        OP_E4
+169D: 78 67     OP_78
+169F: f6        OP_F6
+16A0: c2 26     CLR bit 26
+16A2: 78 5e     OP_78
+16A4: e6        OP_E6
+16A5: ff        OP_FF
+16A6: 70 05     JNZ -> 16AD
+16A8: 78 86     OP_78
+16AA: e6        OP_E6
+16AB: 60 06     JZ -> 16B3
+16AD: 78 86     OP_78
+16AF: e6        OP_E6
+16B0: b4 02 0b  CJNE -> 16BE
+16B3: 30 28 11  JNB -> 16C7
+16B6: a2 28     OP_A2
+16B8: 92 20     OP_92
+16BA: c2 28     CLR bit 28
+16BC: 80 09     SJMP -> 16C7
+16BE: 30 20 04  JNB -> 16C5
+16C1: a2 20     OP_A2
+16C3: 92 28     OP_92
+16C5: c2 20     CLR bit 20
+16C7: 78 69     OP_78
+16C9: e6        OP_E6
+16CA: 30 e6 37  JNB -> 1704
+16CD: 30 27 03  JNB -> 16D3
+16D0: 02 17 7f  LJMP -> 177F
+16D3: 18        OP_18
+16D4: e6        OP_E6
+16D5: c3        OP_C3
+16D6: 94 fa     OP_94
+16D8: 50 02     JNC -> 16DC
+16DA: 06        OP_06
+16DB: 22        RET
+16DC: ef        OP_EF
+16DD: 70 05     JNZ -> 16E4
+16DF: 78 86     OP_78
+16E1: e6        OP_E6
+16E2: 60 06     JZ -> 16EA
+16E4: 78 86     OP_78
+16E6: e6        OP_E6
+16E7: b4 02 10  CJNE -> 16FA
+16EA: d2 27     SETB bit 27
+16EC: a2 20     OP_A2
+16EE: b3        OP_B3
+16EF: 92 20     OP_92
+16F1: 78 93     OP_78
+16F3: e6        OP_E6
+16F4: 54 f0     OP_54
+16F6: f6        OP_F6
+16F7: 02 37 41  LJMP -> 3741
+16FA: 30 20 04  JNB -> 1701
+16FD: a2 20     OP_A2
+16FF: 92 28     OP_92
+1701: c2 20     CLR bit 20
+1703: 22        RET
+1704: e4        OP_E4
+1705: 78 68     OP_78
+1707: f6        OP_F6
+1708: c2 27     CLR bit 27
+170A: 22        RET
+170B: 78 97     OP_78
+170D: e6        OP_E6
+170E: 60 4d     JZ -> 175D
+1710: 78 83     OP_78
+1712: e6        OP_E6
+1713: 30 e4 0e  JNB -> 1724
+1716: 78 69     OP_78
+1718: e6        OP_E6
+1719: 30 e0 08  JNB -> 1724
+171C: 43 2c 04  ORL direct 2C,#04
+171F: 75 39 ff  MOV direct 39,#FF
+1722: 80 39     SJMP -> 175D
+1724: 78 83     OP_78
+1726: e6        OP_E6
+1727: ff        OP_FF
+1728: 30 e4 0e  JNB -> 1739
+172B: 78 69     OP_78
+172D: e6        OP_E6
+172E: 30 e1 08  JNB -> 1739
+1731: 43 2c 08  ORL direct 2C,#08
+1734: 75 3a ff  MOV direct 3A,#FF
+1737: 80 24     SJMP -> 175D
+1739: ef        OP_EF
+173A: 30 e4 0e  JNB -> 174B
+173D: 78 69     OP_78
+173F: e6        OP_E6
+1740: 30 e5 08  JNB -> 174B
+1743: 43 2c 02  ORL direct 2C,#02
+1746: 75 3c ff  MOV direct 3C,#FF
+1749: 80 12     SJMP -> 175D
+174B: 78 83     OP_78
+174D: e6        OP_E6
+174E: 30 e4 0c  JNB -> 175D
+1751: 78 69     OP_78
+1753: e6        OP_E6
+1754: 30 e6 06  JNB -> 175D
+1757: 43 2c 01  ORL direct 2C,#01
+175A: 75 3b ff  MOV direct 3B,#FF
+175D: c2 0d     CLR bit 0D
+175F: c2 0e     CLR bit 0E
+1761: e4        OP_E4
+1762: 78 62     OP_78
+1764: f6        OP_F6
+1765: 08        OP_08
+1766: f6        OP_F6
+1767: 08        OP_08
+1768: f6        OP_F6
+1769: 08        OP_08
+176A: f6        OP_F6
+176B: 08        OP_08
+176C: f6        OP_F6
+176D: 08        OP_08
+176E: f6        OP_F6
+176F: 08        OP_08
+1770: f6        OP_F6
+1771: c2 21     CLR bit 21
+1773: c2 22     CLR bit 22
+1775: c2 23     CLR bit 23
+1777: c2 24     CLR bit 24
+1779: c2 25     CLR bit 25
+177B: c2 26     CLR bit 26
+177D: c2 27     CLR bit 27
+177F: 22        RET
+1780: e5 4d     MOV A,direct 4D
+1782: 24 fe     OP_24
+1784: 60 79     JZ -> 17FF
+1786: 14        OP_14
+1787: 70 03     JNZ -> 178C
+1789: 02 18 3e  LJMP -> 183E
+178C: 24 e2     OP_24
+178E: 70 03     JNZ -> 1793
+1790: 02 18 d7  LJMP -> 18D7
+1793: 14        OP_14
+1794: 70 03     JNZ -> 1799
+1796: 02 19 30  LJMP -> 1930
+1799: 24 21     OP_24
+179B: 60 03     JZ -> 17A0
+179D: 02 19 9b  LJMP -> 199B
+17A0: 20 33 1d  JB -> 17C0
+17A3: d2 33     SETB bit 33
+17A5: 30 32 18  JNB -> 17C0
+17A8: e5 59     MOV A,direct 59
+17AA: 70 09     JNZ -> 17B5
+17AC: e5 50     MOV A,direct 50
+17AE: b4 40 04  CJNE -> 17B5
+17B1: c2 32     CLR bit 32
+17B3: 80 0b     SJMP -> 17C0
+17B5: e5 59     MOV A,direct 59
+17B7: 60 07     JZ -> 17C0
+17B9: e5 50     MOV A,direct 50
+17BB: b4 08 02  CJNE -> 17C0
+17BE: c2 32     CLR bit 32
+17C0: 30 32 12  JNB -> 17D5
+17C3: 75 46 00  MOV direct 46,#00
+17C6: 75 47 12  MOV direct 47,#12
+17C9: 75 56 ff  MOV direct 56,#FF
+17CC: 75 57 00  MOV direct 57,#00
+17CF: 75 58 46  MOV direct 58,#46
+17D2: 02 19 9e  LJMP -> 199E
+17D5: 78 86     OP_78
+17D7: e6        OP_E6
+17D8: b4 02 12  CJNE -> 17ED
+17DB: 75 46 00  MOV direct 46,#00
+17DE: 75 47 12  MOV direct 47,#12
+17E1: 75 56 ff  MOV direct 56,#FF
+17E4: 75 57 04  MOV direct 57,#04
+17E7: 75 58 94  MOV direct 58,#94
+17EA: 02 19 9e  LJMP -> 199E
+17ED: 75 46 00  MOV direct 46,#00
+17F0: 75 47 12  MOV direct 47,#12
+17F3: 75 56 ff  MOV direct 56,#FF
+17F6: 75 57 04  MOV direct 57,#04
+17F9: 75 58 27  MOV direct 58,#27
+17FC: 02 19 9e  LJMP -> 199E
+17FF: 30 32 12  JNB -> 1814
+1802: 75 46 00  MOV direct 46,#00
+1805: 75 47 29  MOV direct 47,#29
+1808: 75 56 ff  MOV direct 56,#FF
+180B: 75 57 00  MOV direct 57,#00
+180E: 75 58 58  MOV direct 58,#58
+1811: 02 19 9e  LJMP -> 199E
+1814: 78 86     OP_78
+1816: e6        OP_E6
+1817: b4 02 12  CJNE -> 182C
+181A: 75 46 00  MOV direct 46,#00
+181D: 75 47 5b  MOV direct 47,#5B
+1820: 75 56 ff  MOV direct 56,#FF
+1823: 75 57 04  MOV direct 57,#04
+1826: 75 58 a6  MOV direct 58,#A6
+1829: 02 19 9e  LJMP -> 199E
+182C: 75 46 00  MOV direct 46,#00
+182F: 75 47 5b  MOV direct 47,#5B
+1832: 75 56 ff  MOV direct 56,#FF
+1835: 75 57 04  MOV direct 57,#04
+1838: 75 58 39  MOV direct 58,#39
+183B: 02 19 9e  LJMP -> 199E
+183E: e5 4c     MOV A,direct 4C
+1840: 14        OP_14
+1841: 60 22     JZ -> 1865
+1843: 14        OP_14
+1844: 60 46     JZ -> 188C
+1846: 14        OP_14
+1847: 60 6a     JZ -> 18B3
+1849: 14        OP_14
+184A: 60 79     JZ -> 18C5
+184C: 24 04     OP_24
+184E: 60 03     JZ -> 1853
+1850: 02 19 9b  LJMP -> 199B
+1853: 75 46 00  MOV direct 46,#00
+1856: 75 47 04  MOV direct 47,#04
+1859: 75 56 ff  MOV direct 56,#FF
+185C: 75 57 01  MOV direct 57,#01
+185F: 75 58 15  MOV direct 58,#15
+1862: 02 19 9e  LJMP -> 199E
+1865: 30 32 12  JNB -> 187A
+1868: 75 46 00  MOV direct 46,#00
+186B: 75 47 18  MOV direct 47,#18
+186E: 75 56 ff  MOV direct 56,#FF
+1871: 75 57 01  MOV direct 57,#01
+1874: 75 58 19  MOV direct 58,#19
+1877: 02 19 9e  LJMP -> 199E
+187A: 75 46 00  MOV direct 46,#00
+187D: 75 47 24  MOV direct 47,#24
+1880: 75 56 ff  MOV direct 56,#FF
+1883: 75 57 07  MOV direct 57,#07
+1886: 75 58 07  MOV direct 58,#07
+1889: 02 19 9e  LJMP -> 199E
+188C: 30 32 12  JNB -> 18A1
+188F: 75 46 00  MOV direct 46,#00
+1892: 75 47 36  MOV direct 47,#36
+1895: 75 56 ff  MOV direct 56,#FF
+1898: 75 57 01  MOV direct 57,#01
+189B: 75 58 31  MOV direct 58,#31
+189E: 02 19 9e  LJMP -> 199E
+18A1: 75 46 00  MOV direct 46,#00
+18A4: 75 47 12  MOV direct 47,#12
+18A7: 75 56 ff  MOV direct 56,#FF
+18AA: 75 57 07  MOV direct 57,#07
+18AD: 75 58 2b  MOV direct 58,#2B
+18B0: 02 19 9e  LJMP -> 199E
+18B3: 75 46 00  MOV direct 46,#00
+18B6: 75 47 28  MOV direct 47,#28
+18B9: 75 56 ff  MOV direct 56,#FF
+18BC: 75 57 07  MOV direct 57,#07
+18BF: 75 58 3d  MOV direct 58,#3D
+18C2: 02 19 9e  LJMP -> 199E
+18C5: 75 46 00  MOV direct 46,#00
+18C8: 75 47 1c  MOV direct 47,#1C
+18CB: 75 56 ff  MOV direct 56,#FF
+18CE: 75 57 07  MOV direct 57,#07
+18D1: 75 58 65  MOV direct 58,#65
+18D4: 02 19 9e  LJMP -> 199E
+18D7: 75 46 00  MOV direct 46,#00
+18DA: 75 47 09  MOV direct 47,#09
+18DD: 30 32 0c  JNB -> 18EC
+18E0: 75 56 ff  MOV direct 56,#FF
+18E3: 75 57 00  MOV direct 57,#00
+18E6: 75 58 6a  MOV direct 58,#6A
+18E9: 02 19 9e  LJMP -> 199E
+18EC: e5 4e     MOV A,direct 4E
+18EE: 70 0c     JNZ -> 18FC
+18F0: 75 56 ff  MOV direct 56,#FF
+18F3: 75 57 04  MOV direct 57,#04
+18F6: 75 58 4b  MOV direct 58,#4B
+18F9: 02 19 9e  LJMP -> 199E
+18FC: e5 4e     MOV A,direct 4E
+18FE: b4 01 1e  CJNE -> 191F
+1901: 78 86     OP_78
+1903: e6        OP_E6
+1904: b4 02 0c  CJNE -> 1913
+1907: 75 56 ff  MOV direct 56,#FF
+190A: 75 57 04  MOV direct 57,#04
+190D: 75 58 d1  MOV direct 58,#D1
+1910: 02 19 9e  LJMP -> 199E
+1913: 75 56 ff  MOV direct 56,#FF
+1916: 75 57 04  MOV direct 57,#04
+1919: 75 58 64  MOV direct 58,#64
+191C: 02 19 9e  LJMP -> 199E
+191F: e5 4e     MOV A,direct 4E
+1921: 64 02     OP_64
+1923: 70 79     JNZ -> 199E
+1925: 75 56 ff  MOV direct 56,#FF
+1928: 75 57 04  MOV direct 57,#04
+192B: 75 58 84  MOV direct 58,#84
+192E: 80 6e     SJMP -> 199E
+1930: 30 32 11  JNB -> 1944
+1933: 75 46 00  MOV direct 46,#00
+1936: 75 47 94  MOV direct 47,#94
+1939: 75 56 ff  MOV direct 56,#FF
+193C: 75 57 00  MOV direct 57,#00
+193F: 75 58 81  MOV direct 58,#81
+1942: 80 5a     SJMP -> 199E
+1944: e5 4e     MOV A,direct 4E
+1946: 70 10     JNZ -> 1958
+1948: f5 46     MOV direct 46,A
+194A: 75 47 2f  MOV direct 47,#2F
+194D: 75 56 ff  MOV direct 56,#FF
+1950: 75 57 05  MOV direct 57,#05
+1953: 75 58 40  MOV direct 58,#40
+1956: 80 46     SJMP -> 199E
+1958: e5 4e     MOV A,direct 4E
+195A: b4 01 28  CJNE -> 1985
+195D: 78 86     OP_78
+195F: e6        OP_E6
+1960: b4 02 11  CJNE -> 1974
+1963: 75 46 01  MOV direct 46,#01
+1966: 75 47 66  MOV direct 47,#66
+1969: 75 56 ff  MOV direct 56,#FF
+196C: 75 57 05  MOV direct 57,#05
+196F: 75 58 a1  MOV direct 58,#A1
+1972: 80 2a     SJMP -> 199E
+1974: 75 46 00  MOV direct 46,#00
+1977: 75 47 32  MOV direct 47,#32
+197A: 75 56 ff  MOV direct 56,#FF
+197D: 75 57 05  MOV direct 57,#05
+1980: 75 58 6f  MOV direct 58,#6F
+1983: 80 19     SJMP -> 199E
+1985: e5 4e     MOV A,direct 4E
+1987: b4 02 14  CJNE -> 199E
+198A: 75 46 00  MOV direct 46,#00
+198D: 75 47 3f  MOV direct 47,#3F
+1990: 75 56 ff  MOV direct 56,#FF
+1993: 75 57 05  MOV direct 57,#05
+1996: 75 58 01  MOV direct 58,#01
+1999: 80 03     SJMP -> 199E
+199B: 02 37 5e  LJMP -> 375E
+199E: 12 35 3b  LCALL -> 353B
+19A1: 12 30 41  LCALL -> 3041
+19A4: 12 36 c6  LCALL -> 36C6
+19A7: 22        RET
+19A8: c0 e0     OP_C0
+19AA: c0 f0     OP_C0
+19AC: c0 d0     OP_C0
+19AE: 75 d0 10  MOV direct D0,#10
+19B1: 30 b3 03  JNB -> 19B7
+19B4: 02 1b 30  LJMP -> 1B30
+19B7: 20 08 03  JB -> 19BD
+19BA: 02 1b 30  LJMP -> 1B30
+19BD: 78 79     OP_78
+19BF: 76 00     OP_76
+19C1: a2 b4     OP_A2
+19C3: 92 1e     OP_92
+19C5: a2 b4     OP_A2
+19C7: 92 19     OP_92
+19C9: 30 2b 03  JNB -> 19CF
+19CC: 02 1b 1f  LJMP -> 1B1F
+19CF: d2 2b     SETB bit 2B
+19D1: 75 42 00  MOV direct 42,#00
+19D4: 75 8c e0  MOV direct 8C,#E0
+19D7: 75 8a c0  MOV direct 8A,#C0
+19DA: d2 8c     SETB bit 8C
+19DC: 20 b4 03  JB -> 19E2
+19DF: 02 1a 85  LJMP -> 1A85
+19E2: d2 09     SETB bit 09
+19E4: 30 29 02  JNB -> 19E9
+19E7: c2 2f     CLR bit 2F
+19E9: c2 29     CLR bit 29
+19EB: 20 2d 0f  JB -> 19FD
+19EE: d2 2d     SETB bit 2D
+19F0: c2 0a     CLR bit 0A
+19F2: 78 6e     OP_78
+19F4: 30 30 04  JNB -> 19FB
+19F7: 76 01     OP_76
+19F9: 80 02     SJMP -> 19FD
+19FB: 76 02     OP_76
+19FD: a2 09     OP_A2
+19FF: 92 30     OP_92
+1A01: 78 6a     OP_78
+1A03: 76 00     OP_76
+1A05: 78 6e     OP_78
+1A07: e6        OP_E6
+1A08: ff        OP_FF
+1A09: 18        OP_18
+1A0A: 06        OP_06
+1A0B: e6        OP_E6
+1A0C: c3        OP_C3
+1A0D: 9f        OP_9F
+1A0E: 50 03     JNC -> 1A13
+1A10: 02 1b 1f  LJMP -> 1B1F
+1A13: a6 17     OP_A6
+1A15: 78 86     OP_78
+1A17: e6        OP_E6
+1A18: ff        OP_FF
+1A19: 70 05     JNZ -> 1A20
+1A1B: 78 8b     OP_78
+1A1D: 06        OP_06
+1A1E: 80 11     SJMP -> 1A31
+1A20: ef        OP_EF
+1A21: b4 01 06  CJNE -> 1A2A
+1A24: 78 8b     OP_78
+1A26: 76 7f     OP_76
+1A28: 80 07     SJMP -> 1A31
+1A2A: ef        OP_EF
+1A2B: b4 02 03  CJNE -> 1A31
+1A2E: 78 8b     OP_78
+1A30: 16        OP_16
+1A31: 78 83     OP_78
+1A33: e6        OP_E6
+1A34: 30 e4 05  JNB -> 1A3C
+1A37: 20 41 02  JB -> 1A3C
+1A3A: d2 40     SETB bit 40
+1A3C: 30 44 07  JNB -> 1A46
+1A3F: d2 2c     SETB bit 2C
+1A41: c2 2a     CLR bit 2A
+1A43: 02 1b 1f  LJMP -> 1B1F
+1A46: 75 29 01  MOV direct 29,#01
+1A49: d2 0a     SETB bit 0A
+1A4B: e5 29     MOV A,direct 29
+1A4D: 60 05     JZ -> 1A54
+1A4F: f5 3f     MOV direct 3F,A
+1A51: 75 29 00  MOV direct 29,#00
+1A54: 15 2f     OP_15
+1A56: 78 6f     OP_78
+1A58: 76 00     OP_76
+1A5A: 78 85     OP_78
+1A5C: e6        OP_E6
+1A5D: ff        OP_FF
+1A5E: 60 03     JZ -> 1A63
+1A60: b4 02 09  CJNE -> 1A6C
+1A63: 78 6f     OP_78
+1A65: e6        OP_E6
+1A66: 44 01     OP_44
+1A68: f6        OP_F6
+1A69: 02 1b 1f  LJMP -> 1B1F
+1A6C: 78 85     OP_78
+1A6E: e6        OP_E6
+1A6F: ff        OP_FF
+1A70: 64 01     OP_64
+1A72: 60 08     JZ -> 1A7C
+1A74: ef        OP_EF
+1A75: 64 03     OP_64
+1A77: 60 03     JZ -> 1A7C
+1A79: 02 1b 1f  LJMP -> 1B1F
+1A7C: 78 6f     OP_78
+1A7E: e6        OP_E6
+1A7F: 44 10     OP_44
+1A81: f6        OP_F6
+1A82: 02 1b 1f  LJMP -> 1B1F
+1A85: c2 09     CLR bit 09
+1A87: 30 2d 02  JNB -> 1A8C
+1A8A: c2 2f     CLR bit 2F
+1A8C: c2 2d     CLR bit 2D
+1A8E: 20 29 0f  JB -> 1AA0
+1A91: d2 29     SETB bit 29
+1A93: c2 0a     CLR bit 0A
+1A95: 78 6e     OP_78
+1A97: 30 30 04  JNB -> 1A9E
+1A9A: 76 02     OP_76
+1A9C: 80 02     SJMP -> 1AA0
+1A9E: 76 01     OP_76
+1AA0: a2 09     OP_A2
+1AA2: 92 30     OP_92
+1AA4: 78 6d     OP_78
+1AA6: 76 00     OP_76
+1AA8: 08        OP_08
+1AA9: e6        OP_E6
+1AAA: ff        OP_FF
+1AAB: 78 6a     OP_78
+1AAD: 06        OP_06
+1AAE: e6        OP_E6
+1AAF: c3        OP_C3
+1AB0: 9f        OP_9F
+1AB1: 40 6c     JC -> 1B1F
+1AB3: a6 17     OP_A6
+1AB5: 78 86     OP_78
+1AB7: e6        OP_E6
+1AB8: ff        OP_FF
+1AB9: 70 05     JNZ -> 1AC0
+1ABB: 78 8b     OP_78
+1ABD: 16        OP_16
+1ABE: 80 11     SJMP -> 1AD1
+1AC0: ef        OP_EF
+1AC1: b4 01 06  CJNE -> 1ACA
+1AC4: 78 8b     OP_78
+1AC6: 76 80     OP_76
+1AC8: 80 07     SJMP -> 1AD1
+1ACA: ef        OP_EF
+1ACB: b4 02 03  CJNE -> 1AD1
+1ACE: 78 8b     OP_78
+1AD0: 06        OP_06
+1AD1: 78 83     OP_78
+1AD3: e6        OP_E6
+1AD4: 30 e4 05  JNB -> 1ADC
+1AD7: 20 40 02  JB -> 1ADC
+1ADA: d2 41     SETB bit 41
+1ADC: 30 44 06  JNB -> 1AE5
+1ADF: c2 2c     CLR bit 2C
+1AE1: d2 2a     SETB bit 2A
+1AE3: 80 3a     SJMP -> 1B1F
+1AE5: 75 29 01  MOV direct 29,#01
+1AE8: d2 0a     SETB bit 0A
+1AEA: e5 29     MOV A,direct 29
+1AEC: 60 08     JZ -> 1AF6
+1AEE: f4        OP_F4
+1AEF: f5 3f     MOV direct 3F,A
+1AF1: 05 3f     OP_05
+1AF3: 75 29 00  MOV direct 29,#00
+1AF6: 05 2f     OP_05
+1AF8: 78 6f     OP_78
+1AFA: 76 00     OP_76
+1AFC: 78 85     OP_78
+1AFE: e6        OP_E6
+1AFF: ff        OP_FF
+1B00: 60 03     JZ -> 1B05
+1B02: b4 02 08  CJNE -> 1B0D
+1B05: 78 6f     OP_78
+1B07: e6        OP_E6
+1B08: 44 02     OP_44
+1B0A: f6        OP_F6
+1B0B: 80 12     SJMP -> 1B1F
+1B0D: 78 85     OP_78
+1B0F: e6        OP_E6
+1B10: ff        OP_FF
+1B11: 64 01     OP_64
+1B13: 60 04     JZ -> 1B19
+1B15: ef        OP_EF
+1B16: b4 03 06  CJNE -> 1B1F
+1B19: 78 6f     OP_78
+1B1B: e6        OP_E6
+1B1C: 44 20     OP_44
+1B1E: f6        OP_F6
+1B1F: 75 8d e0  MOV direct 8D,#E0
+1B22: 75 8b c0  MOV direct 8B,#C0
+1B25: d2 8e     SETB bit 8E
+1B27: c2 08     CLR bit 08
+1B29: 75 2a 00  MOV direct 2A,#00
+1B2C: a2 0a     OP_A2
+1B2E: 92 0b     OP_92
+1B30: d0 d0     OP_D0
+1B32: d0 f0     OP_D0
+1B34: d0 e0     OP_D0
+1B36: 32        RETI
+1B37: c2 42     CLR bit 42
+1B39: e5 af     MOV A,direct AF
+1B3B: 30 e7 03  JNB -> 1B41
+1B3E: 02 1c a7  LJMP -> 1CA7
+1B41: 20 45 04  JB -> 1B48
+1B44: d2 42     SETB bit 42
+1B46: 80 25     SJMP -> 1B6D
+1B48: 43 96 04  ORL direct 96,#04
+1B4B: 7f 1e     OP_7F
+1B4D: 7e 00     OP_7E
+1B4F: 12 33 c2  LCALL -> 33C2
+1B52: 20 a4 18  JB -> 1B6D
+1B55: 20 a3 15  JB -> 1B6D
+1B58: 20 a1 12  JB -> 1B6D
+1B5B: 7f 20     OP_7F
+1B5D: 7e 4e     OP_7E
+1B5F: 12 33 c2  LCALL -> 33C2
+1B62: 20 a4 08  JB -> 1B6D
+1B65: 20 a3 05  JB -> 1B6D
+1B68: 20 a1 02  JB -> 1B6D
+1B6B: d2 42     SETB bit 42
+1B6D: 30 42 03  JNB -> 1B73
+1B70: 02 1c 7d  LJMP -> 1C7D
+1B73: 75 af 10  MOV direct AF,#10
+1B76: 12 37 72  LCALL -> 3772
+1B79: 7f a0     OP_7F
+1B7B: 12 34 03  LCALL -> 3403
+1B7E: 12 36 35  LCALL -> 3635
+1B81: e4        OP_E4
+1B82: ff        OP_FF
+1B83: 12 34 03  LCALL -> 3403
+1B86: 12 36 35  LCALL -> 3635
+1B89: e4        OP_E4
+1B8A: ff        OP_FF
+1B8B: 12 34 03  LCALL -> 3403
+1B8E: 12 36 35  LCALL -> 3635
+1B91: 12 36 8d  LCALL -> 368D
+1B94: 7f 05     OP_7F
+1B96: 7e 00     OP_7E
+1B98: 12 33 c2  LCALL -> 33C2
+1B9B: e4        OP_E4
+1B9C: f5 1e     MOV direct 1E,A
+1B9E: f5 1f     MOV direct 1F,A
+1BA0: 78 a8     OP_78
+1BA2: f6        OP_F6
+1BA3: 08        OP_08
+1BA4: f6        OP_F6
+1BA5: 12 37 72  LCALL -> 3772
+1BA8: 7f a1     OP_7F
+1BAA: 12 34 03  LCALL -> 3403
+1BAD: 12 36 35  LCALL -> 3635
+1BB0: 43 8f 01  ORL direct 8F,#01
+1BB3: 12 33 0d  LCALL -> 330D
+1BB6: ab 07     OP_AB
+1BB8: 12 36 f8  LCALL -> 36F8
+1BBB: 85 1f 82  MOV direct 82,direct 1F
+1BBE: 85 1e 83  MOV direct 83,direct 1E
+1BC1: eb        OP_EB
+1BC2: f0        MOVX @DPTR,A
+1BC3: 78 a8     OP_78
+1BC5: e6        OP_E6
+1BC6: fe        OP_FE
+1BC7: 08        OP_08
+1BC8: e6        OP_E6
+1BC9: ff        OP_FF
+1BCA: c3        OP_C3
+1BCB: 94 f3     OP_94
+1BCD: ee        OP_EE
+1BCE: 94 3f     OP_94
+1BD0: 40 47     JC -> 1C19
+1BD2: ef        OP_EF
+1BD3: 54 0f     OP_54
+1BD5: 24 fb     OP_24
+1BD7: 60 17     JZ -> 1BF0
+1BD9: 14        OP_14
+1BDA: 60 1b     JZ -> 1BF7
+1BDC: 14        OP_14
+1BDD: 60 1f     JZ -> 1BFE
+1BDF: 14        OP_14
+1BE0: 60 23     JZ -> 1C05
+1BE2: 14        OP_14
+1BE3: 60 27     JZ -> 1C0C
+1BE5: 24 05     OP_24
+1BE7: 70 30     JNZ -> 1C19
+1BE9: eb        OP_EB
+1BEA: 64 41     OP_64
+1BEC: 60 2b     JZ -> 1C19
+1BEE: 80 21     SJMP -> 1C11
+1BF0: eb        OP_EB
+1BF1: 64 79     OP_64
+1BF3: 60 24     JZ -> 1C19
+1BF5: 80 1a     SJMP -> 1C11
+1BF7: eb        OP_EB
+1BF8: 64 6c     OP_64
+1BFA: 60 1d     JZ -> 1C19
+1BFC: 80 13     SJMP -> 1C11
+1BFE: eb        OP_EB
+1BFF: 64 77     OP_64
+1C01: 60 16     JZ -> 1C19
+1C03: 80 0c     SJMP -> 1C11
+1C05: eb        OP_EB
+1C06: 64 69     OP_64
+1C08: 60 0f     JZ -> 1C19
+1C0A: 80 05     SJMP -> 1C11
+1C0C: eb        OP_EB
+1C0D: 64 6e     OP_64
+1C0F: 60 08     JZ -> 1C19
+1C11: 12 36 cd  LCALL -> 36CD
+1C14: 12 36 8d  LCALL -> 368D
+1C17: 80 64     SJMP -> 1C7D
+1C19: 78 a9     OP_78
+1C1B: 06        OP_06
+1C1C: e6        OP_E6
+1C1D: 18        OP_18
+1C1E: 70 01     JNZ -> 1C21
+1C20: 06        OP_06
+1C21: 05 1f     OP_05
+1C23: e5 1f     MOV A,direct 1F
+1C25: 70 02     JNZ -> 1C29
+1C27: 05 1e     OP_05
+1C29: c3        OP_C3
+1C2A: 94 fa     OP_94
+1C2C: e5 1e     MOV A,direct 1E
+1C2E: 94 3f     OP_94
+1C30: 50 03     JNC -> 1C35
+1C32: 02 1b b0  LJMP -> 1BB0
+1C35: 12 33 0d  LCALL -> 330D
+1C38: 85 1f 82  MOV direct 82,direct 1F
+1C3B: 85 1e 83  MOV direct 83,direct 1E
+1C3E: ef        OP_EF
+1C3F: f0        MOVX @DPTR,A
+1C40: 12 36 cd  LCALL -> 36CD
+1C43: 12 36 8d  LCALL -> 368D
+1C46: 75 1e 3f  MOV direct 1E,#3F
+1C49: 75 1f f0  MOV direct 1F,#F0
+1C4C: 85 1f 82  MOV direct 82,direct 1F
+1C4F: 85 1e 83  MOV direct 83,direct 1E
+1C52: e4        OP_E4
+1C53: 93        MOVC A,@A+DPTR
+1C54: f0        MOVX @DPTR,A
+1C55: 05 1f     OP_05
+1C57: e5 1f     MOV A,direct 1F
+1C59: 70 02     JNZ -> 1C5D
+1C5B: 05 1e     OP_05
+1C5D: f5 82     MOV direct 82,A
+1C5F: 85 1e 83  MOV direct 83,direct 1E
+1C62: e4        OP_E4
+1C63: 93        MOVC A,@A+DPTR
+1C64: f0        MOVX @DPTR,A
+1C65: 05 1f     OP_05
+1C67: e5 1f     MOV A,direct 1F
+1C69: 70 02     JNZ -> 1C6D
+1C6B: 05 1e     OP_05
+1C6D: f5 82     MOV direct 82,A
+1C6F: 85 1e 83  MOV direct 83,direct 1E
+1C72: e4        OP_E4
+1C73: 93        MOVC A,@A+DPTR
+1C74: f0        MOVX @DPTR,A
+1C75: 75 af 80  MOV direct AF,#80
+1C78: 7b c8     OP_7B
+1C7A: db fe     DJNZ Rn -> 1C7A
+1C7C: 22        RET
+1C7D: 75 af 10  MOV direct AF,#10
+1C80: e4        OP_E4
+1C81: f5 1e     MOV direct 1E,A
+1C83: f5 1f     MOV direct 1F,A
+1C85: 43 8f 01  ORL direct 8F,#01
+1C88: 85 1f 82  MOV direct 82,direct 1F
+1C8B: 85 1e 83  MOV direct 83,direct 1E
+1C8E: e4        OP_E4
+1C8F: 93        MOVC A,@A+DPTR
+1C90: f0        MOVX @DPTR,A
+1C91: 05 1f     OP_05
+1C93: e5 1f     MOV A,direct 1F
+1C95: 70 02     JNZ -> 1C99
+1C97: 05 1e     OP_05
+1C99: c3        OP_C3
+1C9A: e5 1e     MOV A,direct 1E
+1C9C: 94 40     OP_94
+1C9E: 40 e5     JC -> 1C85
+1CA0: 75 af 80  MOV direct AF,#80
+1CA3: 7b c8     OP_7B
+1CA5: db fe     DJNZ Rn -> 1CA5
+1CA7: 22        RET
+1CA8: e5 4d     MOV A,direct 4D
+1CAA: b4 01 17  CJNE -> 1CC4
+1CAD: 75 db 10  MOV direct DB,#10
+1CB0: e4        OP_E4
+1CB1: f5 dd     MOV direct DD,A
+1CB3: 30 32 05  JNB -> 1CBB
+1CB6: 12 2a 5a  LCALL -> 2A5A
+1CB9: 80 03     SJMP -> 1CBE
+1CBB: 12 25 e8  LCALL -> 25E8
+1CBE: 75 f9 31  MOV direct F9,#31
+1CC1: 02 1e 12  LJMP -> 1E12
+1CC4: e5 4d     MOV A,direct 4D
+1CC6: b4 02 12  CJNE -> 1CDB
+1CC9: 75 46 00  MOV direct 46,#00
+1CCC: 75 47 40  MOV direct 47,#40
+1CCF: 75 56 ff  MOV direct 56,#FF
+1CD2: 75 57 03  MOV direct 57,#03
+1CD5: 75 58 e7  MOV direct 58,#E7
+1CD8: 02 1d c3  LJMP -> 1DC3
+1CDB: e5 4d     MOV A,direct 4D
+1CDD: 64 03     OP_64
+1CDF: 60 03     JZ -> 1CE4
+1CE1: 02 1d c3  LJMP -> 1DC3
+1CE4: e5 4c     MOV A,direct 4C
+1CE6: b4 01 12  CJNE -> 1CFB
+1CE9: 75 46 00  MOV direct 46,#00
+1CEC: 75 47 40  MOV direct 47,#40
+1CEF: 75 56 ff  MOV direct 56,#FF
+1CF2: 75 57 01  MOV direct 57,#01
+1CF5: 75 58 67  MOV direct 58,#67
+1CF8: 02 1d c3  LJMP -> 1DC3
+1CFB: e5 4c     MOV A,direct 4C
+1CFD: 64 ef     OP_64
+1CFF: 70 6d     JNZ -> 1D6E
+1D01: e5 54     MOV A,direct 54
+1D03: b4 70 12  CJNE -> 1D18
+1D06: 75 46 00  MOV direct 46,#00
+1D09: 75 47 40  MOV direct 47,#40
+1D0C: 75 56 ff  MOV direct 56,#FF
+1D0F: 75 57 02  MOV direct 57,#02
+1D12: 75 58 27  MOV direct 58,#27
+1D15: 02 1d c3  LJMP -> 1DC3
+1D18: e5 54     MOV A,direct 54
+1D1A: b4 80 12  CJNE -> 1D2F
+1D1D: 75 46 00  MOV direct 46,#00
+1D20: 75 47 40  MOV direct 47,#40
+1D23: 75 56 ff  MOV direct 56,#FF
+1D26: 75 57 02  MOV direct 57,#02
+1D29: 75 58 67  MOV direct 58,#67
+1D2C: 02 1d c3  LJMP -> 1DC3
+1D2F: e5 54     MOV A,direct 54
+1D31: b4 90 11  CJNE -> 1D45
+1D34: 75 46 00  MOV direct 46,#00
+1D37: 75 47 40  MOV direct 47,#40
+1D3A: 75 56 ff  MOV direct 56,#FF
+1D3D: 75 57 02  MOV direct 57,#02
+1D40: 75 58 a7  MOV direct 58,#A7
+1D43: 80 7e     SJMP -> 1DC3
+1D45: e5 54     MOV A,direct 54
+1D47: b4 a0 11  CJNE -> 1D5B
+1D4A: 75 46 00  MOV direct 46,#00
+1D4D: 75 47 40  MOV direct 47,#40
+1D50: 75 56 ff  MOV direct 56,#FF
+1D53: 75 57 02  MOV direct 57,#02
+1D56: 75 58 e7  MOV direct 58,#E7
+1D59: 80 68     SJMP -> 1DC3
+1D5B: e5 54     MOV A,direct 54
+1D5D: 75 46 00  MOV direct 46,#00
+1D60: 75 47 40  MOV direct 47,#40
+1D63: 75 56 ff  MOV direct 56,#FF
+1D66: 75 57 03  MOV direct 57,#03
+1D69: 75 58 27  MOV direct 58,#27
+1D6C: 80 55     SJMP -> 1DC3
+1D6E: e5 4c     MOV A,direct 4C
+1D70: b4 f2 13  CJNE -> 1D86
+1D73: d2 34     SETB bit 34
+1D75: 75 46 00  MOV direct 46,#00
+1D78: 75 47 40  MOV direct 47,#40
+1D7B: 75 56 ff  MOV direct 56,#FF
+1D7E: 75 57 01  MOV direct 57,#01
+1D81: 75 58 a7  MOV direct 58,#A7
+1D84: 80 3d     SJMP -> 1DC3
+1D86: e5 4c     MOV A,direct 4C
+1D88: b4 f5 11  CJNE -> 1D9C
+1D8B: 75 46 00  MOV direct 46,#00
+1D8E: 75 47 40  MOV direct 47,#40
+1D91: 75 56 ff  MOV direct 56,#FF
+1D94: 75 57 01  MOV direct 57,#01
+1D97: 75 58 e7  MOV direct 58,#E7
+1D9A: 80 27     SJMP -> 1DC3
+1D9C: e5 4c     MOV A,direct 4C
+1D9E: b4 f7 11  CJNE -> 1DB2
+1DA1: 75 46 00  MOV direct 46,#00
+1DA4: 75 47 40  MOV direct 47,#40
+1DA7: 75 56 ff  MOV direct 56,#FF
+1DAA: 75 57 03  MOV direct 57,#03
+1DAD: 75 58 67  MOV direct 58,#67
+1DB0: 80 11     SJMP -> 1DC3
+1DB2: e5 4c     MOV A,direct 4C
+1DB4: 75 46 00  MOV direct 46,#00
+1DB7: 75 47 40  MOV direct 47,#40
+1DBA: 75 56 ff  MOV direct 56,#FF
+1DBD: 75 57 03  MOV direct 57,#03
+1DC0: 75 58 a7  MOV direct 58,#A7
+1DC3: 12 35 3b  LCALL -> 353B
+1DC6: 12 30 41  LCALL -> 3041
+1DC9: 30 32 46  JNB -> 1E12
+1DCC: e5 4d     MOV A,direct 4D
+1DCE: 64 03     OP_64
+1DD0: 70 40     JNZ -> 1E12
+1DD2: e5 4c     MOV A,direct 4C
+1DD4: b4 f2 10  CJNE -> 1DE7
+1DD7: 75 dd 07  MOV direct DD,#07
+1DDA: 78 a2     OP_78
+1DDC: e6        OP_E6
+1DDD: 90 ff dc  MOV DPTR,#FFDC
+1DE0: f0        MOVX @DPTR,A
+1DE1: 08        OP_08
+1DE2: e6        OP_E6
+1DE3: f0        MOVX @DPTR,A
+1DE4: 08        OP_08
+1DE5: e6        OP_E6
+1DE6: f0        MOVX @DPTR,A
+1DE7: e5 4c     MOV A,direct 4C
+1DE9: 64 f5     OP_64
+1DEB: 70 25     JNZ -> 1E12
+1DED: f5 dd     MOV direct DD,A
+1DEF: 78 99     OP_78
+1DF1: e6        OP_E6
+1DF2: 90 ff dc  MOV DPTR,#FFDC
+1DF5: f0        MOVX @DPTR,A
+1DF6: 08        OP_08
+1DF7: e6        OP_E6
+1DF8: f0        MOVX @DPTR,A
+1DF9: 08        OP_08
+1DFA: e6        OP_E6
+1DFB: f0        MOVX @DPTR,A
+1DFC: 08        OP_08
+1DFD: e6        OP_E6
+1DFE: f0        MOVX @DPTR,A
+1DFF: 08        OP_08
+1E00: e6        OP_E6
+1E01: f0        MOVX @DPTR,A
+1E02: 08        OP_08
+1E03: e6        OP_E6
+1E04: f0        MOVX @DPTR,A
+1E05: 08        OP_08
+1E06: e6        OP_E6
+1E07: f0        MOVX @DPTR,A
+1E08: 08        OP_08
+1E09: e6        OP_E6
+1E0A: f0        MOVX @DPTR,A
+1E0B: 78 a3     OP_78
+1E0D: e6        OP_E6
+1E0E: f0        MOVX @DPTR,A
+1E0F: 08        OP_08
+1E10: e6        OP_E6
+1E11: f0        MOVX @DPTR,A
+1E12: 12 36 c6  LCALL -> 36C6
+1E15: 22        RET
+1E16: 78 98     OP_78
+1E18: 06        OP_06
+1E19: e6        OP_E6
+1E1A: c3        OP_C3
+1E1B: 94 c8     OP_94
+1E1D: 50 03     JNC -> 1E22
+1E1F: 02 1f 19  LJMP -> 1F19
+1E22: 76 c8     OP_76
+1E24: 78 84     OP_78
+1E26: e6        OP_E6
+1E27: d3        OP_D3
+1E28: 94 00     OP_94
+1E2A: 40 05     JC -> 1E31
+1E2C: 16        OP_16
+1E2D: c2 96     CLR bit 96
+1E2F: 80 02     SJMP -> 1E33
+1E31: d2 96     SETB bit 96
+1E33: 20 0f 40  JB -> 1E76
+1E36: 78 61     OP_78
+1E38: e6        OP_E6
+1E39: d3        OP_D3
+1E3A: 94 00     OP_94
+1E3C: 40 14     JC -> 1E52
+1E3E: 16        OP_16
+1E3F: d2 95     SETB bit 95
+1E41: 30 3d 02  JNB -> 1E46
+1E44: d2 87     SETB bit 87
+1E46: 30 3f 02  JNB -> 1E4B
+1E49: d2 86     SETB bit 86
+1E4B: 30 3e 0c  JNB -> 1E5A
+1E4E: d2 94     SETB bit 94
+1E50: 80 08     SJMP -> 1E5A
+1E52: c2 95     CLR bit 95
+1E54: c2 3f     CLR bit 3F
+1E56: c2 3e     CLR bit 3E
+1E58: c2 3d     CLR bit 3D
+1E5A: 20 3f 02  JB -> 1E5F
+1E5D: c2 86     CLR bit 86
+1E5F: 20 3d 02  JB -> 1E64
+1E62: c2 87     CLR bit 87
+1E64: 20 3e 02  JB -> 1E69
+1E67: c2 94     CLR bit 94
+1E69: c2 90     CLR bit 90
+1E6B: c2 b0     CLR bit B0
+1E6D: c2 92     CLR bit 92
+1E6F: c2 b7     CLR bit B7
+1E71: c2 91     CLR bit 91
+1E73: c2 93     CLR bit 93
+1E75: 22        RET
+1E76: 78 61     OP_78
+1E78: e6        OP_E6
+1E79: d3        OP_D3
+1E7A: 94 00     OP_94
+1E7C: 40 14     JC -> 1E92
+1E7E: 16        OP_16
+1E7F: c2 95     CLR bit 95
+1E81: 30 3d 02  JNB -> 1E86
+1E84: d2 87     SETB bit 87
+1E86: 30 3e 02  JNB -> 1E8B
+1E89: d2 94     SETB bit 94
+1E8B: 30 3f 0c  JNB -> 1E9A
+1E8E: d2 86     SETB bit 86
+1E90: 80 08     SJMP -> 1E9A
+1E92: d2 95     SETB bit 95
+1E94: c2 3f     CLR bit 3F
+1E96: c2 3e     CLR bit 3E
+1E98: c2 3d     CLR bit 3D
+1E9A: 78 69     OP_78
+1E9C: e6        OP_E6
+1E9D: ff        OP_FF
+1E9E: 30 e0 04  JNB -> 1EA5
+1EA1: d2 b7     SETB bit B7
+1EA3: 80 02     SJMP -> 1EA7
+1EA5: c2 b7     CLR bit B7
+1EA7: ef        OP_EF
+1EA8: 30 e1 04  JNB -> 1EAF
+1EAB: d2 87     SETB bit 87
+1EAD: 80 05     SJMP -> 1EB4
+1EAF: 20 3d 02  JB -> 1EB4
+1EB2: c2 87     CLR bit 87
+1EB4: ef        OP_EF
+1EB5: 30 e2 04  JNB -> 1EBC
+1EB8: d2 b0     SETB bit B0
+1EBA: 80 02     SJMP -> 1EBE
+1EBC: c2 b0     CLR bit B0
+1EBE: ef        OP_EF
+1EBF: 30 e3 04  JNB -> 1EC6
+1EC2: d2 94     SETB bit 94
+1EC4: 80 05     SJMP -> 1ECB
+1EC6: 20 3e 02  JB -> 1ECB
+1EC9: c2 94     CLR bit 94
+1ECB: ef        OP_EF
+1ECC: 30 e4 04  JNB -> 1ED3
+1ECF: d2 92     SETB bit 92
+1ED1: 80 02     SJMP -> 1ED5
+1ED3: c2 92     CLR bit 92
+1ED5: ef        OP_EF
+1ED6: 30 e5 04  JNB -> 1EDD
+1ED9: d2 86     SETB bit 86
+1EDB: 80 05     SJMP -> 1EE2
+1EDD: 20 3f 02  JB -> 1EE2
+1EE0: c2 86     CLR bit 86
+1EE2: ef        OP_EF
+1EE3: 30 e6 04  JNB -> 1EEA
+1EE6: d2 90     SETB bit 90
+1EE8: 80 02     SJMP -> 1EEC
+1EEA: c2 90     CLR bit 90
+1EEC: e5 2b     MOV A,direct 2B
+1EEE: 30 e5 04  JNB -> 1EF5
+1EF1: d2 c2     SETB bit C2
+1EF3: 80 02     SJMP -> 1EF7
+1EF5: c2 c2     CLR bit C2
+1EF7: e5 2c     MOV A,direct 2C
+1EF9: 30 e4 04  JNB -> 1F00
+1EFC: d2 c3     SETB bit C3
+1EFE: 80 02     SJMP -> 1F02
+1F00: c2 c3     CLR bit C3
+1F02: 78 83     OP_78
+1F04: e6        OP_E6
+1F05: ff        OP_FF
+1F06: 30 e4 04  JNB -> 1F0D
+1F09: d2 91     SETB bit 91
+1F0B: 80 02     SJMP -> 1F0F
+1F0D: c2 91     CLR bit 91
+1F0F: ef        OP_EF
+1F10: 30 e7 03  JNB -> 1F16
+1F13: d2 93     SETB bit 93
+1F15: 22        RET
+1F16: c2 93     CLR bit 93
+1F18: 22        RET
+1F19: 78 8e     OP_78
+1F1B: e6        OP_E6
+1F1C: ff        OP_FF
+1F1D: 30 e0 04  JNB -> 1F24
+1F20: d2 b7     SETB bit B7
+1F22: 80 02     SJMP -> 1F26
+1F24: c2 b7     CLR bit B7
+1F26: ef        OP_EF
+1F27: 30 e1 04  JNB -> 1F2E
+1F2A: d2 87     SETB bit 87
+1F2C: 80 02     SJMP -> 1F30
+1F2E: c2 87     CLR bit 87
+1F30: ef        OP_EF
+1F31: 30 e2 04  JNB -> 1F38
+1F34: d2 b0     SETB bit B0
+1F36: 80 02     SJMP -> 1F3A
+1F38: c2 b0     CLR bit B0
+1F3A: ef        OP_EF
+1F3B: 30 e3 04  JNB -> 1F42
+1F3E: d2 94     SETB bit 94
+1F40: 80 02     SJMP -> 1F44
+1F42: c2 94     CLR bit 94
+1F44: ef        OP_EF
+1F45: 30 e4 04  JNB -> 1F4C
+1F48: d2 92     SETB bit 92
+1F4A: 80 02     SJMP -> 1F4E
+1F4C: c2 92     CLR bit 92
+1F4E: ef        OP_EF
+1F4F: 30 e5 04  JNB -> 1F56
+1F52: d2 86     SETB bit 86
+1F54: 80 02     SJMP -> 1F58
+1F56: c2 86     CLR bit 86
+1F58: ef        OP_EF
+1F59: 30 e6 04  JNB -> 1F60
+1F5C: d2 90     SETB bit 90
+1F5E: 80 02     SJMP -> 1F62
+1F60: c2 90     CLR bit 90
+1F62: 78 8f     OP_78
+1F64: e6        OP_E6
+1F65: ff        OP_FF
+1F66: 30 e0 04  JNB -> 1F6D
+1F69: d2 c3     SETB bit C3
+1F6B: 80 02     SJMP -> 1F6F
+1F6D: c2 c3     CLR bit C3
+1F6F: ef        OP_EF
+1F70: 30 e1 04  JNB -> 1F77
+1F73: d2 91     SETB bit 91
+1F75: 80 02     SJMP -> 1F79
+1F77: c2 91     CLR bit 91
+1F79: ef        OP_EF
+1F7A: 30 e2 03  JNB -> 1F80
+1F7D: d2 93     SETB bit 93
+1F7F: 22        RET
+1F80: c2 93     CLR bit 93
+1F82: 22        RET
+1F83: 53 d9 fe  ANL direct D9,#FE
+1F86: e4        OP_E4
+1F87: f5 db     MOV direct DB,A
+1F89: f5 dd     MOV direct DD,A
+1F8B: fd        OP_FD
+1F8C: 7f 08     OP_7F
+1F8E: 12 36 7c  LCALL -> 367C
+1F91: 75 db 10  MOV direct DB,#10
+1F94: e4        OP_E4
+1F95: f5 dd     MOV direct DD,A
+1F97: c2 31     CLR bit 31
+1F99: f5 f9     MOV direct F9,A
+1F9B: f5 46     MOV direct 46,A
+1F9D: f5 47     MOV direct 47,A
+1F9F: e5 4a     MOV A,direct 4A
+1FA1: 70 26     JNZ -> 1FC9
+1FA3: e5 4b     MOV A,direct 4B
+1FA5: b4 01 04  CJNE -> 1FAC
+1FA8: c2 43     CLR bit 43
+1FAA: 80 07     SJMP -> 1FB3
+1FAC: e5 4b     MOV A,direct 4B
+1FAE: b4 03 05  CJNE -> 1FB6
+1FB1: d2 43     SETB bit 43
+1FB3: 02 36 ae  LJMP -> 36AE
+1FB6: e5 4b     MOV A,direct 4B
+1FB8: b4 05 03  CJNE -> 1FBE
+1FBB: 02 32 dc  LJMP -> 32DC
+1FBE: e5 4b     MOV A,direct 4B
+1FC0: b4 09 03  CJNE -> 1FC6
+1FC3: 02 2f a7  LJMP -> 2FA7
+1FC6: 02 20 7f  LJMP -> 207F
+1FC9: e5 4a     MOV A,direct 4A
+1FCB: b4 01 0b  CJNE -> 1FD9
+1FCE: e5 4b     MOV A,direct 4B
+1FD0: b4 0b 03  CJNE -> 1FD6
+1FD3: 02 35 f9  LJMP -> 35F9
+1FD6: 02 20 7f  LJMP -> 207F
+1FD9: e5 4a     MOV A,direct 4A
+1FDB: b4 02 16  CJNE -> 1FF4
+1FDE: e5 4b     MOV A,direct 4B
+1FE0: b4 01 04  CJNE -> 1FE7
+1FE3: c2 43     CLR bit 43
+1FE5: 80 07     SJMP -> 1FEE
+1FE7: e5 4b     MOV A,direct 4B
+1FE9: b4 03 05  CJNE -> 1FF1
+1FEC: d2 43     SETB bit 43
+1FEE: 02 20 83  LJMP -> 2083
+1FF1: 02 20 7f  LJMP -> 207F
+1FF4: e5 4a     MOV A,direct 4A
+1FF6: 64 80     OP_64
+1FF8: 70 18     JNZ -> 2012
+1FFA: e5 4b     MOV A,direct 4B
+1FFC: 70 03     JNZ -> 2001
+1FFE: 02 35 ce  LJMP -> 35CE
+2001: e5 4b     MOV A,direct 4B
+2003: b4 06 02  CJNE -> 2008
+2006: 80 1c     SJMP -> 2024
+2008: e5 4b     MOV A,direct 4B
+200A: b4 08 03  CJNE -> 2010
+200D: 02 33 67  LJMP -> 3367
+2010: 80 6d     SJMP -> 207F
+2012: e5 4a     MOV A,direct 4A
+2014: 64 81     OP_64
+2016: 70 19     JNZ -> 2031
+2018: e5 4b     MOV A,direct 4B
+201A: 70 03     JNZ -> 201F
+201C: 02 37 1d  LJMP -> 371D
+201F: e5 4b     MOV A,direct 4B
+2021: b4 06 03  CJNE -> 2027
+2024: 02 17 80  LJMP -> 1780
+2027: e5 4b     MOV A,direct 4B
+2029: b4 0a 03  CJNE -> 202F
+202C: 02 35 05  LJMP -> 3505
+202F: 80 4e     SJMP -> 207F
+2031: e5 4a     MOV A,direct 4A
+2033: b4 82 09  CJNE -> 203F
+2036: e5 4b     MOV A,direct 4B
+2038: 70 03     JNZ -> 203D
+203A: 02 2c 00  LJMP -> 2C00
+203D: 80 40     SJMP -> 207F
+203F: e5 4a     MOV A,direct 4A
+2041: 64 21     OP_64
+2043: 70 1a     JNZ -> 205F
+2045: e5 4b     MOV A,direct 4B
+2047: b4 09 03  CJNE -> 204D
+204A: 02 32 07  LJMP -> 3207
+204D: e5 4b     MOV A,direct 4B
+204F: b4 0a 03  CJNE -> 2055
+2052: 02 36 dc  LJMP -> 36DC
+2055: e5 4b     MOV A,direct 4B
+2057: b4 0b 03  CJNE -> 205D
+205A: 02 36 ea  LJMP -> 36EA
+205D: 80 20     SJMP -> 207F
+205F: e5 4a     MOV A,direct 4A
+2061: 64 a1     OP_64
+2063: 70 1a     JNZ -> 207F
+2065: e5 4b     MOV A,direct 4B
+2067: b4 01 03  CJNE -> 206D
+206A: 02 1c a8  LJMP -> 1CA8
+206D: e5 4b     MOV A,direct 4B
+206F: b4 02 03  CJNE -> 2075
+2072: 02 37 29  LJMP -> 3729
+2075: e5 4b     MOV A,direct 4B
+2077: b4 03 03  CJNE -> 207D
+207A: 02 37 35  LJMP -> 3735
+207D: 80 00     SJMP -> 207F
+207F: 12 37 5e  LCALL -> 375E
+2082: 22        RET
+2083: e5 4c     MOV A,direct 4C
+2085: 60 03     JZ -> 208A
+2087: 02 21 7b  LJMP -> 217B
+208A: e5 4e     MOV A,direct 4E
+208C: 12 2a 34  LCALL -> 2A34
+20BD: 30 43 06  JNB -> 20C6
+20C0: 43 e1 02  ORL direct E1,#02
+20C3: 02 21 7e  LJMP -> 217E
+20C6: 53 e1 fd  ANL direct E1,#FD
+20C9: 02 21 7e  LJMP -> 217E
+20CC: 30 43 06  JNB -> 20D5
+20CF: 43 f1 02  ORL direct F1,#02
+20D2: 02 21 7e  LJMP -> 217E
+20D5: 53 f1 fd  ANL direct F1,#FD
+20D8: 02 21 7e  LJMP -> 217E
+20DB: 30 43 06  JNB -> 20E4
+20DE: 43 e2 02  ORL direct E2,#02
+20E1: 02 21 7e  LJMP -> 217E
+20E4: 53 e2 fd  ANL direct E2,#FD
+20E7: 02 21 7e  LJMP -> 217E
+20EA: 30 43 06  JNB -> 20F3
+20ED: 43 f2 02  ORL direct F2,#02
+20F0: 02 21 7e  LJMP -> 217E
+20F3: 53 f2 fd  ANL direct F2,#FD
+20F6: 02 21 7e  LJMP -> 217E
+20F9: 30 43 05  JNB -> 2101
+20FC: 43 e3 02  ORL direct E3,#02
+20FF: 80 7d     SJMP -> 217E
+2101: 53 e3 fd  ANL direct E3,#FD
+2104: 80 78     SJMP -> 217E
+2106: 30 43 05  JNB -> 210E
+2109: 43 f3 02  ORL direct F3,#02
+210C: 80 70     SJMP -> 217E
+210E: 53 f3 fd  ANL direct F3,#FD
+2111: 80 6b     SJMP -> 217E
+2113: 30 43 05  JNB -> 211B
+2116: 43 e4 02  ORL direct E4,#02
+2119: 80 63     SJMP -> 217E
+211B: 53 e4 fd  ANL direct E4,#FD
+211E: 80 5e     SJMP -> 217E
+2120: 30 43 05  JNB -> 2128
+2123: 43 f4 02  ORL direct F4,#02
+2126: 80 56     SJMP -> 217E
+2128: 53 f4 fd  ANL direct F4,#FD
+212B: 80 51     SJMP -> 217E
+212D: 30 43 05  JNB -> 2135
+2130: 43 e5 02  ORL direct E5,#02
+2133: 80 49     SJMP -> 217E
+2135: 53 e5 fd  ANL direct E5,#FD
+2138: 80 44     SJMP -> 217E
+213A: 30 43 05  JNB -> 2142
+213D: 43 f5 02  ORL direct F5,#02
+2140: 80 3c     SJMP -> 217E
+2142: 53 f5 fd  ANL direct F5,#FD
+2145: 80 37     SJMP -> 217E
+2147: 30 43 05  JNB -> 214F
+214A: 43 e6 02  ORL direct E6,#02
+214D: 80 2f     SJMP -> 217E
+214F: 53 e6 fd  ANL direct E6,#FD
+2152: 80 2a     SJMP -> 217E
+2154: 30 43 05  JNB -> 215C
+2157: 43 f6 02  ORL direct F6,#02
+215A: 80 22     SJMP -> 217E
+215C: 53 f6 fd  ANL direct F6,#FD
+215F: 80 1d     SJMP -> 217E
+2161: 30 43 05  JNB -> 2169
+2164: 43 e7 02  ORL direct E7,#02
+2167: 80 15     SJMP -> 217E
+2169: 53 e7 fd  ANL direct E7,#FD
+216C: 80 10     SJMP -> 217E
+216E: 20 43 05  JB -> 2176
+2171: 43 f7 02  ORL direct F7,#02
+2174: 80 08     SJMP -> 217E
+2176: 53 f7 fd  ANL direct F7,#FD
+2179: 80 03     SJMP -> 217E
+217B: 02 37 5e  LJMP -> 375E
+217E: 12 36 c6  LCALL -> 36C6
+2181: 22        RET
+2182: 30 40 76  JNB -> 21FB
+2185: 78 8c     OP_78
+2187: 08        OP_08
+2188: 06        OP_06
+2189: e6        OP_E6
+218A: 18        OP_18
+218B: 70 01     JNZ -> 218E
+218D: 06        OP_06
+218E: 86 06     OP_86
+2190: c3        OP_C3
+2191: 94 5a     OP_94
+2193: ee        OP_EE
+2194: 94 00     OP_94
+2196: 40 0d     JC -> 21A5
+2198: c2 40     CLR bit 40
+219A: e4        OP_E4
+219B: 78 8c     OP_78
+219D: f6        OP_F6
+219E: 08        OP_08
+219F: f6        OP_F6
+21A0: 78 89     OP_78
+21A2: f6        OP_F6
+21A3: 08        OP_08
+21A4: f6        OP_F6
+21A5: 78 8c     OP_78
+21A7: e6        OP_E6
+21A8: fe        OP_FE
+21A9: 08        OP_08
+21AA: e6        OP_E6
+21AB: ff        OP_FF
+21AC: d3        OP_D3
+21AD: 94 12     OP_94
+21AF: ee        OP_EE
+21B0: 94 00     OP_94
+21B2: 50 06     JNC -> 21BA
+21B4: 78 89     OP_78
+21B6: 76 20     OP_76
+21B8: 80 1c     SJMP -> 21D6
+21BA: d3        OP_D3
+21BB: ef        OP_EF
+21BC: 94 24     OP_94
+21BE: ee        OP_EE
+21BF: 94 00     OP_94
+21C1: 50 06     JNC -> 21C9
+21C3: 78 89     OP_78
+21C5: 76 20     OP_76
+21C7: 80 1f     SJMP -> 21E8
+21C9: d3        OP_D3
+21CA: ef        OP_EF
+21CB: 94 36     OP_94
+21CD: ee        OP_EE
+21CE: 94 00     OP_94
+21D0: 50 09     JNC -> 21DB
+21D2: 78 89     OP_78
+21D4: 76 23     OP_76
+21D6: e4        OP_E4
+21D7: 08        OP_08
+21D8: f6        OP_F6
+21D9: 80 26     SJMP -> 2201
+21DB: d3        OP_D3
+21DC: ef        OP_EF
+21DD: 94 48     OP_94
+21DF: ee        OP_EE
+21E0: 94 00     OP_94
+21E2: 50 09     JNC -> 21ED
+21E4: 78 89     OP_78
+21E6: 76 23     OP_76
+21E8: 08        OP_08
+21E9: 76 52     OP_76
+21EB: 80 14     SJMP -> 2201
+21ED: d3        OP_D3
+21EE: ef        OP_EF
+21EF: 94 5a     OP_94
+21F1: ee        OP_EE
+21F2: 94 00     OP_94
+21F4: 50 0b     JNC -> 2201
+21F6: e4        OP_E4
+21F7: 78 89     OP_78
+21F9: 80 03     SJMP -> 21FE
+21FB: e4        OP_E4
+21FC: 78 8c     OP_78
+21FE: f6        OP_F6
+21FF: 08        OP_08
+2200: f6        OP_F6
+2201: 30 41 74  JNB -> 2278
+2204: 78 95     OP_78
+2206: 08        OP_08
+2207: 06        OP_06
+2208: e6        OP_E6
+2209: 18        OP_18
+220A: 70 01     JNZ -> 220D
+220C: 06        OP_06
+220D: 86 06     OP_86
+220F: c3        OP_C3
+2210: 94 5a     OP_94
+2212: ee        OP_EE
+2213: 94 00     OP_94
+2215: 40 0d     JC -> 2224
+2217: c2 41     CLR bit 41
+2219: e4        OP_E4
+221A: 78 95     OP_78
+221C: f6        OP_F6
+221D: 08        OP_08
+221E: f6        OP_F6
+221F: 78 89     OP_78
+2221: f6        OP_F6
+2222: 08        OP_08
+2223: f6        OP_F6
+2224: 78 95     OP_78
+2226: e6        OP_E6
+2227: fe        OP_FE
+2228: 08        OP_08
+2229: e6        OP_E6
+222A: ff        OP_FF
+222B: d3        OP_D3
+222C: 94 12     OP_94
+222E: ee        OP_EE
+222F: 94 00     OP_94
+2231: 50 06     JNC -> 2239
+2233: 78 89     OP_78
+2235: 76 20     OP_76
+2237: 80 1c     SJMP -> 2255
+2239: d3        OP_D3
+223A: ef        OP_EF
+223B: 94 24     OP_94
+223D: ee        OP_EE
+223E: 94 00     OP_94
+2240: 50 06     JNC -> 2248
+2242: 78 89     OP_78
+2244: 76 20     OP_76
+2246: 80 1e     SJMP -> 2266
+2248: d3        OP_D3
+2249: ef        OP_EF
+224A: 94 36     OP_94
+224C: ee        OP_EE
+224D: 94 00     OP_94
+224F: 50 08     JNC -> 2259
+2251: 78 89     OP_78
+2253: 76 23     OP_76
+2255: e4        OP_E4
+2256: 08        OP_08
+2257: f6        OP_F6
+2258: 22        RET
+2259: d3        OP_D3
+225A: ef        OP_EF
+225B: 94 48     OP_94
+225D: ee        OP_EE
+225E: 94 00     OP_94
+2260: 50 08     JNC -> 226A
+2262: 78 89     OP_78
+2264: 76 23     OP_76
+2266: 08        OP_08
+2267: 76 51     OP_76
+2269: 22        RET
+226A: d3        OP_D3
+226B: ef        OP_EF
+226C: 94 5a     OP_94
+226E: ee        OP_EE
+226F: 94 00     OP_94
+2271: 50 0b     JNC -> 227E
+2273: e4        OP_E4
+2274: 78 89     OP_78
+2276: 80 03     SJMP -> 227B
+2278: e4        OP_E4
+2279: 78 95     OP_78
+227B: f6        OP_F6
+227C: 08        OP_08
+227D: f6        OP_F6
+227E: 22        RET
+227F: 78 a8     OP_78
+2281: 76 0f     OP_76
+2283: e4        OP_E4
+2284: 78 aa     OP_78
+2286: f6        OP_F6
+2287: 18        OP_18
+2288: f6        OP_F6
+2289: e5 2c     MOV A,direct 2C
+228B: 30 e4 04  JNB -> 2292
+228E: e6        OP_E6
+228F: 44 01     OP_44
+2291: f6        OP_F6
+2292: e5 2c     MOV A,direct 2C
+2294: 30 e5 06  JNB -> 229D
+2297: 78 a9     OP_78
+2299: e6        OP_E6
+229A: 44 02     OP_44
+229C: f6        OP_F6
+229D: e5 2c     MOV A,direct 2C
+229F: 30 e6 06  JNB -> 22A8
+22A2: 78 a9     OP_78
+22A4: e6        OP_E6
+22A5: 44 04     OP_44
+22A7: f6        OP_F6
+22A8: e5 2c     MOV A,direct 2C
+22AA: 30 e7 06  JNB -> 22B3
+22AD: 78 a9     OP_78
+22AF: e6        OP_E6
+22B0: 44 08     OP_44
+22B2: f6        OP_F6
+22B3: e5 2c     MOV A,direct 2C
+22B5: 30 e2 06  JNB -> 22BE
+22B8: 78 a9     OP_78
+22BA: e6        OP_E6
+22BB: 44 10     OP_44
+22BD: f6        OP_F6
+22BE: e5 2c     MOV A,direct 2C
+22C0: 30 e0 06  JNB -> 22C9
+22C3: 78 a9     OP_78
+22C5: e6        OP_E6
+22C6: 44 40     OP_44
+22C8: f6        OP_F6
+22C9: e5 2c     MOV A,direct 2C
+22CB: 30 e1 06  JNB -> 22D4
+22CE: 78 a9     OP_78
+22D0: e6        OP_E6
+22D1: 44 80     OP_44
+22D3: f6        OP_F6
+22D4: e5 2b     MOV A,direct 2B
+22D6: 30 e0 06  JNB -> 22DF
+22D9: 78 aa     OP_78
+22DB: e6        OP_E6
+22DC: 44 01     OP_44
+22DE: f6        OP_F6
+22DF: e5 2b     MOV A,direct 2B
+22E1: 30 e3 06  JNB -> 22EA
+22E4: 78 aa     OP_78
+22E6: e6        OP_E6
+22E7: 44 02     OP_44
+22E9: f6        OP_F6
+22EA: e5 2b     MOV A,direct 2B
+22EC: 30 e1 06  JNB -> 22F5
+22EF: 78 aa     OP_78
+22F1: e6        OP_E6
+22F2: 44 04     OP_44
+22F4: f6        OP_F6
+22F5: 90 ff dc  MOV DPTR,#FFDC
+22F8: 74 01     OP_74
+22FA: f0        MOVX @DPTR,A
+22FB: e4        OP_E4
+22FC: f0        MOVX @DPTR,A
+22FD: 78 92     OP_78
+22FF: e6        OP_E6
+2300: f0        MOVX @DPTR,A
+2301: 78 aa     OP_78
+2303: e6        OP_E6
+2304: f0        MOVX @DPTR,A
+2305: 78 a8     OP_78
+2307: e6        OP_E6
+2308: f0        MOVX @DPTR,A
+2309: e4        OP_E4
+230A: f0        MOVX @DPTR,A
+230B: e5 2f     MOV A,direct 2F
+230D: f0        MOVX @DPTR,A
+230E: e5 30     MOV A,direct 30
+2310: f0        MOVX @DPTR,A
+2311: e5 2d     MOV A,direct 2D
+2313: f0        MOVX @DPTR,A
+2314: e5 2e     MOV A,direct 2E
+2316: f0        MOVX @DPTR,A
+2317: e4        OP_E4
+2318: f0        MOVX @DPTR,A
+2319: f0        MOVX @DPTR,A
+231A: f0        MOVX @DPTR,A
+231B: f0        MOVX @DPTR,A
+231C: e5 33     MOV A,direct 33
+231E: f0        MOVX @DPTR,A
+231F: e5 31     MOV A,direct 31
+2321: f0        MOVX @DPTR,A
+2322: e5 34     MOV A,direct 34
+2324: f0        MOVX @DPTR,A
+2325: e5 32     MOV A,direct 32
+2327: f0        MOVX @DPTR,A
+2328: e5 39     MOV A,direct 39
+232A: f0        MOVX @DPTR,A
+232B: e5 3a     MOV A,direct 3A
+232D: f0        MOVX @DPTR,A
+232E: e5 3b     MOV A,direct 3B
+2330: f0        MOVX @DPTR,A
+2331: e5 3c     MOV A,direct 3C
+2333: f0        MOVX @DPTR,A
+2334: e5 35     MOV A,direct 35
+2336: f0        MOVX @DPTR,A
+2337: e5 36     MOV A,direct 36
+2339: f0        MOVX @DPTR,A
+233A: e5 37     MOV A,direct 37
+233C: f0        MOVX @DPTR,A
+233D: e5 38     MOV A,direct 38
+233F: f0        MOVX @DPTR,A
+2340: e4        OP_E4
+2341: f0        MOVX @DPTR,A
+2342: f0        MOVX @DPTR,A
+2343: f0        MOVX @DPTR,A
+2344: 74 03     OP_74
+2346: f0        MOVX @DPTR,A
+2347: 74 ef     OP_74
+2349: f0        MOVX @DPTR,A
+234A: 74 14     OP_74
+234C: f0        MOVX @DPTR,A
+234D: e4        OP_E4
+234E: f0        MOVX @DPTR,A
+234F: f0        MOVX @DPTR,A
+2350: f0        MOVX @DPTR,A
+2351: f0        MOVX @DPTR,A
+2352: 74 23     OP_74
+2354: f0        MOVX @DPTR,A
+2355: 74 03     OP_74
+2357: f0        MOVX @DPTR,A
+2358: 74 77     OP_74
+235A: f0        MOVX @DPTR,A
+235B: 74 01     OP_74
+235D: f0        MOVX @DPTR,A
+235E: e4        OP_E4
+235F: f0        MOVX @DPTR,A
+2360: 74 02     OP_74
+2362: f0        MOVX @DPTR,A
+2363: e4        OP_E4
+2364: f0        MOVX @DPTR,A
+2365: 74 02     OP_74
+2367: f0        MOVX @DPTR,A
+2368: e4        OP_E4
+2369: f0        MOVX @DPTR,A
+236A: 74 02     OP_74
+236C: f0        MOVX @DPTR,A
+236D: e4        OP_E4
+236E: f0        MOVX @DPTR,A
+236F: 74 02     OP_74
+2371: f0        MOVX @DPTR,A
+2372: e4        OP_E4
+2373: f0        MOVX @DPTR,A
+2374: 22        RET
+2375: 12 28 9b  LCALL -> 289B
+2378: 12 32 74  LCALL -> 3274
+237B: 12 1b 37  LCALL -> 1B37
+237E: 12 2f 55  LCALL -> 2F55
+2381: 12 35 6f  LCALL -> 356F
+2384: 7d 3f     OP_7D
+2386: 7f e8     OP_7F
+2388: 12 28 04  LCALL -> 2804
+238B: 30 44 07  JNB -> 2395
+238E: 12 31 ce  LCALL -> 31CE
+2391: c2 32     CLR bit 32
+2393: 80 0d     SJMP -> 23A2
+2395: 12 35 55  LCALL -> 3555
+2398: d2 af     SETB bit AF
+239A: 20 3a 05  JB -> 23A2
+239D: 43 8f 01  ORL direct 8F,#01
+23A0: 80 f8     SJMP -> 239A
+23A2: d2 af     SETB bit AF
+23A4: 75 8f 23  MOV direct 8F,#23
+23A7: 20 cf 34  JB -> 23DE
+23AA: 43 8f 01  ORL direct 8F,#01
+23AD: a2 1e     OP_A2
+23AF: 30 b4 01  JNB -> 23B3
+23B2: b3        OP_B3
+23B3: 50 06     JNC -> 23BB
+23B5: a2 b4     OP_A2
+23B7: 92 1e     OP_92
+23B9: 05 40     OP_05
+23BB: 30 37 08  JNB -> 23C6
+23BE: 43 8f 01  ORL direct 8F,#01
+23C1: 12 25 1a  LCALL -> 251A
+23C4: 80 f5     SJMP -> 23BB
+23C6: 30 3b 05  JNB -> 23CE
+23C9: 12 2f 03  LCALL -> 2F03
+23CC: c2 3b     CLR bit 3B
+23CE: a2 b4     OP_A2
+23D0: 92 1d     OP_92
+23D2: a2 1d     OP_A2
+23D4: 30 19 01  JNB -> 23D8
+23D7: b3        OP_B3
+23D8: 50 cd     JNC -> 23A7
+23DA: c2 2b     CLR bit 2B
+23DC: 80 c9     SJMP -> 23A7
+23DE: c2 cf     CLR bit CF
+23E0: 78 94     OP_78
+23E2: 06        OP_06
+23E3: 30 44 1e  JNB -> 2404
+23E6: e6        OP_E6
+23E7: 54 03     OP_54
+23E9: ff        OP_FF
+23EA: bf 03 ba  CJNE -> 23A7
+23ED: 12 2f f4  LCALL -> 2FF4
+23F0: 12 11 c4  LCALL -> 11C4
+23F3: 12 15 42  LCALL -> 1542
+23F6: 12 1e 16  LCALL -> 1E16
+23F9: 12 2d 7d  LCALL -> 2D7D
+23FC: 12 37 65  LCALL -> 3765
+23FF: 12 32 a9  LCALL -> 32A9
+2402: 80 a3     SJMP -> 23A7
+2404: 78 94     OP_78
+2406: e6        OP_E6
+2407: 54 03     OP_54
+2409: ff        OP_FF
+240A: bf 03 03  CJNE -> 2410
+240D: 12 2f f4  LCALL -> 2FF4
+2410: 12 07 99  LCALL -> 0799
+2413: 78 94     OP_78
+2415: e6        OP_E6
+2416: 54 03     OP_54
+2418: ff        OP_FF
+2419: bf 03 06  CJNE -> 2422
+241C: 12 15 42  LCALL -> 1542
+241F: 12 1e 16  LCALL -> 1E16
+2422: 12 21 82  LCALL -> 2182
+2425: 12 32 3f  LCALL -> 323F
+2428: 78 94     OP_78
+242A: e6        OP_E6
+242B: 54 03     OP_54
+242D: ff        OP_FF
+242E: bf 03 03  CJNE -> 2434
+2431: 12 2b 76  LCALL -> 2B76
+2434: 12 2e 58  LCALL -> 2E58
+2437: 78 94     OP_78
+2439: e6        OP_E6
+243A: 54 03     OP_54
+243C: 64 03     OP_64
+243E: 60 03     JZ -> 2443
+2440: 02 23 a7  LJMP -> 23A7
+2443: 12 00 12  LCALL -> 0012
+2446: 02 23 a7  LJMP -> 23A7
+2449: c0 e0     OP_C0
+244B: c0 f0     OP_C0
+244D: c0 83     OP_C0
+244F: c0 82     OP_C0
+2451: c0 d0     OP_C0
+2453: 75 d0 08  MOV direct D0,#08
+2456: 85 dd 55  MOV direct 55,direct DD
+2459: 85 db 5a  MOV direct 5A,direct DB
+245C: af d4     OP_AF
+245E: ef        OP_EF
+245F: b4 14 00  CJNE -> 2462
+2462: 40 03     JC -> 2467
+2464: 02 25 09  LJMP -> 2509
+2467: 90 24 6e  MOV DPTR,#246E
+246A: f8        OP_F8
+246B: 28        OP_28
+246C: 28        OP_28
+246D: 73        JMP @A+DPTR
+246E: 02 24 aa  LJMP -> 24AA
+2471: 02 24 ac  LJMP -> 24AC
+2474: 02 24 b1  LJMP -> 24B1
+2477: 02 24 b6  LJMP -> 24B6
+247A: 02 24 bb  LJMP -> 24BB
+247D: 02 24 c0  LJMP -> 24C0
+2480: 02 24 c5  LJMP -> 24C5
+2483: 02 24 ca  LJMP -> 24CA
+2486: 02 24 cf  LJMP -> 24CF
+2489: 02 24 d4  LJMP -> 24D4
+248C: 02 24 d9  LJMP -> 24D9
+248F: 02 24 de  LJMP -> 24DE
+2492: 02 24 aa  LJMP -> 24AA
+2495: 02 24 e8  LJMP -> 24E8
+2498: 02 24 ed  LJMP -> 24ED
+249B: 02 24 f2  LJMP -> 24F2
+249E: 02 24 f7  LJMP -> 24F7
+24A1: 02 24 fc  LJMP -> 24FC
+24A4: 02 25 01  LJMP -> 2501
+24A7: 02 25 06  LJMP -> 2506
+24AA: 80 37     SJMP -> 24E3
+24AC: 12 31 10  LCALL -> 3110
+24AF: 80 58     SJMP -> 2509
+24B1: 12 37 6c  LCALL -> 376C
+24B4: 80 53     SJMP -> 2509
+24B6: 12 00 06  LCALL -> 0006
+24B9: 80 4e     SJMP -> 2509
+24BB: 12 1f 83  LCALL -> 1F83
+24BE: 80 49     SJMP -> 2509
+24C0: 12 26 ad  LCALL -> 26AD
+24C3: 80 44     SJMP -> 2509
+24C5: 12 37 57  LCALL -> 3757
+24C8: 80 3f     SJMP -> 2509
+24CA: 12 2d f5  LCALL -> 2DF5
+24CD: 80 3a     SJMP -> 2509
+24CF: 12 00 0e  LCALL -> 000E
+24D2: 80 35     SJMP -> 2509
+24D4: 12 00 16  LCALL -> 0016
+24D7: 80 30     SJMP -> 2509
+24D9: 12 37 78  LCALL -> 3778
+24DC: 80 2b     SJMP -> 2509
+24DE: 12 37 7c  LCALL -> 377C
+24E1: 80 26     SJMP -> 2509
+24E3: 12 00 0a  LCALL -> 000A
+24E6: 80 21     SJMP -> 2509
+24E8: 12 35 a0  LCALL -> 35A0
+24EB: 80 1c     SJMP -> 2509
+24ED: 12 37 80  LCALL -> 3780
+24F0: 80 17     SJMP -> 2509
+24F2: 12 37 84  LCALL -> 3784
+24F5: 80 12     SJMP -> 2509
+24F7: 12 37 88  LCALL -> 3788
+24FA: 80 0d     SJMP -> 2509
+24FC: 12 37 8c  LCALL -> 378C
+24FF: 80 08     SJMP -> 2509
+2501: 12 37 90  LCALL -> 3790
+2504: 80 03     SJMP -> 2509
+2506: 12 37 94  LCALL -> 3794
+2509: 85 55 dd  MOV direct DD,direct 55
+250C: 85 5a db  MOV direct DB,direct 5A
+250F: d0 d0     OP_D0
+2511: d0 82     OP_D0
+2513: d0 83     OP_D0
+2515: d0 f0     OP_D0
+2517: d0 e0     OP_D0
+2519: 32        RETI
+251A: 20 39 03  JB -> 2520
+251D: 02 25 e2  LJMP -> 25E2
+2520: c3        OP_C3
+2521: e5 43     MOV A,direct 43
+2523: 94 40     OP_94
+2525: 40 03     JC -> 252A
+2527: 02 25 e2  LJMP -> 25E2
+252A: c2 a8     CLR bit A8
+252C: c2 af     CLR bit AF
+252E: c3        OP_C3
+252F: e5 43     MOV A,direct 43
+2531: 94 40     OP_94
+2533: 40 03     JC -> 2538
+2535: 02 25 cc  LJMP -> 25CC
+2538: 7f 03     OP_7F
+253A: 7e 00     OP_7E
+253C: 12 33 c2  LCALL -> 33C2
+253F: 12 37 72  LCALL -> 3772
+2542: 7f a0     OP_7F
+2544: 12 34 03  LCALL -> 3403
+2547: 12 36 35  LCALL -> 3635
+254A: e5 43     MOV A,direct 43
+254C: ff        OP_FF
+254D: 12 34 03  LCALL -> 3403
+2550: 12 36 35  LCALL -> 3635
+2553: af 44     OP_AF
+2555: 12 34 03  LCALL -> 3403
+2558: 12 36 35  LCALL -> 3635
+255B: 7b 4a     OP_7B
+255D: 0b        OP_0B
+255E: 7a 08     OP_7A
+2560: a8 03     OP_A8
+2562: e6        OP_E6
+2563: ff        OP_FF
+2564: 12 34 03  LCALL -> 3403
+2567: 12 36 35  LCALL -> 3635
+256A: 0b        OP_0B
+256B: da f3     DJNZ Rn -> 2560
+256D: 12 36 8d  LCALL -> 368D
+2570: 30 45 59  JNB -> 25CC
+2573: 7f 40     OP_7F
+2575: 7e 1f     OP_7E
+2577: 12 33 c2  LCALL -> 33C2
+257A: 12 37 72  LCALL -> 3772
+257D: 7f a0     OP_7F
+257F: 12 34 03  LCALL -> 3403
+2582: 12 36 35  LCALL -> 3635
+2585: e5 43     MOV A,direct 43
+2587: ff        OP_FF
+2588: 12 34 03  LCALL -> 3403
+258B: 12 36 35  LCALL -> 3635
+258E: af 44     OP_AF
+2590: 12 34 03  LCALL -> 3403
+2593: 12 36 35  LCALL -> 3635
+2596: 12 36 8d  LCALL -> 368D
+2599: 12 33 be  LCALL -> 33BE
+259C: 7b 4a     OP_7B
+259E: 0b        OP_0B
+259F: 12 37 72  LCALL -> 3772
+25A2: 7f a1     OP_7F
+25A4: 12 34 03  LCALL -> 3403
+25A7: 12 36 35  LCALL -> 3635
+25AA: 7a 08     OP_7A
+25AC: 12 33 0d  LCALL -> 330D
+25AF: a8 03     OP_A8
+25B1: e6        OP_E6
+25B2: 6f        OP_6F
+25B3: 60 06     JZ -> 25BB
+25B5: 12 36 cd  LCALL -> 36CD
+25B8: 02 36 8d  LJMP -> 368D
+25BB: ba 01 05  CJNE -> 25C3
+25BE: 12 36 cd  LCALL -> 36CD
+25C1: 80 03     SJMP -> 25C6
+25C3: 12 36 f8  LCALL -> 36F8
+25C6: 0b        OP_0B
+25C7: da e3     DJNZ Rn -> 25AC
+25C9: 12 36 8d  LCALL -> 368D
+25CC: 74 08     OP_74
+25CE: 25 44     OP_25
+25D0: f5 44     MOV direct 44,A
+25D2: e4        OP_E4
+25D3: 35 43     OP_35
+25D5: f5 43     MOV direct 43,A
+25D7: c2 39     CLR bit 39
+25D9: c3        OP_C3
+25DA: 94 40     OP_94
+25DC: 40 04     JC -> 25E2
+25DE: c2 37     CLR bit 37
+25E0: d2 a8     SETB bit A8
+25E2: 43 e3 01  ORL direct E3,#01
+25E5: d2 af     SETB bit AF
+25E7: 22        RET
+25E8: 7f 0f     OP_7F
+25EA: e4        OP_E4
+25EB: fe        OP_FE
+25EC: fd        OP_FD
+25ED: e5 2c     MOV A,direct 2C
+25EF: 30 e5 02  JNB -> 25F4
+25F2: 7d 02     OP_7D
+25F4: e5 2c     MOV A,direct 2C
+25F6: 30 e6 04  JNB -> 25FD
+25F9: cd        OP_CD
+25FA: 44 04     OP_44
+25FC: cd        OP_CD
+25FD: e5 2c     MOV A,direct 2C
+25FF: 30 e7 04  JNB -> 2606
+2602: cd        OP_CD
+2603: 44 08     OP_44
+2605: cd        OP_CD
+2606: e5 2c     MOV A,direct 2C
+2608: 30 e2 04  JNB -> 260F
+260B: cd        OP_CD
+260C: 44 10     OP_44
+260E: cd        OP_CD
+260F: e5 2c     MOV A,direct 2C
+2611: 30 e0 04  JNB -> 2618
+2614: cd        OP_CD
+2615: 44 40     OP_44
+2617: cd        OP_CD
+2618: e5 2c     MOV A,direct 2C
+261A: 30 e1 04  JNB -> 2621
+261D: cd        OP_CD
+261E: 44 80     OP_44
+2620: cd        OP_CD
+2621: e5 2b     MOV A,direct 2B
+2623: 30 e0 04  JNB -> 262A
+2626: ce        OP_CE
+2627: 44 01     OP_44
+2629: ce        OP_CE
+262A: e5 2b     MOV A,direct 2B
+262C: 30 e3 04  JNB -> 2633
+262F: ce        OP_CE
+2630: 44 02     OP_44
+2632: ce        OP_CE
+2633: 90 ff dc  MOV DPTR,#FFDC
+2636: 74 01     OP_74
+2638: f0        MOVX @DPTR,A
+2639: e4        OP_E4
+263A: f0        MOVX @DPTR,A
+263B: ed        OP_ED
+263C: f0        MOVX @DPTR,A
+263D: ee        OP_EE
+263E: f0        MOVX @DPTR,A
+263F: ef        OP_EF
+2640: f0        MOVX @DPTR,A
+2641: e4        OP_E4
+2642: f0        MOVX @DPTR,A
+2643: e5 2f     MOV A,direct 2F
+2645: f0        MOVX @DPTR,A
+2646: e5 30     MOV A,direct 30
+2648: f0        MOVX @DPTR,A
+2649: e5 2d     MOV A,direct 2D
+264B: f0        MOVX @DPTR,A
+264C: e5 2e     MOV A,direct 2E
+264E: f0        MOVX @DPTR,A
+264F: e4        OP_E4
+2650: f0        MOVX @DPTR,A
+2651: f0        MOVX @DPTR,A
+2652: f0        MOVX @DPTR,A
+2653: f0        MOVX @DPTR,A
+2654: e5 33     MOV A,direct 33
+2656: f0        MOVX @DPTR,A
+2657: e5 31     MOV A,direct 31
+2659: f0        MOVX @DPTR,A
+265A: e5 34     MOV A,direct 34
+265C: f0        MOVX @DPTR,A
+265D: e5 32     MOV A,direct 32
+265F: f0        MOVX @DPTR,A
+2660: e5 39     MOV A,direct 39
+2662: f0        MOVX @DPTR,A
+2663: e5 3a     MOV A,direct 3A
+2665: f0        MOVX @DPTR,A
+2666: e5 3b     MOV A,direct 3B
+2668: f0        MOVX @DPTR,A
+2669: e5 3c     MOV A,direct 3C
+266B: f0        MOVX @DPTR,A
+266C: e5 35     MOV A,direct 35
+266E: f0        MOVX @DPTR,A
+266F: e5 36     MOV A,direct 36
+2671: f0        MOVX @DPTR,A
+2672: e5 37     MOV A,direct 37
+2674: f0        MOVX @DPTR,A
+2675: e5 38     MOV A,direct 38
+2677: f0        MOVX @DPTR,A
+2678: e4        OP_E4
+2679: f0        MOVX @DPTR,A
+267A: f0        MOVX @DPTR,A
+267B: f0        MOVX @DPTR,A
+267C: 74 03     OP_74
+267E: f0        MOVX @DPTR,A
+267F: 74 ef     OP_74
+2681: f0        MOVX @DPTR,A
+2682: 74 14     OP_74
+2684: f0        MOVX @DPTR,A
+2685: e4        OP_E4
+2686: f0        MOVX @DPTR,A
+2687: f0        MOVX @DPTR,A
+2688: f0        MOVX @DPTR,A
+2689: f0        MOVX @DPTR,A
+268A: 74 23     OP_74
+268C: f0        MOVX @DPTR,A
+268D: 74 03     OP_74
+268F: f0        MOVX @DPTR,A
+2690: 74 77     OP_74
+2692: f0        MOVX @DPTR,A
+2693: 74 01     OP_74
+2695: f0        MOVX @DPTR,A
+2696: e4        OP_E4
+2697: f0        MOVX @DPTR,A
+2698: 74 02     OP_74
+269A: f0        MOVX @DPTR,A
+269B: e4        OP_E4
+269C: f0        MOVX @DPTR,A
+269D: 74 02     OP_74
+269F: f0        MOVX @DPTR,A
+26A0: e4        OP_E4
+26A1: f0        MOVX @DPTR,A
+26A2: 74 02     OP_74
+26A4: f0        MOVX @DPTR,A
+26A5: e4        OP_E4
+26A6: f0        MOVX @DPTR,A
+26A7: 74 02     OP_74
+26A9: f0        MOVX @DPTR,A
+26AA: e4        OP_E4
+26AB: f0        MOVX @DPTR,A
+26AC: 22        RET
+26AD: 53 d2 fe  ANL direct D2,#FE
+26B0: e4        OP_E4
+26B1: f5 db     MOV direct DB,A
+26B3: f5 dd     MOV direct DD,A
+26B5: 20 31 03  JB -> 26BB
+26B8: 02 27 58  LJMP -> 2758
+26BB: c2 31     CLR bit 31
+26BD: 20 32 03  JB -> 26C3
+26C0: 02 27 41  LJMP -> 2741
+26C3: fd        OP_FD
+26C4: 7f 0a     OP_7F
+26C6: 12 36 7c  LCALL -> 367C
+26C9: e4        OP_E4
+26CA: ff        OP_FF
+26CB: 12 27 5c  LCALL -> 275C
+26CE: ef        OP_EF
+26CF: 64 01     OP_64
+26D1: 70 03     JNZ -> 26D6
+26D3: 02 27 5b  LJMP -> 275B
+26D6: e4        OP_E4
+26D7: fd        OP_FD
+26D8: 7f 08     OP_7F
+26DA: 12 36 7c  LCALL -> 367C
+26DD: e5 48     MOV A,direct 48
+26DF: b4 02 15  CJNE -> 26F7
+26E2: 90 ff dc  MOV DPTR,#FFDC
+26E5: e0        MOVX A,@DPTR
+26E6: f5 49     MOV direct 49,A
+26E8: e0        MOVX A,@DPTR
+26E9: f5 49     MOV direct 49,A
+26EB: 60 02     JZ -> 26EF
+26ED: d2 35     SETB bit 35
+26EF: 85 4c 5c  MOV direct 5C,direct 4C
+26F2: 85 4e 5b  MOV direct 5B,direct 4E
+26F5: 80 61     SJMP -> 2758
+26F7: e5 48     MOV A,direct 48
+26F9: 64 03     OP_64
+26FB: 70 5b     JNZ -> 2758
+26FD: e5 45     MOV A,direct 45
+26FF: b4 ef 05  CJNE -> 2707
+2702: 85 50 54  MOV direct 54,direct 50
+2705: 80 51     SJMP -> 2758
+2707: e5 45     MOV A,direct 45
+2709: b4 f4 14  CJNE -> 2720
+270C: e5 4b     MOV A,direct 4B
+270E: b4 0b 05  CJNE -> 2716
+2711: c2 35     CLR bit 35
+2713: e4        OP_E4
+2714: f5 49     MOV direct 49,A
+2716: e5 4b     MOV A,direct 4B
+2718: 64 0c     OP_64
+271A: 70 3c     JNZ -> 2758
+271C: d2 35     SETB bit 35
+271E: 80 38     SJMP -> 2758
+2720: e5 45     MOV A,direct 45
+2722: 64 f5     OP_64
+2724: 70 32     JNZ -> 2758
+2726: 78 99     OP_78
+2728: a6 4a     OP_A6
+272A: 08        OP_08
+272B: a6 4b     OP_A6
+272D: 08        OP_08
+272E: a6 4c     OP_A6
+2730: 08        OP_08
+2731: a6 4d     OP_A6
+2733: 08        OP_08
+2734: a6 4e     OP_A6
+2736: 08        OP_08
+2737: a6 4f     OP_A6
+2739: 08        OP_08
+273A: a6 50     OP_A6
+273C: 08        OP_08
+273D: a6 51     OP_A6
+273F: 80 17     SJMP -> 2758
+2741: e4        OP_E4
+2742: fd        OP_FD
+2743: 7f 0a     OP_7F
+2745: 12 36 7c  LCALL -> 367C
+2748: e4        OP_E4
+2749: ff        OP_FF
+274A: 12 27 5c  LCALL -> 275C
+274D: ef        OP_EF
+274E: 64 01     OP_64
+2750: 60 09     JZ -> 275B
+2752: 85 4c 5b  MOV direct 5B,direct 4C
+2755: 85 4d 5c  MOV direct 5C,direct 4D
+2758: 12 36 c6  LCALL -> 36C6
+275B: 22        RET
+275C: 30 37 05  JNB -> 2764
+275F: d2 39     SETB bit 39
+2761: 7f 01     OP_7F
+2763: 22        RET
+2764: e4        OP_E4
+2765: fe        OP_FE
+2766: 74 4b     OP_74
+2768: 2e        OP_2E
+2769: f8        OP_F8
+276A: e6        OP_E6
+276B: fd        OP_FD
+276C: 74 4a     OP_74
+276E: 2e        OP_2E
+276F: f8        OP_F8
+2770: c6        OP_C6
+2771: ed        OP_ED
+2772: c6        OP_C6
+2773: 0e        OP_0E
+2774: be 08 ef  CJNE -> 2766
+2777: e5 4a     MOV A,direct 4A
+2779: 64 88     OP_64
+277B: 70 5a     JNZ -> 27D7
+277D: e5 4b     MOV A,direct 4B
+277F: 64 99     OP_64
+2781: 70 54     JNZ -> 27D7
+2783: e5 f2     MOV A,direct F2
+2785: 30 e0 05  JNB -> 278D
+2788: 43 8f 01  ORL direct 8F,#01
+278B: 80 f6     SJMP -> 2783
+278D: 75 db 11  MOV direct DB,#11
+2790: e4        OP_E4
+2791: f5 dd     MOV direct DD,A
+2793: e5 51     MOV A,direct 51
+2795: 62 4c     OP_62
+2797: 62 4d     OP_62
+2799: 62 4e     OP_62
+279B: 62 4f     OP_62
+279D: 62 50     OP_62
+279F: 63 4c 77  XRL direct 4C,#77
+27A2: 63 4d bb  XRL direct 4D,#BB
+27A5: 63 4e 11  XRL direct 4E,#11
+27A8: 63 4f bb  XRL direct 4F,#BB
+27AB: 63 50 77  XRL direct 50,#77
+27AE: 63 51 44  XRL direct 51,#44
+27B1: 75 fa 31  MOV direct FA,#31
+27B4: 90 ff dc  MOV DPTR,#FFDC
+27B7: 74 01     OP_74
+27B9: f0        MOVX @DPTR,A
+27BA: 74 88     OP_74
+27BC: f0        MOVX @DPTR,A
+27BD: 74 99     OP_74
+27BF: f0        MOVX @DPTR,A
+27C0: e5 4c     MOV A,direct 4C
+27C2: f0        MOVX @DPTR,A
+27C3: e5 4d     MOV A,direct 4D
+27C5: f0        MOVX @DPTR,A
+27C6: e5 4e     MOV A,direct 4E
+27C8: f0        MOVX @DPTR,A
+27C9: e5 4f     MOV A,direct 4F
+27CB: f0        MOVX @DPTR,A
+27CC: e5 50     MOV A,direct 50
+27CE: f0        MOVX @DPTR,A
+27CF: e5 51     MOV A,direct 51
+27D1: f0        MOVX @DPTR,A
+27D2: 43 f2 01  ORL direct F2,#01
+27D5: 80 1c     SJMP -> 27F3
+27D7: e5 4a     MOV A,direct 4A
+27D9: b4 43 0b  CJNE -> 27E7
+27DC: e5 4b     MOV A,direct 4B
+27DE: b4 68 06  CJNE -> 27E7
+27E1: e5 4c     MOV A,direct 4C
+27E3: 64 65     OP_64
+27E5: 60 03     JZ -> 27EA
+27E7: 7f 00     OP_7F
+27E9: 22        RET
+27EA: d2 37     SETB bit 37
+27EC: c2 39     CLR bit 39
+27EE: e4        OP_E4
+27EF: f5 43     MOV direct 43,A
+27F1: f5 44     MOV direct 44,A
+27F3: ef        OP_EF
+27F4: 70 05     JNZ -> 27FB
+27F6: 43 e1 01  ORL direct E1,#01
+27F9: 80 06     SJMP -> 2801
+27FB: bf 02 03  CJNE -> 2801
+27FE: 43 e3 01  ORL direct E3,#01
+2801: 7f 01     OP_7F
+2803: 22        RET
+2804: ab 05     OP_AB
+2806: aa 07     OP_AA
+2808: 12 37 72  LCALL -> 3772
+280B: 7f a0     OP_7F
+280D: 12 34 03  LCALL -> 3403
+2810: 12 36 35  LCALL -> 3635
+2813: af 03     OP_AF
+2815: 12 34 03  LCALL -> 3403
+2818: 12 36 35  LCALL -> 3635
+281B: af 02     OP_AF
+281D: 12 34 03  LCALL -> 3403
+2820: 12 36 35  LCALL -> 3635
+2823: 12 36 8d  LCALL -> 368D
+2826: 7f 05     OP_7F
+2828: 7e 00     OP_7E
+282A: 12 33 c2  LCALL -> 33C2
+282D: 12 37 72  LCALL -> 3772
+2830: 7f a1     OP_7F
+2832: 12 34 03  LCALL -> 3403
+2835: 12 36 35  LCALL -> 3635
+2838: 12 33 0d  LCALL -> 330D
+283B: ef        OP_EF
+283C: 64 65     OP_64
+283E: 70 55     JNZ -> 2895
+2840: 12 36 f8  LCALL -> 36F8
+2843: 12 33 0d  LCALL -> 330D
+2846: 78 86     OP_78
+2848: a6 07     OP_A6
+284A: 12 36 f8  LCALL -> 36F8
+284D: 12 33 0d  LCALL -> 330D
+2850: 78 5e     OP_78
+2852: a6 07     OP_A6
+2854: 12 36 f8  LCALL -> 36F8
+2857: 12 33 0d  LCALL -> 330D
+285A: 78 85     OP_78
+285C: a6 07     OP_A6
+285E: 12 36 f8  LCALL -> 36F8
+2861: 12 33 0d  LCALL -> 330D
+2864: ad 07     OP_AD
+2866: 12 36 f8  LCALL -> 36F8
+2869: c2 18     CLR bit 18
+286B: c2 0f     CLR bit 0F
+286D: c2 20     CLR bit 20
+286F: ed        OP_ED
+2870: 30 e2 02  JNB -> 2875
+2873: d2 18     SETB bit 18
+2875: ed        OP_ED
+2876: 30 e1 02  JNB -> 287B
+2879: d2 0f     SETB bit 0F
+287B: ed        OP_ED
+287C: 30 e0 02  JNB -> 2881
+287F: d2 20     SETB bit 20
+2881: 12 33 0d  LCALL -> 330D
+2884: 78 97     OP_78
+2886: ef        OP_EF
+2887: f6        OP_F6
+2888: d3        OP_D3
+2889: 94 01     OP_94
+288B: 40 02     JC -> 288F
+288D: e4        OP_E4
+288E: f6        OP_F6
+288F: 78 86     OP_78
+2891: e6        OP_E6
+2892: 78 5f     OP_78
+2894: f6        OP_F6
+2895: 12 36 cd  LCALL -> 36CD
+2898: 02 36 8d  LJMP -> 368D
+289B: 75 a7 95  MOV direct A7,#95
+289E: 7f 21     OP_7F
+28A0: 00        OP_00
+28A1: df fd     DJNZ Rn -> 28A0
+28A3: 75 9e e7  MOV direct 9E,#E7
+28A6: 75 9f 73  MOV direct 9F,#73
+28A9: 12 34 48  LCALL -> 3448
+28AC: e4        OP_E4
+28AD: f5 97     MOV direct 97,A
+28AF: f5 87     MOV direct 87,A
+28B1: f5 8e     MOV direct 8E,A
+28B3: 75 89 11  MOV direct 89,#11
+28B6: f5 88     MOV direct 88,A
+28B8: 75 8c b1  MOV direct 8C,#B1
+28BB: 75 8a e0  MOV direct 8A,#E0
+28BE: d2 8c     SETB bit 8C
+28C0: d2 a9     SETB bit A9
+28C2: 75 8d f9  MOV direct 8D,#F9
+28C5: 75 8b c0  MOV direct 8B,#C0
+28C8: c2 8e     CLR bit 8E
+28CA: d2 ab     SETB bit AB
+28CC: 75 cb f8  MOV direct CB,#F8
+28CF: 75 ca 30  MOV direct CA,#30
+28D2: f5 c8     MOV direct C8,A
+28D4: d2 ca     SETB bit CA
+28D6: 7f 32     OP_7F
+28D8: 12 36 22  LCALL -> 3622
+28DB: c2 44     CLR bit 44
+28DD: 53 96 f7  ANL direct 96,#F7
+28E0: 30 b1 1d  JNB -> 2900
+28E3: 7f 50     OP_7F
+28E5: 12 36 22  LCALL -> 3622
+28E8: 30 b1 15  JNB -> 2900
+28EB: d2 44     SETB bit 44
+28ED: 75 a1 b0  MOV direct A1,#B0
+28F0: 75 a2 60  MOV direct A2,#60
+28F3: 75 9e 01  MOV direct 9E,#01
+28F6: 75 9f 03  MOV direct 9F,#03
+28F9: d2 a8     SETB bit A8
+28FB: 75 b8 01  MOV direct B8,#01
+28FE: 80 0b     SJMP -> 290B
+2900: 75 9e 40  MOV direct 9E,#40
+2903: 75 9f 03  MOV direct 9F,#03
+2906: c2 a8     CLR bit A8
+2908: 75 b8 04  MOV direct B8,#04
+290B: d2 aa     SETB bit AA
+290D: d2 8a     SETB bit 8A
+290F: 43 96 1c  ORL direct 96,#1C
+2912: a2 b4     OP_A2
+2914: 92 30     OP_92
+2916: c2 2d     CLR bit 2D
+2918: c2 29     CLR bit 29
+291A: c2 2b     CLR bit 2B
+291C: c2 19     CLR bit 19
+291E: c2 1d     CLR bit 1D
+2920: e4        OP_E4
+2921: 78 98     OP_78
+2923: f6        OP_F6
+2924: c2 20     CLR bit 20
+2926: c2 28     CLR bit 28
+2928: c2 3f     CLR bit 3F
+292A: c2 3e     CLR bit 3E
+292C: c2 3d     CLR bit 3D
+292E: 18        OP_18
+292F: f6        OP_F6
+2930: 22        RET
+29C6: bb 01 06  CJNE -> 29CF
+29C9: 89 82     OP_89
+29CB: 8a 83     OP_8A
+29CD: e0        MOVX A,@DPTR
+29CE: 22        RET
+29CF: 50 02     JNC -> 29D3
+29D1: e7        OP_E7
+29D2: 22        RET
+29D3: bb fe 02  CJNE -> 29D8
+29D6: e3        OP_E3
+29D7: 22        RET
+29D8: 89 82     OP_89
+29DA: 8a 83     OP_8A
+29DC: e4        OP_E4
+29DD: 93        MOVC A,@A+DPTR
+29DE: 22        RET
+2A34: d0 83     OP_D0
+2A36: d0 82     OP_D0
+2A38: f8        OP_F8
+2A39: e4        OP_E4
+2A3A: 93        MOVC A,@A+DPTR
+2A3B: 70 12     JNZ -> 2A4F
+2A3D: 74 01     OP_74
+2A3F: 93        MOVC A,@A+DPTR
+2A40: 70 0d     JNZ -> 2A4F
+2A42: a3        OP_A3
+2A43: a3        OP_A3
+2A44: 93        MOVC A,@A+DPTR
+2A45: f8        OP_F8
+2A46: 74 01     OP_74
+2A48: 93        MOVC A,@A+DPTR
+2A49: f5 82     MOV direct 82,A
+2A4B: 88 83     OP_88
+2A4D: e4        OP_E4
+2A4E: 73        JMP @A+DPTR
+2A4F: 74 02     OP_74
+2A51: 93        MOVC A,@A+DPTR
+2A52: 68        OP_68
+2A53: 60 ef     JZ -> 2A44
+2A55: a3        OP_A3
+2A56: a3        OP_A3
+2A57: a3        OP_A3
+2A58: 80 df     SJMP -> 2A39
+2A5A: 90 ff dc  MOV DPTR,#FFDC
+2A5D: 74 01     OP_74
+2A5F: f0        MOVX @DPTR,A
+2A60: e4        OP_E4
+2A61: f0        MOVX @DPTR,A
+2A62: e5 2b     MOV A,direct 2B
+2A64: f0        MOVX @DPTR,A
+2A65: e5 2c     MOV A,direct 2C
+2A67: f0        MOVX @DPTR,A
+2A68: e4        OP_E4
+2A69: f0        MOVX @DPTR,A
+2A6A: f0        MOVX @DPTR,A
+2A6B: e5 2f     MOV A,direct 2F
+2A6D: f0        MOVX @DPTR,A
+2A6E: e5 30     MOV A,direct 30
+2A70: f0        MOVX @DPTR,A
+2A71: e5 2d     MOV A,direct 2D
+2A73: f0        MOVX @DPTR,A
+2A74: e5 2e     MOV A,direct 2E
+2A76: f0        MOVX @DPTR,A
+2A77: e4        OP_E4
+2A78: f0        MOVX @DPTR,A
+2A79: f0        MOVX @DPTR,A
+2A7A: f0        MOVX @DPTR,A
+2A7B: f0        MOVX @DPTR,A
+2A7C: e5 33     MOV A,direct 33
+2A7E: f0        MOVX @DPTR,A
+2A7F: e5 31     MOV A,direct 31
+2A81: f0        MOVX @DPTR,A
+2A82: e5 34     MOV A,direct 34
+2A84: f0        MOVX @DPTR,A
+2A85: e5 32     MOV A,direct 32
+2A87: f0        MOVX @DPTR,A
+2A88: e5 3b     MOV A,direct 3B
+2A8A: f0        MOVX @DPTR,A
+2A8B: e5 3c     MOV A,direct 3C
+2A8D: f0        MOVX @DPTR,A
+2A8E: e5 39     MOV A,direct 39
+2A90: f0        MOVX @DPTR,A
+2A91: e5 3a     MOV A,direct 3A
+2A93: f0        MOVX @DPTR,A
+2A94: e5 35     MOV A,direct 35
+2A96: f0        MOVX @DPTR,A
+2A97: e5 36     MOV A,direct 36
+2A99: f0        MOVX @DPTR,A
+2A9A: e5 37     MOV A,direct 37
+2A9C: f0        MOVX @DPTR,A
+2A9D: e5 38     MOV A,direct 38
+2A9F: f0        MOVX @DPTR,A
+2AA0: e4        OP_E4
+2AA1: f0        MOVX @DPTR,A
+2AA2: f0        MOVX @DPTR,A
+2AA3: f0        MOVX @DPTR,A
+2AA4: 74 03     OP_74
+2AA6: f0        MOVX @DPTR,A
+2AA7: 74 ef     OP_74
+2AA9: f0        MOVX @DPTR,A
+2AAA: 74 10     OP_74
+2AAC: f0        MOVX @DPTR,A
+2AAD: e4        OP_E4
+2AAE: f0        MOVX @DPTR,A
+2AAF: f0        MOVX @DPTR,A
+2AB0: f0        MOVX @DPTR,A
+2AB1: f0        MOVX @DPTR,A
+2AB2: 74 02     OP_74
+2AB4: f0        MOVX @DPTR,A
+2AB5: 74 12     OP_74
+2AB7: f0        MOVX @DPTR,A
+2AB8: 74 77     OP_74
+2ABA: f0        MOVX @DPTR,A
+2ABB: 74 01     OP_74
+2ABD: f0        MOVX @DPTR,A
+2ABE: e5 49     MOV A,direct 49
+2AC0: 60 08     JZ -> 2ACA
+2AC2: c3        OP_C3
+2AC3: 74 1e     OP_74
+2AC5: 95 49     OP_95
+2AC7: f0        MOVX @DPTR,A
+2AC8: 80 06     SJMP -> 2AD0
+2ACA: 90 ff dc  MOV DPTR,#FFDC
+2ACD: 74 80     OP_74
+2ACF: f0        MOVX @DPTR,A
+2AD0: 90 ff dc  MOV DPTR,#FFDC
+2AD3: 74 02     OP_74
+2AD5: f0        MOVX @DPTR,A
+2AD6: e4        OP_E4
+2AD7: f0        MOVX @DPTR,A
+2AD8: 74 02     OP_74
+2ADA: f0        MOVX @DPTR,A
+2ADB: e4        OP_E4
+2ADC: f0        MOVX @DPTR,A
+2ADD: 04        OP_04
+2ADE: f0        MOVX @DPTR,A
+2ADF: 74 80     OP_74
+2AE1: f0        MOVX @DPTR,A
+2AE2: 74 02     OP_74
+2AE4: f0        MOVX @DPTR,A
+2AE5: e4        OP_E4
+2AE6: f0        MOVX @DPTR,A
+2AE7: 22        RET
+2AE8: 90 ff dc  MOV DPTR,#FFDC
+2AEB: 74 01     OP_74
+2AED: f0        MOVX @DPTR,A
+2AEE: e4        OP_E4
+2AEF: f0        MOVX @DPTR,A
+2AF0: e5 2b     MOV A,direct 2B
+2AF2: f0        MOVX @DPTR,A
+2AF3: e5 2c     MOV A,direct 2C
+2AF5: f0        MOVX @DPTR,A
+2AF6: e4        OP_E4
+2AF7: f0        MOVX @DPTR,A
+2AF8: f0        MOVX @DPTR,A
+2AF9: e5 2f     MOV A,direct 2F
+2AFB: f0        MOVX @DPTR,A
+2AFC: e5 30     MOV A,direct 30
+2AFE: f0        MOVX @DPTR,A
+2AFF: e5 2d     MOV A,direct 2D
+2B01: f0        MOVX @DPTR,A
+2B02: e5 2e     MOV A,direct 2E
+2B04: f0        MOVX @DPTR,A
+2B05: e4        OP_E4
+2B06: f0        MOVX @DPTR,A
+2B07: f0        MOVX @DPTR,A
+2B08: f0        MOVX @DPTR,A
+2B09: f0        MOVX @DPTR,A
+2B0A: e5 33     MOV A,direct 33
+2B0C: f0        MOVX @DPTR,A
+2B0D: e5 31     MOV A,direct 31
+2B0F: f0        MOVX @DPTR,A
+2B10: e5 34     MOV A,direct 34
+2B12: f0        MOVX @DPTR,A
+2B13: e5 32     MOV A,direct 32
+2B15: f0        MOVX @DPTR,A
+2B16: e5 3b     MOV A,direct 3B
+2B18: f0        MOVX @DPTR,A
+2B19: e5 3c     MOV A,direct 3C
+2B1B: f0        MOVX @DPTR,A
+2B1C: e5 39     MOV A,direct 39
+2B1E: f0        MOVX @DPTR,A
+2B1F: e5 3a     MOV A,direct 3A
+2B21: f0        MOVX @DPTR,A
+2B22: e5 35     MOV A,direct 35
+2B24: f0        MOVX @DPTR,A
+2B25: e5 36     MOV A,direct 36
+2B27: f0        MOVX @DPTR,A
+2B28: e5 37     MOV A,direct 37
+2B2A: f0        MOVX @DPTR,A
+2B2B: e5 38     MOV A,direct 38
+2B2D: f0        MOVX @DPTR,A
+2B2E: e4        OP_E4
+2B2F: f0        MOVX @DPTR,A
+2B30: f0        MOVX @DPTR,A
+2B31: f0        MOVX @DPTR,A
+2B32: 74 03     OP_74
+2B34: f0        MOVX @DPTR,A
+2B35: 74 ef     OP_74
+2B37: f0        MOVX @DPTR,A
+2B38: 74 10     OP_74
+2B3A: f0        MOVX @DPTR,A
+2B3B: e4        OP_E4
+2B3C: f0        MOVX @DPTR,A
+2B3D: f0        MOVX @DPTR,A
+2B3E: f0        MOVX @DPTR,A
+2B3F: f0        MOVX @DPTR,A
+2B40: 74 02     OP_74
+2B42: f0        MOVX @DPTR,A
+2B43: 74 12     OP_74
+2B45: f0        MOVX @DPTR,A
+2B46: 74 77     OP_74
+2B48: f0        MOVX @DPTR,A
+2B49: 74 01     OP_74
+2B4B: f0        MOVX @DPTR,A
+2B4C: e5 49     MOV A,direct 49
+2B4E: 60 08     JZ -> 2B58
+2B50: c3        OP_C3
+2B51: 74 1e     OP_74
+2B53: 95 49     OP_95
+2B55: f0        MOVX @DPTR,A
+2B56: 80 06     SJMP -> 2B5E
+2B58: 90 ff dc  MOV DPTR,#FFDC
+2B5B: 74 80     OP_74
+2B5D: f0        MOVX @DPTR,A
+2B5E: 90 ff dc  MOV DPTR,#FFDC
+2B61: 74 02     OP_74
+2B63: f0        MOVX @DPTR,A
+2B64: e4        OP_E4
+2B65: f0        MOVX @DPTR,A
+2B66: 74 02     OP_74
+2B68: f0        MOVX @DPTR,A
+2B69: e4        OP_E4
+2B6A: f0        MOVX @DPTR,A
+2B6B: 04        OP_04
+2B6C: f0        MOVX @DPTR,A
+2B6D: 74 80     OP_74
+2B6F: f0        MOVX @DPTR,A
+2B70: 74 02     OP_74
+2B72: f0        MOVX @DPTR,A
+2B73: e4        OP_E4
+2B74: f0        MOVX @DPTR,A
+2B75: 22        RET
+2B76: 78 5e     OP_78
+2B78: e6        OP_E6
+2B79: 64 02     OP_64
+2B7B: 70 0a     JNZ -> 2B87
+2B7D: 75 db 12  MOV direct DB,#12
+2B80: f5 dd     MOV direct DD,A
+2B82: 90 ff dc  MOV DPTR,#FFDC
+2B85: 80 27     SJMP -> 2BAE
+2B87: 30 3a 75  JNB -> 2BFF
+2B8A: e5 f3     MOV A,direct F3
+2B8C: 20 e0 70  JB -> 2BFF
+2B8F: 20 32 6d  JB -> 2BFF
+2B92: e5 f3     MOV A,direct F3
+2B94: 20 e0 68  JB -> 2BFF
+2B97: e5 3f     MOV A,direct 3F
+2B99: f4        OP_F4
+2B9A: ff        OP_FF
+2B9B: 0f        OP_0F
+2B9C: 75 db 12  MOV direct DB,#12
+2B9F: e4        OP_E4
+2BA0: f5 dd     MOV direct DD,A
+2BA2: 78 86     OP_78
+2BA4: e6        OP_E6
+2BA5: fe        OP_FE
+2BA6: 64 01     OP_64
+2BA8: 60 0f     JZ -> 2BB9
+2BAA: 90 ff dc  MOV DPTR,#FFDC
+2BAD: e4        OP_E4
+2BAE: f0        MOVX @DPTR,A
+2BAF: f0        MOVX @DPTR,A
+2BB0: f0        MOVX @DPTR,A
+2BB1: f0        MOVX @DPTR,A
+2BB2: 75 fb 04  MOV direct FB,#04
+2BB5: 43 f3 01  ORL direct F3,#01
+2BB8: 22        RET
+2BB9: 90 ff dc  MOV DPTR,#FFDC
+2BBC: e4        OP_E4
+2BBD: f0        MOVX @DPTR,A
+2BBE: ee        OP_EE
+2BBF: 70 04     JNZ -> 2BC5
+2BC1: f0        MOVX @DPTR,A
+2BC2: f0        MOVX @DPTR,A
+2BC3: 80 09     SJMP -> 2BCE
+2BC5: 78 86     OP_78
+2BC7: e6        OP_E6
+2BC8: 90 ff dc  MOV DPTR,#FFDC
+2BCB: e4        OP_E4
+2BCC: f0        MOVX @DPTR,A
+2BCD: f0        MOVX @DPTR,A
+2BCE: e5 2b     MOV A,direct 2B
+2BD0: 30 e0 10  JNB -> 2BE3
+2BD3: ef        OP_EF
+2BD4: 60 0d     JZ -> 2BE3
+2BD6: 30 e7 05  JNB -> 2BDE
+2BD9: 75 3d 01  MOV direct 3D,#01
+2BDC: 80 08     SJMP -> 2BE6
+2BDE: 75 3d ff  MOV direct 3D,#FF
+2BE1: 80 03     SJMP -> 2BE6
+2BE3: e4        OP_E4
+2BE4: f5 3d     MOV direct 3D,A
+2BE6: 90 ff dc  MOV DPTR,#FFDC
+2BE9: 20 18 05  JB -> 2BF1
+2BEC: e5 3d     MOV A,direct 3D
+2BEE: f0        MOVX @DPTR,A
+2BEF: 80 02     SJMP -> 2BF3
+2BF1: e4        OP_E4
+2BF2: f0        MOVX @DPTR,A
+2BF3: 75 fb 04  MOV direct FB,#04
+2BF6: 43 f3 01  ORL direct F3,#01
+2BF9: e4        OP_E4
+2BFA: 78 a5     OP_78
+2BFC: f6        OP_F6
+2BFD: f5 3f     MOV direct 3F,A
+2BFF: 22        RET
+2C00: e5 4e     MOV A,direct 4E
+2C02: 12 2a 34  LCALL -> 2A34
+2C33: ae e1     OP_AE
+2C35: 80 37     SJMP -> 2C6E
+2C37: ae e2     OP_AE
+2C39: 80 33     SJMP -> 2C6E
+2C3B: ae e3     OP_AE
+2C3D: 80 2f     SJMP -> 2C6E
+2C3F: ae e4     OP_AE
+2C41: 80 2b     SJMP -> 2C6E
+2C43: ae e5     OP_AE
+2C45: 80 27     SJMP -> 2C6E
+2C47: ae e6     OP_AE
+2C49: 80 23     SJMP -> 2C6E
+2C4B: ae e7     OP_AE
+2C4D: 80 1f     SJMP -> 2C6E
+2C4F: ae f1     OP_AE
+2C51: 80 1b     SJMP -> 2C6E
+2C53: ae f2     OP_AE
+2C55: 80 17     SJMP -> 2C6E
+2C57: ae f3     OP_AE
+2C59: 80 13     SJMP -> 2C6E
+2C5B: ae f4     OP_AE
+2C5D: 80 0f     SJMP -> 2C6E
+2C5F: ae f5     OP_AE
+2C61: 80 0b     SJMP -> 2C6E
+2C63: ae f6     OP_AE
+2C65: 80 07     SJMP -> 2C6E
+2C67: ae f7     OP_AE
+2C69: 80 03     SJMP -> 2C6E
+2C6B: 02 37 5e  LJMP -> 375E
+2C6E: cf        OP_CF
+2C6F: ee        OP_EE
+2C70: cf        OP_CF
+2C71: 12 37 4d  LCALL -> 374D
+2C74: 90 ff dc  MOV DPTR,#FFDC
+2C77: ef        OP_EF
+2C78: f0        MOVX @DPTR,A
+2C79: e4        OP_E4
+2C7A: f0        MOVX @DPTR,A
+2C7B: 75 f9 02  MOV direct F9,#02
+2C7E: 12 36 c6  LCALL -> 36C6
+2C81: 22        RET
+2C82: c0 e0     OP_C0
+2C84: c0 d0     OP_C0
+2C86: 75 d0 00  MOV direct D0,#00
+2C89: 75 8c 83  MOV direct 8C,#83
+2C8C: 75 8a 00  MOV direct 8A,#00
+2C8F: 20 c1 1b  JB -> 2CAD
+2C92: e5 42     MOV A,direct 42
+2C94: c3        OP_C3
+2C95: 94 1f     OP_94
+2C97: 50 04     JNC -> 2C9D
+2C99: 05 42     OP_05
+2C9B: 80 60     SJMP -> 2CFD
+2C9D: c2 8c     CLR bit 8C
+2C9F: c2 0a     CLR bit 0A
+2CA1: c2 2f     CLR bit 2F
+2CA3: 78 6a     OP_78
+2CA5: 76 00     OP_76
+2CA7: 78 6d     OP_78
+2CA9: 76 00     OP_76
+2CAB: 80 50     SJMP -> 2CFD
+2CAD: e5 42     MOV A,direct 42
+2CAF: c3        OP_C3
+2CB0: 94 0a     OP_94
+2CB2: 50 12     JNC -> 2CC6
+2CB4: 05 42     OP_05
+2CB6: a2 b4     OP_A2
+2CB8: 92 1d     OP_92
+2CBA: a2 1d     OP_A2
+2CBC: 30 19 01  JNB -> 2CC0
+2CBF: b3        OP_B3
+2CC0: 50 3b     JNC -> 2CFD
+2CC2: c2 2b     CLR bit 2B
+2CC4: 80 37     SJMP -> 2CFD
+2CC6: c2 8c     CLR bit 8C
+2CC8: c2 0a     CLR bit 0A
+2CCA: c2 2f     CLR bit 2F
+2CCC: 78 6d     OP_78
+2CCE: 76 00     OP_76
+2CD0: 78 6a     OP_78
+2CD2: 76 00     OP_76
+2CD4: 75 3f 00  MOV direct 3F,#00
+2CD7: 75 30 80  MOV direct 30,#80
+2CDA: 75 34 00  MOV direct 34,#00
+2CDD: 53 2b af  ANL direct 2B,#AF
+2CE0: 78 6f     OP_78
+2CE2: 76 00     OP_76
+2CE4: c2 2c     CLR bit 2C
+2CE6: c2 2a     CLR bit 2A
+2CE8: 78 86     OP_78
+2CEA: e6        OP_E6
+2CEB: b4 01 04  CJNE -> 2CF2
+2CEE: 78 8b     OP_78
+2CF0: 76 00     OP_76
+2CF2: c2 40     CLR bit 40
+2CF4: c2 41     CLR bit 41
+2CF6: 78 89     OP_78
+2CF8: 76 00     OP_76
+2CFA: 08        OP_08
+2CFB: 76 00     OP_76
+2CFD: d0 d0     OP_D0
+2CFF: d0 e0     OP_D0
+2D01: 32        RETI
+2D02: ab 05     OP_AB
+2D04: aa 07     OP_AA
+2D06: e4        OP_E4
+2D07: f9        OP_F9
+2D08: 12 37 72  LCALL -> 3772
+2D0B: 7f a0     OP_7F
+2D0D: 12 34 03  LCALL -> 3403
+2D10: 12 36 35  LCALL -> 3635
+2D13: af 03     OP_AF
+2D15: 12 34 03  LCALL -> 3403
+2D18: 12 36 35  LCALL -> 3635
+2D1B: af 02     OP_AF
+2D1D: 12 34 03  LCALL -> 3403
+2D20: 12 36 35  LCALL -> 3635
+2D23: 7f 05     OP_7F
+2D25: 7e 00     OP_7E
+2D27: 12 33 c2  LCALL -> 33C2
+2D2A: 7f 65     OP_7F
+2D2C: 12 34 03  LCALL -> 3403
+2D2F: 12 36 35  LCALL -> 3635
+2D32: 78 86     OP_78
+2D34: e6        OP_E6
+2D35: ff        OP_FF
+2D36: 12 34 03  LCALL -> 3403
+2D39: 12 36 35  LCALL -> 3635
+2D3C: 78 5e     OP_78
+2D3E: e6        OP_E6
+2D3F: ff        OP_FF
+2D40: 12 34 03  LCALL -> 3403
+2D43: 12 36 35  LCALL -> 3635
+2D46: 78 85     OP_78
+2D48: e6        OP_E6
+2D49: ff        OP_FF
+2D4A: 12 34 03  LCALL -> 3403
+2D4D: 12 36 35  LCALL -> 3635
+2D50: 30 18 02  JNB -> 2D55
+2D53: 79 04     OP_79
+2D55: 30 0f 03  JNB -> 2D5B
+2D58: 43 01 02  ORL direct 01,#02
+2D5B: 30 20 03  JNB -> 2D61
+2D5E: 43 01 01  ORL direct 01,#01
+2D61: af 01     OP_AF
+2D63: 12 34 03  LCALL -> 3403
+2D66: 12 36 35  LCALL -> 3635
+2D69: 78 97     OP_78
+2D6B: e6        OP_E6
+2D6C: ff        OP_FF
+2D6D: 12 34 03  LCALL -> 3403
+2D70: 12 36 35  LCALL -> 3635
+2D73: 12 36 8d  LCALL -> 368D
+2D76: 7f 05     OP_7F
+2D78: 7e 00     OP_7E
+2D7A: 02 33 c2  LJMP -> 33C2
+2D7D: 20 02 50  JB -> 2DD0
+2D80: e5 2f     MOV A,direct 2F
+2D82: c3        OP_C3
+2D83: 94 40     OP_94
+2D85: 50 03     JNC -> 2D8A
+2D87: 43 2b 80  ORL direct 2B,#80
+2D8A: e5 2f     MOV A,direct 2F
+2D8C: d3        OP_D3
+2D8D: 94 c0     OP_94
+2D8F: 40 03     JC -> 2D94
+2D91: 43 2b 20  ORL direct 2B,#20
+2D94: e5 30     MOV A,direct 30
+2D96: c3        OP_C3
+2D97: 94 40     OP_94
+2D99: 50 03     JNC -> 2D9E
+2D9B: 43 2b 10  ORL direct 2B,#10
+2D9E: e5 30     MOV A,direct 30
+2DA0: d3        OP_D3
+2DA1: 94 c0     OP_94
+2DA3: 40 03     JC -> 2DA8
+2DA5: 43 2b 40  ORL direct 2B,#40
+2DA8: e5 2d     MOV A,direct 2D
+2DAA: c3        OP_C3
+2DAB: 94 40     OP_94
+2DAD: 50 03     JNC -> 2DB2
+2DAF: 43 2c 80  ORL direct 2C,#80
+2DB2: e5 2d     MOV A,direct 2D
+2DB4: d3        OP_D3
+2DB5: 94 c0     OP_94
+2DB7: 40 03     JC -> 2DBC
+2DB9: 43 2c 20  ORL direct 2C,#20
+2DBC: e5 2e     MOV A,direct 2E
+2DBE: c3        OP_C3
+2DBF: 94 40     OP_94
+2DC1: 50 03     JNC -> 2DC6
+2DC3: 43 2c 10  ORL direct 2C,#10
+2DC6: e5 2e     MOV A,direct 2E
+2DC8: d3        OP_D3
+2DC9: 94 c0     OP_94
+2DCB: 40 03     JC -> 2DD0
+2DCD: 43 2c 40  ORL direct 2C,#40
+2DD0: 05 19     OP_05
+2DD2: e5 19     MOV A,direct 19
+2DD4: 70 02     JNZ -> 2DD8
+2DD6: 05 18     OP_05
+2DD8: d3        OP_D3
+2DD9: 94 2c     OP_94
+2DDB: e5 18     MOV A,direct 18
+2DDD: 94 01     OP_94
+2DDF: 40 13     JC -> 2DF4
+2DE1: e4        OP_E4
+2DE2: f5 5c     MOV direct 5C,A
+2DE4: f5 5b     MOV direct 5B,A
+2DE6: f5 1c     MOV direct 1C,A
+2DE8: f5 1b     MOV direct 1B,A
+2DEA: 30 00 07  JNB -> 2DF4
+2DED: c2 af     CLR bit AF
+2DEF: 12 31 ce  LCALL -> 31CE
+2DF2: d2 af     SETB bit AF
+2DF4: 22        RET
+2DF5: 53 d2 fb  ANL direct D2,#FB
+2DF8: 75 db 02  MOV direct DB,#02
+2DFB: e4        OP_E4
+2DFC: f5 dd     MOV direct DD,A
+2DFE: 30 32 36  JNB -> 2E37
+2E01: 7d 02     OP_7D
+2E03: 7f 0a     OP_7F
+2E05: 12 36 7c  LCALL -> 367C
+2E08: 7f 02     OP_7F
+2E0A: 12 27 5c  LCALL -> 275C
+2E0D: ef        OP_EF
+2E0E: 64 01     OP_64
+2E10: 60 45     JZ -> 2E57
+2E12: 7d 02     OP_7D
+2E14: 7f 08     OP_7F
+2E16: 12 36 7c  LCALL -> 367C
+2E19: e5 4a     MOV A,direct 4A
+2E1B: 64 01     OP_64
+2E1D: 70 35     JNZ -> 2E54
+2E1F: 90 ff dc  MOV DPTR,#FFDC
+2E22: e0        MOVX A,@DPTR
+2E23: f5 49     MOV direct 49,A
+2E25: e0        MOVX A,@DPTR
+2E26: f5 49     MOV direct 49,A
+2E28: e0        MOVX A,@DPTR
+2E29: f5 49     MOV direct 49,A
+2E2B: 60 02     JZ -> 2E2F
+2E2D: d2 35     SETB bit 35
+2E2F: 85 4d 5c  MOV direct 5C,direct 4D
+2E32: 85 4f 5b  MOV direct 5B,direct 4F
+2E35: 80 1d     SJMP -> 2E54
+2E37: 7d 02     OP_7D
+2E39: 7f 03     OP_7F
+2E3B: 12 36 7c  LCALL -> 367C
+2E3E: 7f 02     OP_7F
+2E40: 12 27 5c  LCALL -> 275C
+2E43: ef        OP_EF
+2E44: 64 01     OP_64
+2E46: 60 0f     JZ -> 2E57
+2E48: e4        OP_E4
+2E49: 78 98     OP_78
+2E4B: f6        OP_F6
+2E4C: 78 8e     OP_78
+2E4E: a6 4a     OP_A6
+2E50: 78 8f     OP_78
+2E52: a6 4b     OP_A6
+2E54: 43 e3 01  ORL direct E3,#01
+2E57: 22        RET
+2E58: 30 3a 52  JNB -> 2EAD
+2E5B: e5 f4     MOV A,direct F4
+2E5D: 20 e0 4d  JB -> 2EAD
+2E60: 20 32 4a  JB -> 2EAD
+2E63: 75 db 13  MOV direct DB,#13
+2E66: e4        OP_E4
+2E67: f5 dd     MOV direct DD,A
+2E69: 78 86     OP_78
+2E6B: e6        OP_E6
+2E6C: 64 01     OP_64
+2E6E: 60 0c     JZ -> 2E7C
+2E70: 90 ff dc  MOV DPTR,#FFDC
+2E73: e4        OP_E4
+2E74: f0        MOVX @DPTR,A
+2E75: f0        MOVX @DPTR,A
+2E76: f0        MOVX @DPTR,A
+2E77: f0        MOVX @DPTR,A
+2E78: f0        MOVX @DPTR,A
+2E79: f0        MOVX @DPTR,A
+2E7A: 80 29     SJMP -> 2EA5
+2E7C: 79 90     OP_79
+2E7E: e7        OP_E7
+2E7F: 78 89     OP_78
+2E81: 66        OP_66
+2E82: 70 06     JNZ -> 2E8A
+2E84: 09        OP_09
+2E85: e7        OP_E7
+2E86: 08        OP_08
+2E87: 66        OP_66
+2E88: 60 23     JZ -> 2EAD
+2E8A: 78 89     OP_78
+2E8C: e6        OP_E6
+2E8D: ff        OP_FF
+2E8E: 78 90     OP_78
+2E90: f6        OP_F6
+2E91: 78 8a     OP_78
+2E93: e6        OP_E6
+2E94: fe        OP_FE
+2E95: 78 91     OP_78
+2E97: f6        OP_F6
+2E98: 90 ff dc  MOV DPTR,#FFDC
+2E9B: e4        OP_E4
+2E9C: f0        MOVX @DPTR,A
+2E9D: f0        MOVX @DPTR,A
+2E9E: f0        MOVX @DPTR,A
+2E9F: f0        MOVX @DPTR,A
+2EA0: ef        OP_EF
+2EA1: f0        MOVX @DPTR,A
+2EA2: ee        OP_EE
+2EA3: f0        MOVX @DPTR,A
+2EA4: e4        OP_E4
+2EA5: f0        MOVX @DPTR,A
+2EA6: f0        MOVX @DPTR,A
+2EA7: 75 fc 08  MOV direct FC,#08
+2EAA: 43 f4 01  ORL direct F4,#01
+2EAD: 22        RET
+2EAE: e4        OP_E4
+2EAF: f5 db     MOV direct DB,A
+2EB1: 75 de 08  MOV direct DE,#08
+2EB4: 75 db 01  MOV direct DB,#01
+2EB7: 75 de 08  MOV direct DE,#08
+2EBA: 75 db 02  MOV direct DB,#02
+2EBD: 75 de 10  MOV direct DE,#10
+2EC0: 75 db 03  MOV direct DB,#03
+2EC3: 75 de 10  MOV direct DE,#10
+2EC6: 75 db 04  MOV direct DB,#04
+2EC9: 75 de 10  MOV direct DE,#10
+2ECC: 75 db 05  MOV direct DB,#05
+2ECF: 75 de 10  MOV direct DE,#10
+2ED2: 75 db 06  MOV direct DB,#06
+2ED5: 75 de 10  MOV direct DE,#10
+2ED8: 75 db 10  MOV direct DB,#10
+2EDB: 75 de 18  MOV direct DE,#18
+2EDE: 75 db 11  MOV direct DB,#11
+2EE1: 75 de 20  MOV direct DE,#20
+2EE4: 75 db 12  MOV direct DB,#12
+2EE7: 75 de 21  MOV direct DE,#21
+2EEA: 75 db 13  MOV direct DB,#13
+2EED: 75 de 23  MOV direct DE,#23
+2EF0: 75 db 14  MOV direct DB,#14
+2EF3: 75 de 25  MOV direct DE,#25
+2EF6: 75 db 15  MOV direct DB,#15
+2EF9: 75 de 25  MOV direct DE,#25
+2EFC: 75 db 16  MOV direct DB,#16
+2EFF: 75 de 25  MOV direct DE,#25
+2F02: 22        RET
+2F03: e4        OP_E4
+2F04: f5 96     MOV direct 96,A
+2F06: 75 91 ff  MOV direct 91,#FF
+2F09: f5 80     MOV direct 80,A
+2F0B: 75 92 ff  MOV direct 92,#FF
+2F0E: f5 90     MOV direct 90,A
+2F10: 75 94 5e  MOV direct 94,#5E
+2F13: 75 b0 7e  MOV direct B0,#7E
+2F16: 75 8f 21  MOV direct 8F,#21
+2F19: 43 d1 02  ORL direct D1,#02
+2F1C: 53 d9 f0  ANL direct D9,#F0
+2F1F: 43 87 02  ORL direct 87,#02
+2F22: 7f 05     OP_7F
+2F24: 12 37 11  LCALL -> 3711
+2F27: 43 d9 c0  ORL direct D9,#C0
+2F2A: e5 d9     MOV A,direct D9
+2F2C: 54 0a     OP_54
+2F2E: 70 15     JNZ -> 2F45
+2F30: 43 d9 10  ORL direct D9,#10
+2F33: 75 8c b1  MOV direct 8C,#B1
+2F36: 75 8a e0  MOV direct 8A,#E0
+2F39: c2 8d     CLR bit 8D
+2F3B: d2 8c     SETB bit 8C
+2F3D: 30 8d fd  JNB -> 2F3D
+2F40: c2 8c     CLR bit 8C
+2F42: 53 d9 ef  ANL direct D9,#EF
+2F45: 53 d1 fd  ANL direct D1,#FD
+2F48: 53 d9 f0  ANL direct D9,#F0
+2F4B: 12 34 48  LCALL -> 3448
+2F4E: 43 96 1c  ORL direct 96,#1C
+2F51: 75 8f 23  MOV direct 8F,#23
+2F54: 22        RET
+2F55: 12 33 3b  LCALL -> 333B
+2F58: e4        OP_E4
+2F59: f5 42     MOV direct 42,A
+2F5B: 78 79     OP_78
+2F5D: f6        OP_F6
+2F5E: c2 0a     CLR bit 0A
+2F60: c2 0b     CLR bit 0B
+2F62: d2 08     SETB bit 08
+2F64: c2 09     CLR bit 09
+2F66: f5 41     MOV direct 41,A
+2F68: c2 0c     CLR bit 0C
+2F6A: c2 0d     CLR bit 0D
+2F6C: d2 0f     SETB bit 0F
+2F6E: 78 84     OP_78
+2F70: 76 fa     OP_76
+2F72: 78 61     OP_78
+2F74: f6        OP_F6
+2F75: c2 0e     CLR bit 0E
+2F77: f5 2a     MOV direct 2A,A
+2F79: c2 1e     CLR bit 1E
+2F7B: f5 29     MOV direct 29,A
+2F7D: f5 40     MOV direct 40,A
+2F7F: c2 2f     CLR bit 2F
+2F81: c2 18     CLR bit 18
+2F83: 78 86     OP_78
+2F85: f6        OP_F6
+2F86: 78 5f     OP_78
+2F88: f6        OP_F6
+2F89: 18        OP_18
+2F8A: f6        OP_F6
+2F8B: 78 85     OP_78
+2F8D: f6        OP_F6
+2F8E: 78 7a     OP_78
+2F90: f6        OP_F6
+2F91: 08        OP_08
+2F92: f6        OP_F6
+2F93: 08        OP_08
+2F94: f6        OP_F6
+2F95: 08        OP_08
+2F96: f6        OP_F6
+2F97: 08        OP_08
+2F98: f6        OP_F6
+2F99: 08        OP_08
+2F9A: f6        OP_F6
+2F9B: 08        OP_08
+2F9C: f6        OP_F6
+2F9D: 08        OP_08
+2F9E: f6        OP_F6
+2F9F: c2 2c     CLR bit 2C
+2FA1: c2 2a     CLR bit 2A
+2FA3: 78 8b     OP_78
+2FA5: f6        OP_F6
+2FA6: 22        RET
+2FA7: e5 4d     MOV A,direct 4D
+2FA9: 45 4e     OP_45
+2FAB: 45 4f     OP_45
+2FAD: 45 50     OP_45
+2FAF: 45 51     OP_45
+2FB1: 70 3d     JNZ -> 2FF0
+2FB3: 20 3c 03  JB -> 2FB9
+2FB6: 30 3a 35  JNB -> 2FEE
+2FB9: e5 4c     MOV A,direct 4C
+2FBB: b4 01 19  CJNE -> 2FD7
+2FBE: c2 3c     CLR bit 3C
+2FC0: d2 3a     SETB bit 3A
+2FC2: 43 d1 04  ORL direct D1,#04
+2FC5: 78 a6     OP_78
+2FC7: a6 4c     OP_A6
+2FC9: 75 f4 c0  MOV direct F4,#C0
+2FCC: 75 e3 c1  MOV direct E3,#C1
+2FCF: 75 f2 c0  MOV direct F2,#C0
+2FD2: 75 f3 c0  MOV direct F3,#C0
+2FD5: 80 14     SJMP -> 2FEB
+2FD7: e5 4c     MOV A,direct 4C
+2FD9: 70 15     JNZ -> 2FF0
+2FDB: d2 3c     SETB bit 3C
+2FDD: c2 3a     CLR bit 3A
+2FDF: 78 a6     OP_78
+2FE1: a6 4c     OP_A6
+2FE3: f5 f4     MOV direct F4,A
+2FE5: f5 e3     MOV direct E3,A
+2FE7: f5 f2     MOV direct F2,A
+2FE9: f5 f3     MOV direct F3,A
+2FEB: 02 36 c6  LJMP -> 36C6
+2FEE: 80 00     SJMP -> 2FF0
+2FF0: 12 37 5e  LCALL -> 375E
+2FF3: 22        RET
+2FF4: 53 96 f7  ANL direct 96,#F7
+2FF7: 00        OP_00
+2FF8: 00        OP_00
+2FF9: 00        OP_00
+2FFA: 00        OP_00
+2FFB: 30 b1 1c  JNB -> 301A
+2FFE: 20 44 19  JB -> 301A
+3001: 78 ac     OP_78
+3003: e6        OP_E6
+3004: d3        OP_D3
+3005: 94 23     OP_94
+3007: 50 02     JNC -> 300B
+3009: 06        OP_06
+300A: 22        RET
+300B: 75 8f 23  MOV direct 8F,#23
+300E: 43 8f 01  ORL direct 8F,#01
+3011: e4        OP_E4
+3012: f5 d9     MOV direct D9,A
+3014: f5 d1     MOV direct D1,A
+3016: c2 af     CLR bit AF
+3018: 80 fe     SJMP -> 3018
+301A: 20 b1 1c  JB -> 3039
+301D: 30 44 19  JNB -> 3039
+3020: 78 ac     OP_78
+3022: e6        OP_E6
+3023: d3        OP_D3
+3024: 94 23     OP_94
+3026: 50 02     JNC -> 302A
+3028: 06        OP_06
+3029: 22        RET
+302A: 75 8f 23  MOV direct 8F,#23
+302D: 43 8f 01  ORL direct 8F,#01
+3030: e4        OP_E4
+3031: f5 d9     MOV direct D9,A
+3033: f5 d1     MOV direct D1,A
+3035: c2 af     CLR bit AF
+3037: 80 fe     SJMP -> 3037
+3039: e4        OP_E4
+303A: 78 ac     OP_78
+303C: f6        OP_F6
+303D: 43 96 08  ORL direct 96,#08
+3040: 22        RET
+3041: e5 47     MOV A,direct 47
+3043: 45 46     OP_45
+3045: 60 41     JZ -> 3088
+3047: ab 56     OP_AB
+3049: aa 57     OP_AA
+304B: a9 58     OP_A9
+304D: c3        OP_C3
+304E: e5 47     MOV A,direct 47
+3050: 94 40     OP_94
+3052: e5 46     MOV A,direct 46
+3054: 64 80     OP_64
+3056: 94 80     OP_94
+3058: 50 04     JNC -> 305E
+305A: af 47     OP_AF
+305C: 80 02     SJMP -> 3060
+305E: 7f 40     OP_7F
+3060: 8f f9     OP_8F
+3062: ef        OP_EF
+3063: fd        OP_FD
+3064: c3        OP_C3
+3065: e5 47     MOV A,direct 47
+3067: 9d        OP_9D
+3068: f5 47     MOV direct 47,A
+306A: e5 46     MOV A,direct 46
+306C: 94 00     OP_94
+306E: f5 46     MOV direct 46,A
+3070: 12 29 c6  LCALL -> 29C6
+3073: 90 ff dc  MOV DPTR,#FFDC
+3076: f0        MOVX @DPTR,A
+3077: 00        OP_00
+3078: 74 01     OP_74
+307A: 29        OP_29
+307B: f9        OP_F9
+307C: e4        OP_E4
+307D: 3a        OP_3A
+307E: fa        OP_FA
+307F: df ef     DJNZ Rn -> 3070
+3081: 8b 56     OP_8B
+3083: f5 57     MOV direct 57,A
+3085: 89 58     OP_89
+3087: 22        RET
+3088: e4        OP_E4
+3089: f5 f9     MOV direct F9,A
+308B: 22        RET
+308C: e4        OP_E4
+308D: ff        OP_FF
+308E: 90 83 08  MOV DPTR,#8308
+3091: 74 2b     OP_74
+3093: f8        OP_F8
+3094: f9        OP_F9
+3095: e0        MOVX A,@DPTR
+3096: fc        OP_FC
+3097: 00        OP_00
+3098: 00        OP_00
+3099: 00        OP_00
+309A: a3        OP_A3
+309B: 00        OP_00
+309C: 00        OP_00
+309D: 00        OP_00
+309E: 00        OP_00
+309F: e0        MOVX A,@DPTR
+30A0: fd        OP_FD
+30A1: 00        OP_00
+30A2: 00        OP_00
+30A3: 00        OP_00
+30A4: a3        OP_A3
+30A5: 00        OP_00
+30A6: 00        OP_00
+30A7: 00        OP_00
+30A8: 00        OP_00
+30A9: e0        MOVX A,@DPTR
+30AA: fe        OP_FE
+30AB: c3        OP_C3
+30AC: ee        OP_EE
+30AD: 13        OP_13
+30AE: fe        OP_FE
+30AF: ed        OP_ED
+30B0: 13        OP_13
+30B1: fd        OP_FD
+30B2: ec        OP_EC
+30B3: 13        OP_13
+30B4: fc        OP_FC
+30B5: 50 04     JNC -> 30BB
+30B7: e6        OP_E6
+30B8: f7        OP_F7
+30B9: 0f        OP_0F
+30BA: 09        OP_09
+30BB: 08        OP_08
+30BC: c3        OP_C3
+30BD: e8        OP_E8
+30BE: 94 3d     OP_94
+30C0: 40 e9     JC -> 30AB
+30C2: c3        OP_C3
+30C3: e9        OP_E9
+30C4: 94 3d     OP_94
+30C6: 50 05     JNC -> 30CD
+30C8: e4        OP_E4
+30C9: f7        OP_F7
+30CA: 09        OP_09
+30CB: 80 f5     SJMP -> 30C2
+30CD: 22        RET
+30CE: 7d 3f     OP_7D
+30D0: 7f fe     OP_7F
+30D2: ab 05     OP_AB
+30D4: aa 07     OP_AA
+30D6: 12 37 72  LCALL -> 3772
+30D9: 7f a0     OP_7F
+30DB: 12 34 03  LCALL -> 3403
+30DE: 12 36 35  LCALL -> 3635
+30E1: af 03     OP_AF
+30E3: 12 34 03  LCALL -> 3403
+30E6: 12 36 35  LCALL -> 3635
+30E9: af 02     OP_AF
+30EB: 12 34 03  LCALL -> 3403
+30EE: 12 36 35  LCALL -> 3635
+30F1: 12 36 8d  LCALL -> 368D
+30F4: 12 33 be  LCALL -> 33BE
+30F7: 12 37 72  LCALL -> 3772
+30FA: 7f a1     OP_7F
+30FC: 12 34 03  LCALL -> 3403
+30FF: 12 36 35  LCALL -> 3635
+3102: 12 33 0d  LCALL -> 330D
+3105: ad 07     OP_AD
+3107: 12 36 cd  LCALL -> 36CD
+310A: 12 36 8d  LCALL -> 368D
+310D: af 05     OP_AF
+310F: 22        RET
+3110: 53 d9 f7  ANL direct D9,#F7
+3113: c2 3a     CLR bit 3A
+3115: c2 3c     CLR bit 3C
+3117: c2 3b     CLR bit 3B
+3119: c2 38     CLR bit 38
+311B: c2 36     CLR bit 36
+311D: c2 31     CLR bit 31
+311F: e4        OP_E4
+3120: 78 a1     OP_78
+3122: f6        OP_F6
+3123: 78 a7     OP_78
+3125: f6        OP_F6
+3126: f5 59     MOV direct 59,A
+3128: c2 35     CLR bit 35
+312A: c2 34     CLR bit 34
+312C: f5 54     MOV direct 54,A
+312E: c2 33     CLR bit 33
+3130: f5 49     MOV direct 49,A
+3132: f5 45     MOV direct 45,A
+3134: f5 48     MOV direct 48,A
+3136: f5 5c     MOV direct 5C,A
+3138: f5 5b     MOV direct 5B,A
+313A: e5 e1     MOV A,direct E1
+313C: 54 fc     OP_54
+313E: 44 c0     OP_44
+3140: f5 e1     MOV direct E1,A
+3142: e5 f1     MOV A,direct F1
+3144: 54 fc     OP_54
+3146: 44 c0     OP_44
+3148: f5 f1     MOV direct F1,A
+314A: 43 d1 01  ORL direct D1,#01
+314D: 53 d1 fb  ANL direct D1,#FB
+3150: 22        RET
+3151: 30 00 28  JNB -> 317C
+3154: 90 83 00  MOV DPTR,#8300
+3157: 78 4d     OP_78
+3159: 7f 06     OP_7F
+315B: 00        OP_00
+315C: e0        MOVX A,@DPTR
+315D: fe        OP_FE
+315E: 54 fe     OP_54
+3160: 70 0c     JNZ -> 316E
+3162: ee        OP_EE
+3163: 30 e0 05  JNB -> 316B
+3166: e6        OP_E6
+3167: f5 1b     MOV direct 1B,A
+3169: 80 03     SJMP -> 316E
+316B: e6        OP_E6
+316C: f5 1c     MOV direct 1C,A
+316E: a3        OP_A3
+316F: 08        OP_08
+3170: df e9     DJNZ Rn -> 315B
+3172: 30 04 06  JNB -> 317B
+3175: 85 1b 5b  MOV direct 5B,direct 1B
+3178: 85 1c 5c  MOV direct 5C,direct 1C
+317B: 22        RET
+317C: e4        OP_E4
+317D: f5 5b     MOV direct 5B,A
+317F: f5 5c     MOV direct 5C,A
+3181: e5 4d     MOV A,direct 4D
+3183: 54 c0     OP_54
+3185: b4 40 08  CJNE -> 3190
+3188: e5 4e     MOV A,direct 4E
+318A: 30 e0 03  JNB -> 3190
+318D: 75 5c 01  MOV direct 5C,#01
+3190: 22        RET
+3191: 20 01 28  JB -> 31BC
+3194: 20 02 25  JB -> 31BC
+3197: 90 83 20  MOV DPTR,#8320
+319A: e5 2b     MOV A,direct 2B
+319C: 44 06     OP_44
+319E: f0        MOVX @DPTR,A
+319F: 00        OP_00
+31A0: 00        OP_00
+31A1: 00        OP_00
+31A2: 00        OP_00
+31A3: a3        OP_A3
+31A4: 00        OP_00
+31A5: 00        OP_00
+31A6: e5 2c     MOV A,direct 2C
+31A8: f0        MOVX @DPTR,A
+31A9: 00        OP_00
+31AA: 00        OP_00
+31AB: 00        OP_00
+31AC: 00        OP_00
+31AD: a3        OP_A3
+31AE: 7f 04     OP_7F
+31B0: 00        OP_00
+31B1: 00        OP_00
+31B2: e4        OP_E4
+31B3: f0        MOVX @DPTR,A
+31B4: 00        OP_00
+31B5: 00        OP_00
+31B6: 00        OP_00
+31B7: 00        OP_00
+31B8: a3        OP_A3
+31B9: df f5     DJNZ Rn -> 31B0
+31BB: 22        RET
+31BC: 90 83 20  MOV DPTR,#8320
+31BF: 78 2b     OP_78
+31C1: 7f 12     OP_7F
+31C3: 00        OP_00
+31C4: 00        OP_00
+31C5: e6        OP_E6
+31C6: f0        MOVX @DPTR,A
+31C7: 00        OP_00
+31C8: 00        OP_00
+31C9: 08        OP_08
+31CA: a3        OP_A3
+31CB: df f6     DJNZ Rn -> 31C3
+31CD: 22        RET
+31CE: 78 2b     OP_78
+31D0: 90 83 20  MOV DPTR,#8320
+31D3: 7f 02     OP_7F
+31D5: 76 ff     OP_76
+31D7: 74 ff     OP_74
+31D9: f0        MOVX @DPTR,A
+31DA: 08        OP_08
+31DB: a3        OP_A3
+31DC: df f7     DJNZ Rn -> 31D5
+31DE: 7f 04     OP_7F
+31E0: 76 80     OP_76
+31E2: 74 80     OP_74
+31E4: f0        MOVX @DPTR,A
+31E5: 08        OP_08
+31E6: a3        OP_A3
+31E7: df f7     DJNZ Rn -> 31E0
+31E9: 7f 0c     OP_7F
+31EB: e4        OP_E4
+31EC: f6        OP_F6
+31ED: f0        MOVX @DPTR,A
+31EE: 08        OP_08
+31EF: a3        OP_A3
+31F0: df f9     DJNZ Rn -> 31EB
+31F2: e4        OP_E4
+31F3: f5 20     MOV direct 20,A
+31F5: f5 18     MOV direct 18,A
+31F7: f5 19     MOV direct 19,A
+31F9: f5 1a     MOV direct 1A,A
+31FB: 75 1d 02  MOV direct 1D,#02
+31FE: 12 34 e8  LCALL -> 34E8
+3201: 12 35 21  LCALL -> 3521
+3204: 02 36 9e  LJMP -> 369E
+3207: 85 4d 48  MOV direct 48,direct 4D
+320A: 85 4c 45  MOV direct 45,direct 4C
+320D: e5 4d     MOV A,direct 4D
+320F: 24 fd     OP_24
+3211: 60 0e     JZ -> 3221
+3213: 04        OP_04
+3214: 70 20     JNZ -> 3236
+3216: 30 32 20  JNB -> 3239
+3219: e5 4c     MOV A,direct 4C
+321B: 64 01     OP_64
+321D: 60 1a     JZ -> 3239
+321F: 80 15     SJMP -> 3236
+3221: e5 4c     MOV A,direct 4C
+3223: 24 11     OP_24
+3225: 60 12     JZ -> 3239
+3227: 24 fb     OP_24
+3229: 60 0e     JZ -> 3239
+322B: 14        OP_14
+322C: 60 0b     JZ -> 3239
+322E: 24 fd     OP_24
+3230: 60 07     JZ -> 3239
+3232: 80 00     SJMP -> 3234
+3234: 80 00     SJMP -> 3236
+3236: 02 37 5e  LJMP -> 375E
+3239: d2 31     SETB bit 31
+323B: 12 36 c6  LCALL -> 36C6
+323E: 22        RET
+323F: 78 5e     OP_78
+3241: e6        OP_E6
+3242: 64 02     OP_64
+3244: 60 2d     JZ -> 3273
+3246: 30 3a 2a  JNB -> 3273
+3249: e5 f2     MOV A,direct F2
+324B: 20 e0 25  JB -> 3273
+324E: 75 db 11  MOV direct DB,#11
+3251: e4        OP_E4
+3252: f5 dd     MOV direct DD,A
+3254: 30 32 05  JNB -> 325C
+3257: 12 2a e8  LCALL -> 2AE8
+325A: 80 09     SJMP -> 3265
+325C: 78 86     OP_78
+325E: e6        OP_E6
+325F: b4 02 08  CJNE -> 326A
+3262: 12 22 7f  LCALL -> 227F
+3265: 75 fa 31  MOV direct FA,#31
+3268: 80 06     SJMP -> 3270
+326A: 12 36 0e  LCALL -> 360E
+326D: 75 fa 05  MOV direct FA,#05
+3270: 43 f2 01  ORL direct F2,#01
+3273: 22        RET
+3274: c2 45     CLR bit 45
+3276: 12 30 ce  LCALL -> 30CE
+3279: 7f 20     OP_7F
+327B: 7e 4e     OP_7E
+327D: 12 33 c2  LCALL -> 33C2
+3280: 12 30 ce  LCALL -> 30CE
+3283: bf 61 03  CJNE -> 3289
+3286: d2 45     SETB bit 45
+3288: 22        RET
+3289: 7f 10     OP_7F
+328B: 7e 27     OP_7E
+328D: 12 33 c2  LCALL -> 33C2
+3290: 7b 61     OP_7B
+3292: 7d 3f     OP_7D
+3294: 7f fe     OP_7F
+3296: 12 33 92  LCALL -> 3392
+3299: 7f 20     OP_7F
+329B: 7e 4e     OP_7E
+329D: 12 33 c2  LCALL -> 33C2
+32A0: 12 30 ce  LCALL -> 30CE
+32A3: bf 61 02  CJNE -> 32A8
+32A6: d2 45     SETB bit 45
+32A8: 22        RET
+32A9: 20 01 29  JB -> 32D5
+32AC: 20 02 12  JB -> 32C1
+32AF: 12 31 91  LCALL -> 3191
+32B2: e5 1a     MOV A,direct 1A
+32B4: d3        OP_D3
+32B5: 94 02     OP_94
+32B7: 40 04     JC -> 32BD
+32B9: 85 1a 1d  MOV direct 1D,direct 1A
+32BC: 22        RET
+32BD: 75 1d 02  MOV direct 1D,#02
+32C0: 22        RET
+32C1: 12 33 e0  LCALL -> 33E0
+32C4: 12 30 8c  LCALL -> 308C
+32C7: ef        OP_EF
+32C8: fe        OP_FE
+32C9: 12 31 91  LCALL -> 3191
+32CC: e5 1a     MOV A,direct 1A
+32CE: d3        OP_D3
+32CF: 9e        OP_9E
+32D0: 50 e7     JNC -> 32B9
+32D2: 8e 1d     OP_8E
+32D4: 22        RET
+32D5: 12 31 91  LCALL -> 3191
+32D8: 75 1d 06  MOV direct 1D,#06
+32DB: 22        RET
+32DC: e5 4c     MOV A,direct 4C
+32DE: d3        OP_D3
+32DF: 94 7f     OP_94
+32E1: 50 26     JNC -> 3309
+32E3: e5 4d     MOV A,direct 4D
+32E5: 45 50     OP_45
+32E7: 45 51     OP_45
+32E9: 70 1e     JNZ -> 3309
+32EB: 30 3c 08  JNB -> 32F6
+32EE: e5 4c     MOV A,direct 4C
+32F0: 70 0f     JNZ -> 3301
+32F2: c2 3c     CLR bit 3C
+32F4: 80 0b     SJMP -> 3301
+32F6: 30 3a 02  JNB -> 32FB
+32F9: 80 0e     SJMP -> 3309
+32FB: e5 4c     MOV A,direct 4C
+32FD: 60 02     JZ -> 3301
+32FF: d2 3c     SETB bit 3C
+3301: 85 4c 59  MOV direct 59,direct 4C
+3304: d2 38     SETB bit 38
+3306: 02 36 c6  LJMP -> 36C6
+3309: 12 37 5e  LCALL -> 375E
+330C: 22        RET
+330D: 43 94 40  ORL direct 94,#40
+3310: e4        OP_E4
+3311: fc        OP_FC
+3312: 12 33 be  LCALL -> 33BE
+3315: d2 b5     SETB bit B5
+3317: 30 b6 05  JNB -> 331F
+331A: 43 05 01  ORL direct 05,#01
+331D: 80 03     SJMP -> 3322
+331F: 53 05 fe  ANL direct 05,#FE
+3322: 12 33 be  LCALL -> 33BE
+3325: c2 b5     CLR bit B5
+3327: ec        OP_EC
+3328: c3        OP_C3
+3329: 94 07     OP_94
+332B: 50 04     JNC -> 3331
+332D: ed        OP_ED
+332E: 25 e0     OP_25
+3330: fd        OP_FD
+3331: 0c        OP_0C
+3332: bc 08 dd  CJNE -> 3312
+3335: 53 94 bf  ANL direct 94,#BF
+3338: af 05     OP_AF
+333A: 22        RET
+333B: e4        OP_E4
+333C: f5 3e     MOV direct 3E,A
+333E: f5 2c     MOV direct 2C,A
+3340: f5 2b     MOV direct 2B,A
+3342: f5 31     MOV direct 31,A
+3344: f5 34     MOV direct 34,A
+3346: f5 32     MOV direct 32,A
+3348: f5 33     MOV direct 33,A
+334A: f5 36     MOV direct 36,A
+334C: f5 37     MOV direct 37,A
+334E: f5 38     MOV direct 38,A
+3350: f5 35     MOV direct 35,A
+3352: f5 3c     MOV direct 3C,A
+3354: f5 3a     MOV direct 3A,A
+3356: f5 3b     MOV direct 3B,A
+3358: f5 39     MOV direct 39,A
+335A: 75 2e 80  MOV direct 2E,#80
+335D: 75 2d 80  MOV direct 2D,#80
+3360: 75 30 80  MOV direct 30,#80
+3363: 75 2f 80  MOV direct 2F,#80
+3366: 22        RET
+3367: e5 4c     MOV A,direct 4C
+3369: 45 4d     OP_45
+336B: 45 4e     OP_45
+336D: 45 4f     OP_45
+336F: 45 51     OP_45
+3371: 70 1b     JNZ -> 338E
+3373: e5 50     MOV A,direct 50
+3375: 64 01     OP_64
+3377: 70 15     JNZ -> 338E
+3379: 30 3c 02  JNB -> 337E
+337C: 80 06     SJMP -> 3384
+337E: 30 3a 0d  JNB -> 338E
+3381: 78 a6     OP_78
+3383: e6        OP_E6
+3384: 90 ff dc  MOV DPTR,#FFDC
+3387: f0        MOVX @DPTR,A
+3388: 75 f9 01  MOV direct F9,#01
+338B: 02 36 c6  LJMP -> 36C6
+338E: 12 37 5e  LCALL -> 375E
+3391: 22        RET
+3392: aa 07     OP_AA
+3394: a9 05     OP_A9
+3396: 12 37 72  LCALL -> 3772
+3399: 7f a0     OP_7F
+339B: 12 34 03  LCALL -> 3403
+339E: 12 36 35  LCALL -> 3635
+33A1: af 01     OP_AF
+33A3: 12 34 03  LCALL -> 3403
+33A6: 12 36 35  LCALL -> 3635
+33A9: af 02     OP_AF
+33AB: 12 34 03  LCALL -> 3403
+33AE: 12 36 35  LCALL -> 3635
+33B1: af 03     OP_AF
+33B3: 12 34 03  LCALL -> 3403
+33B6: 12 36 35  LCALL -> 3635
+33B9: 02 36 8d  LJMP -> 368D
+33BC: c2 b6     CLR bit B6
+33BE: 7f 02     OP_7F
+33C0: 7e 00     OP_7E
+33C2: 78 aa     OP_78
+33C4: a6 06     OP_A6
+33C6: 08        OP_08
+33C7: a6 07     OP_A6
+33C9: 78 ab     OP_78
+33CB: e6        OP_E6
+33CC: 18        OP_18
+33CD: 46        OP_46
+33CE: 60 0f     JZ -> 33DF
+33D0: 7f 18     OP_7F
+33D2: 00        OP_00
+33D3: df fd     DJNZ Rn -> 33D2
+33D5: 78 ab     OP_78
+33D7: e6        OP_E6
+33D8: 16        OP_16
+33D9: 18        OP_18
+33DA: 70 ed     JNZ -> 33C9
+33DC: 16        OP_16
+33DD: 80 ea     SJMP -> 33C9
+33DF: 22        RET
+33E0: 90 83 10  MOV DPTR,#8310
+33E3: 78 31     OP_78
+33E5: 7d 0c     OP_7D
+33E7: e6        OP_E6
+33E8: ff        OP_FF
+33E9: e0        MOVX A,@DPTR
+33EA: 54 03     OP_54
+33EC: fc        OP_FC
+33ED: ec        OP_EC
+33EE: 60 07     JZ -> 33F7
+33F0: ef        OP_EF
+33F1: c3        OP_C3
+33F2: 13        OP_13
+33F3: ff        OP_FF
+33F4: 1c        OP_1C
+33F5: 80 f6     SJMP -> 33ED
+33F7: ef        OP_EF
+33F8: 26        OP_26
+33F9: 50 02     JNC -> 33FD
+33FB: 74 ff     OP_74
+33FD: f6        OP_F6
+33FE: 08        OP_08
+33FF: a3        OP_A3
+3400: dd e5     DJNZ Rn -> 33E7
+3402: 22        RET
+3403: ad 07     OP_AD
+3405: e4        OP_E4
+3406: fc        OP_FC
+3407: ed        OP_ED
+3408: 30 e7 04  JNB -> 340F
+340B: d2 b6     SETB bit B6
+340D: 80 02     SJMP -> 3411
+340F: c2 b6     CLR bit B6
+3411: 12 33 be  LCALL -> 33BE
+3414: d2 b5     SETB bit B5
+3416: 7f 02     OP_7F
+3418: 12 33 c2  LCALL -> 33C2
+341B: c2 b5     CLR bit B5
+341D: ed        OP_ED
+341E: 25 e0     OP_25
+3420: fd        OP_FD
+3421: 0c        OP_0C
+3422: bc 08 e2  CJNE -> 3407
+3425: 22        RET
+3426: e5 4e     MOV A,direct 4E
+3428: 60 1d     JZ -> 3447
+342A: e5 4d     MOV A,direct 4D
+342C: b4 01 0b  CJNE -> 343A
+342F: 85 4f 1b  MOV direct 1B,direct 4F
+3432: 20 03 12  JB -> 3447
+3435: 85 4f 5b  MOV direct 5B,direct 4F
+3438: 80 0d     SJMP -> 3447
+343A: e5 4d     MOV A,direct 4D
+343C: 70 09     JNZ -> 3447
+343E: 85 4f 1c  MOV direct 1C,direct 4F
+3441: 20 03 03  JB -> 3447
+3444: 85 4f 5c  MOV direct 5C,direct 4F
+3447: 22        RET
+3448: 75 91 3f  MOV direct 91,#3F
+344B: 75 80 3f  MOV direct 80,#3F
+344E: 75 92 80  MOV direct 92,#80
+3451: 75 90 80  MOV direct 90,#80
+3454: 75 93 ff  MOV direct 93,#FF
+3457: 75 a0 ff  MOV direct A0,#FF
+345A: 75 94 5e  MOV direct 94,#5E
+345D: 75 b0 7e  MOV direct B0,#7E
+3460: 75 95 f3  MOV direct 95,#F3
+3463: 75 c0 f3  MOV direct C0,#F3
+3466: e4        OP_E4
+3467: f5 96     MOV direct 96,A
+3469: 22        RET
+346A: 30 02 1d  JNB -> 348A
+346D: e5 4d     MOV A,direct 4D
+346F: c3        OP_C3
+3470: 94 0c     OP_94
+3472: 50 16     JNC -> 348A
+3474: e5 4e     MOV A,direct 4E
+3476: 94 03     OP_94
+3478: 50 10     JNC -> 348A
+347A: 74 10     OP_74
+347C: 25 4d     OP_25
+347E: f5 82     MOV direct 82,A
+3480: e4        OP_E4
+3481: 34 83     OP_34
+3483: f5 83     MOV direct 83,A
+3485: 00        OP_00
+3486: 00        OP_00
+3487: e5 4e     MOV A,direct 4E
+3489: f0        MOVX @DPTR,A
+348A: 22        RET
+348B: 7f 00     OP_7F
+348D: 30 02 1a  JNB -> 34AA
+3490: 7f ff     OP_7F
+3492: e5 4d     MOV A,direct 4D
+3494: c3        OP_C3
+3495: 94 0c     OP_94
+3497: 50 11     JNC -> 34AA
+3499: 74 10     OP_74
+349B: 25 4d     OP_25
+349D: f5 82     MOV direct 82,A
+349F: e4        OP_E4
+34A0: 34 83     OP_34
+34A2: f5 83     MOV direct 83,A
+34A4: 00        OP_00
+34A5: 00        OP_00
+34A6: 00        OP_00
+34A7: 00        OP_00
+34A8: e0        MOVX A,@DPTR
+34A9: ff        OP_FF
+34AA: 22        RET
+34AB: 53 d9 bf  ANL direct D9,#BF
+34AE: 7f 30     OP_7F
+34B0: 7e 75     OP_7E
+34B2: 12 33 c2  LCALL -> 33C2
+34B5: 7f 30     OP_7F
+34B7: 7e 75     OP_7E
+34B9: 12 33 c2  LCALL -> 33C2
+34BC: 75 d9 c0  MOV direct D9,#C0
+34BF: 12 35 55  LCALL -> 3555
+34C2: e4        OP_E4
+34C3: f5 d2     MOV direct D2,A
+34C5: f5 d3     MOV direct D3,A
+34C7: 02 31 10  LJMP -> 3110
+34CA: 30 02 18  JNB -> 34E5
+34CD: e5 4d     MOV A,direct 4D
+34CF: c3        OP_C3
+34D0: 94 0c     OP_94
+34D2: 50 0e     JNC -> 34E2
+34D4: e5 4e     MOV A,direct 4E
+34D6: 94 03     OP_94
+34D8: 40 05     JC -> 34DF
+34DA: e5 4e     MOV A,direct 4E
+34DC: b4 ff 03  CJNE -> 34E2
+34DF: 7f 5a     OP_7F
+34E1: 22        RET
+34E2: 7f ff     OP_7F
+34E4: 22        RET
+34E5: 7f 00     OP_7F
+34E7: 22        RET
+34E8: 90 83 08  MOV DPTR,#8308
+34EB: 00        OP_00
+34EC: 00        OP_00
+34ED: 74 3f     OP_74
+34EF: f0        MOVX @DPTR,A
+34F0: 00        OP_00
+34F1: 00        OP_00
+34F2: 00        OP_00
+34F3: 00        OP_00
+34F4: a3        OP_A3
+34F5: 00        OP_00
+34F6: 00        OP_00
+34F7: 00        OP_00
+34F8: e4        OP_E4
+34F9: f0        MOVX @DPTR,A
+34FA: 00        OP_00
+34FB: 00        OP_00
+34FC: 00        OP_00
+34FD: 00        OP_00
+34FE: a3        OP_A3
+34FF: 00        OP_00
+3500: 00        OP_00
+3501: 00        OP_00
+3502: e4        OP_E4
+3503: f0        MOVX @DPTR,A
+3504: 22        RET
+3505: e5 4e     MOV A,direct 4E
+3507: 45 4f     OP_45
+3509: 45 51     OP_45
+350B: 70 10     JNZ -> 351D
+350D: e5 50     MOV A,direct 50
+350F: b4 01 0b  CJNE -> 351D
+3512: 90 ff dc  MOV DPTR,#FFDC
+3515: e4        OP_E4
+3516: f0        MOVX @DPTR,A
+3517: 75 f9 01  MOV direct F9,#01
+351A: 02 36 c6  LJMP -> 36C6
+351D: 12 37 5e  LCALL -> 375E
+3520: 22        RET
+3521: e4        OP_E4
+3522: f5 5c     MOV direct 5C,A
+3524: f5 5b     MOV direct 5B,A
+3526: f5 1c     MOV direct 1C,A
+3528: f5 1b     MOV direct 1B,A
+352A: 90 83 00  MOV DPTR,#8300
+352D: 7f 06     OP_7F
+352F: 00        OP_00
+3530: 74 ff     OP_74
+3532: f0        MOVX @DPTR,A
+3533: 00        OP_00
+3534: 00        OP_00
+3535: 00        OP_00
+3536: 00        OP_00
+3537: a3        OP_A3
+3538: df f5     DJNZ Rn -> 352F
+353A: 22        RET
+353B: e5 51     MOV A,direct 51
+353D: 70 15     JNZ -> 3554
+353F: af 50     OP_AF
+3541: fe        OP_FE
+3542: c3        OP_C3
+3543: ef        OP_EF
+3544: 95 47     OP_95
+3546: e5 46     MOV A,direct 46
+3548: 64 80     OP_64
+354A: f8        OP_F8
+354B: 74 80     OP_74
+354D: 98        OP_98
+354E: 50 04     JNC -> 3554
+3550: 8e 46     OP_8E
+3552: 8f 47     OP_8F
+3554: 22        RET
+3555: 75 df 44  MOV direct DF,#44
+3558: 75 e1 41  MOV direct E1,#41
+355B: 75 d9 c0  MOV direct D9,#C0
+355E: 75 d1 09  MOV direct D1,#09
+3561: e4        OP_E4
+3562: f5 d2     MOV direct D2,A
+3564: f5 d3     MOV direct D3,A
+3566: d2 da     SETB bit DA
+3568: d2 02     SETB bit 02
+356A: c2 33     CLR bit 33
+356C: 02 2e ae  LJMP -> 2EAE
+356F: d2 32     SETB bit 32
+3571: 90 3f f0  MOV DPTR,#3FF0
+3574: e4        OP_E4
+3575: 93        MOVC A,@A+DPTR
+3576: 78 a2     OP_78
+3578: f6        OP_F6
+3579: a3        OP_A3
+357A: e4        OP_E4
+357B: 93        MOVC A,@A+DPTR
+357C: 08        OP_08
+357D: f6        OP_F6
+357E: a3        OP_A3
+357F: e4        OP_E4
+3580: 93        MOVC A,@A+DPTR
+3581: 08        OP_08
+3582: f6        OP_F6
+3583: e4        OP_E4
+3584: 78 ac     OP_78
+3586: f6        OP_F6
+3587: 22        RET
+3588: 8f a3     OP_8F
+358A: 74 01     OP_74
+358C: 42 a2     OP_42
+358E: 20 b2 09  JB -> 359A
+3591: e5 a2     MOV A,direct A2
+3593: 20 e0 f8  JB -> 358E
+3596: e5 a3     MOV A,direct A3
+3598: d3        OP_D3
+3599: 22        RET
+359A: 74 fe     OP_74
+359C: 52 a2     OP_52
+359E: c3        OP_C3
+359F: 22        RET
+35A0: 53 d3 fe  ANL direct D3,#FE
+35A3: 75 db 10  MOV direct DB,#10
+35A6: e4        OP_E4
+35A7: f5 dd     MOV direct DD,A
+35A9: 30 38 05  JNB -> 35B1
+35AC: c2 38     CLR bit 38
+35AE: 85 59 da  MOV direct DA,direct 59
+35B1: 12 30 41  LCALL -> 3041
+35B4: 02 36 c6  LJMP -> 36C6
+35B7: c0 d0     OP_C0
+35B9: c2 8e     CLR bit 8E
+35BB: d2 08     SETB bit 08
+35BD: a2 b4     OP_A2
+35BF: 92 1d     OP_92
+35C1: a2 1d     OP_A2
+35C3: 30 19 01  JNB -> 35C7
+35C6: b3        OP_B3
+35C7: 50 02     JNC -> 35CB
+35C9: c2 2b     CLR bit 2B
+35CB: d0 d0     OP_D0
+35CD: 32        RETI
+35CE: 30 36 04  JNB -> 35D5
+35D1: 7f 02     OP_7F
+35D3: 80 02     SJMP -> 35D7
+35D5: 7f 00     OP_7F
+35D7: 90 ff dc  MOV DPTR,#FFDC
+35DA: ef        OP_EF
+35DB: f0        MOVX @DPTR,A
+35DC: e4        OP_E4
+35DD: f0        MOVX @DPTR,A
+35DE: 75 f9 02  MOV direct F9,#02
+35E1: 02 36 c6  LJMP -> 36C6
+35E4: c2 04     CLR bit 04
+35E6: 78 52     OP_78
+35E8: 7f 06     OP_7F
+35EA: e6        OP_E6
+35EB: 54 fe     OP_54
+35ED: 70 04     JNZ -> 35F3
+35EF: d2 04     SETB bit 04
+35F1: 80 03     SJMP -> 35F6
+35F3: 18        OP_18
+35F4: df f4     DJNZ Rn -> 35EA
+35F6: 8f 1a     OP_8F
+35F8: 22        RET
+35F9: e5 4c     MOV A,direct 4C
+35FB: 45 4d     OP_45
+35FD: 45 4e     OP_45
+35FF: 45 4f     OP_45
+3601: 45 50     OP_45
+3603: 45 51     OP_45
+3605: 70 03     JNZ -> 360A
+3607: 02 36 c6  LJMP -> 36C6
+360A: 12 37 5e  LCALL -> 375E
+360D: 22        RET
+360E: 78 8b     OP_78
+3610: e6        OP_E6
+3611: 90 ff dc  MOV DPTR,#FFDC
+3614: f0        MOVX @DPTR,A
+3615: e4        OP_E4
+3616: f0        MOVX @DPTR,A
+3617: 78 92     OP_78
+3619: e6        OP_E6
+361A: f0        MOVX @DPTR,A
+361B: 78 93     OP_78
+361D: e6        OP_E6
+361E: f0        MOVX @DPTR,A
+361F: e4        OP_E4
+3620: f0        MOVX @DPTR,A
+3621: 22        RET
+3622: ad 07     OP_AD
+3624: ed        OP_ED
+3625: 60 0d     JZ -> 3634
+3627: 7f e8     OP_7F
+3629: 7e 03     OP_7E
+362B: 12 33 c2  LCALL -> 33C2
+362E: 43 8f 01  ORL direct 8F,#01
+3631: 1d        OP_1D
+3632: 80 f0     SJMP -> 3624
+3634: 22        RET
+3635: 43 94 40  ORL direct 94,#40
+3638: 12 33 be  LCALL -> 33BE
+363B: d2 b5     SETB bit B5
+363D: 7f 02     OP_7F
+363F: 12 33 c2  LCALL -> 33C2
+3642: c2 b5     CLR bit B5
+3644: 53 94 bf  ANL direct 94,#BF
+3647: 22        RET
+3648: e5 4d     MOV A,direct 4D
+364A: 60 04     JZ -> 3650
+364C: 14        OP_14
+364D: 60 04     JZ -> 3653
+364F: 22        RET
+3650: c2 01     CLR bit 01
+3652: 22        RET
+3653: d2 01     SETB bit 01
+3655: d2 00     SETB bit 00
+3657: c2 06     CLR bit 06
+3659: 22        RET
+365A: 8f a3     OP_8F
+365C: 7f 28     OP_7F
+365E: df fe     DJNZ Rn -> 365E
+3660: c2 80     CLR bit 80
+3662: 7f 17     OP_7F
+3664: df fe     DJNZ Rn -> 3664
+3666: d2 80     SETB bit 80
+3668: 02 35 8a  LJMP -> 358A
+366B: 90 83 08  MOV DPTR,#8308
+366E: 78 4d     OP_78
+3670: 7f 03     OP_7F
+3672: e6        OP_E6
+3673: f0        MOVX @DPTR,A
+3674: 00        OP_00
+3675: 00        OP_00
+3676: 00        OP_00
+3677: 08        OP_08
+3678: a3        OP_A3
+3679: df f7     DJNZ Rn -> 3672
+367B: 22        RET
+367C: 8d db     OP_8D
+367E: e4        OP_E4
+367F: f5 dd     MOV direct DD,A
+3681: 78 4a     OP_78
+3683: 90 ff dc  MOV DPTR,#FFDC
+3686: e0        MOVX A,@DPTR
+3687: f6        OP_F6
+3688: 00        OP_00
+3689: 08        OP_08
+368A: df f7     DJNZ Rn -> 3683
+368C: 22        RET
+368D: c2 b6     CLR bit B6
+368F: c2 b5     CLR bit B5
+3691: 12 33 be  LCALL -> 33BE
+3694: d2 b5     SETB bit B5
+3696: 7f 02     OP_7F
+3698: 12 33 c2  LCALL -> 33C2
+369B: d2 b6     SETB bit B6
+369D: 22        RET
+369E: 90 83 10  MOV DPTR,#8310
+36A1: 7f 0c     OP_7F
+36A3: 74 02     OP_74
+36A5: f0        MOVX @DPTR,A
+36A6: 00        OP_00
+36A7: 00        OP_00
+36A8: 00        OP_00
+36A9: 00        OP_00
+36AA: a3        OP_A3
+36AB: df f6     DJNZ Rn -> 36A3
+36AD: 22        RET
+36AE: e5 4c     MOV A,direct 4C
+36B0: b4 01 07  CJNE -> 36BA
+36B3: a2 43     OP_A2
+36B5: 92 36     OP_92
+36B7: 02 36 c6  LJMP -> 36C6
+36BA: 12 37 5e  LCALL -> 375E
+36BD: 22        RET
+36BE: e6        OP_E6
+36BF: 90 ff dc  MOV DPTR,#FFDC
+36C2: f0        MOVX @DPTR,A
+36C3: 75 f9 01  MOV direct F9,#01
+36C6: 43 e1 01  ORL direct E1,#01
+36C9: 43 f1 01  ORL direct F1,#01
+36CC: 22        RET
+36CD: d2 b6     SETB bit B6
+36CF: 12 33 be  LCALL -> 33BE
+36D2: d2 b5     SETB bit B5
+36D4: 7f 02     OP_7F
+36D6: 12 33 c2  LCALL -> 33C2
+36D9: c2 b5     CLR bit B5
+36DB: 22        RET
+36DC: 30 32 03  JNB -> 36E2
+36DF: 02 37 5e  LJMP -> 375E
+36E2: 78 a1     OP_78
+36E4: a6 4d     OP_A6
+36E6: 12 36 c6  LCALL -> 36C6
+36E9: 22        RET
+36EA: 30 32 03  JNB -> 36F0
+36ED: 02 37 5e  LJMP -> 375E
+36F0: 78 a7     OP_78
+36F2: a6 4c     OP_A6
+36F4: 12 36 c6  LCALL -> 36C6
+36F7: 22        RET
+36F8: 12 33 bc  LCALL -> 33BC
+36FB: d2 b5     SETB bit B5
+36FD: 7f 02     OP_7F
+36FF: 12 33 c2  LCALL -> 33C2
+3702: c2 b5     CLR bit B5
+3704: 22        RET
+3705: 78 ff     OP_78
+3707: e4        OP_E4
+3708: f6        OP_F6
+3709: d8 fd     DJNZ Rn -> 3708
+370B: 75 81 ac  MOV direct 81,#AC
+370E: 02 23 75  LJMP -> 2375
+3711: ef        OP_EF
+3712: 60 08     JZ -> 371C
+3714: 7e 06     OP_7E
+3716: 00        OP_00
+3717: de fd     DJNZ Rn -> 3716
+3719: 1f        OP_1F
+371A: 80 f5     SJMP -> 3711
+371C: 22        RET
+371D: 90 ff dc  MOV DPTR,#FFDC
+3720: e4        OP_E4
+3721: f0        MOVX @DPTR,A
+3722: f0        MOVX @DPTR,A
+3723: 75 f9 02  MOV direct F9,#02
+3726: 02 36 c6  LJMP -> 36C6
+3729: 30 32 03  JNB -> 372F
+372C: 02 37 5e  LJMP -> 375E
+372F: 78 a1     OP_78
+3731: 12 36 be  LCALL -> 36BE
+3734: 22        RET
+3735: 30 32 03  JNB -> 373B
+3738: 02 37 5e  LJMP -> 375E
+373B: 78 a7     OP_78
+373D: 12 36 be  LCALL -> 36BE
+3740: 22        RET
+3741: 7d 3f     OP_7D
+3743: 7f e8     OP_7F
+3745: 12 2d 02  LCALL -> 2D02
+3748: 78 61     OP_78
+374A: 76 64     OP_76
+374C: 22        RET
+374D: ef        OP_EF
+374E: 30 e1 03  JNB -> 3754
+3751: 7f 01     OP_7F
+3753: 22        RET
+3754: 7f 00     OP_7F
+3756: 22        RET
+3757: 53 d2 fd  ANL direct D2,#FD
+375A: 43 e2 01  ORL direct E2,#01
+375D: 22        RET
+375E: 43 e1 02  ORL direct E1,#02
+3761: 43 f1 02  ORL direct F1,#02
+3764: 22        RET
+3765: 63 2b ff  XRL direct 2B,#FF
+3768: 63 2c ff  XRL direct 2C,#FF
+376B: 22        RET
+376C: 53 d9 fb  ANL direct D9,#FB
+376F: d2 3b     SETB bit 3B
+3771: 22        RET
+3772: 12 33 bc  LCALL -> 33BC
+3775: c2 b5     CLR bit B5
+3777: 22        RET
+3778: 53 d2 df  ANL direct D2,#DF
+377B: 22        RET
+377C: 53 d2 bf  ANL direct D2,#BF
+377F: 22        RET
+3780: 53 d3 fd  ANL direct D3,#FD
+3783: 22        RET
+3784: 53 d3 fb  ANL direct D3,#FB
+3787: 22        RET
+3788: 53 d3 f7  ANL direct D3,#F7
+378B: 22        RET
+378C: 53 d3 ef  ANL direct D3,#EF
+378F: 22        RET
+3790: 53 d3 df  ANL direct D3,#DF
+3793: 22        RET
+3794: 53 d3 bf  ANL direct D3,#BF
+3797: 22        RET

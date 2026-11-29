@@ -41,7 +41,7 @@
     holdAvailable: false,
     debounceMs: [] as number[]
   });
-  let readback: DaoSettingsReadback | null = null;
+  let readback = $state<DaoSettingsReadback | null>(null);
   let error = $state('');
   let readTask: Promise<void> | undefined;
 

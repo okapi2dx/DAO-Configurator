@@ -10,3 +10,10 @@ app/**/dist/
 app/**/.svelte-kit/
 app/**/.vite/
 app/**/work/
+/firmware/entry-build-20261128/build/*
+!/firmware/entry-build-20261128/build/persistent-gain-9653/
+!/firmware/entry-build-20261128/build/verification-fixed-analog-axis/
+/firmware/entry-build-20261128/build/persistent-gain-9653/*
+!/firmware/entry-build-20261128/build/persistent-gain-9653/SS001_GAIN_DEADZONE_9653_DIAGNOSTIC.hex
+/firmware/entry-build-20261128/build/verification-fixed-analog-axis/*
+!/firmware/entry-build-20261128/build/verification-fixed-analog-axis/SS001_VERIFY_FIXED_ANALOG_2X_DZ12_OFFLINE.hex

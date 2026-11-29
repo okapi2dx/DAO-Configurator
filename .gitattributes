@@ -1,1 +1,2 @@
-firmware/*.hex -text
+*.hex -text
+firmware/source/** -text

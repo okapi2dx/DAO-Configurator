@@ -105,8 +105,8 @@
   .brand p { color: var(--muted-foreground); font-size: 12px; }
   .brand p span { margin-left: 8px; }
   .header-actions { display: flex; align-items: center; gap: 12px; }
-  .connect-button, .action-button { background: #fff !important; color: #172033 !important; border: 1px solid #cbd5e1 !important; }
-  .connect-button:hover, .action-button:hover { border-color: #60a5fa !important; background: #eff6ff !important; }
+  :global(.connect-button) { background: #fff !important; color: #172033 !important; border: 1px solid #cbd5e1 !important; }
+  :global(.connect-button:hover) { border-color: #60a5fa !important; background: #eff6ff !important; }
   .app-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 14px; flex: 1; min-height: 0; padding: 14px; }
   .app-sidebar { display: flex; flex-direction: column; gap: 14px; min-height: 0; padding: 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); }
   .device-card { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; }
