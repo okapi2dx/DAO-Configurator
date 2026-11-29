@@ -32,4 +32,4 @@ python build_entry_fixed_966a.py legacy/work "$env:TEMP/DAO_SS001_ENTRY-rebuilt.
 Get-FileHash "$env:TEMP/DAO_SS001_ENTRY-rebuilt.hex" -Algorithm SHA256
 ```
 
-配布版と一致する場合のSHA-256は `95bc92dac603600b55d945ff672e2e2a4371500af92080ab29afb3371678806f` です。純正HEXと中間検証HEXを入力として使用します。`firmware/source/` は別の開発用ソース一式です。再生成の一致は実機動作の保証ではありません。
+配布版と一致する場合のSHA-256は `95bc92dac603600b55d945ff672e2e2a4371500af92080ab29afb3371678806f` です。純正HEXと中間検証HEXを入力として使用します。再生成の一致は実機動作の保証ではありません。
