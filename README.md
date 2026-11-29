@@ -4,7 +4,7 @@ DAO SS001 IIDX Entry Model向けのWindows x64 Portableアプリとファーム�
 
 ## ビルド
 
-Windows 64-bit、Node.js 24.x、npm、PowerShellが必要です。
+Windows 64-bit、Node.js 24.x、npm、Python 3、PowerShellが必要です。
 
 リポジトリのルートで次を実行します。
 
@@ -18,7 +18,7 @@ Windows 64-bit、Node.js 24.x、npm、PowerShellが必要です。
 - `DAO_SS001_ENTRY-V1.00.hex`
 - `SHA256SUMS.txt`
 
-アプリは `app/dao-config` と `app/desktop` からビルドします。ファームウェアHEXは `firmware/DAO_SS001_ENTRY-V1.00.hex` を固定入力としてSHA-256を検証し、配布フォルダーへコピーします。
+アプリは `app/dao-config` と `app/desktop` からビルドします。ファームウェアHEXは `firmware/entry-build-20261128/` のソースから生成し、配布フォルダーへコピーします。生成されたファイルのSHA-256は `SHA256SUMS.txt` に記録します。
 
 ## ファームウェアの再生成
 

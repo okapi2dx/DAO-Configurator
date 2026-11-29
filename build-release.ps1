@@ -1,22 +1,24 @@
 $ErrorActionPreference = 'Stop'
 
 $root = $PSScriptRoot
-$firmwareInput = Join-Path $root 'firmware\DAO_SS001_ENTRY-V1.00.hex'
+$firmwareSource = Join-Path $root 'firmware\entry-build-20261128'
+$firmwareBuilder = Join-Path $firmwareSource 'build_entry_fixed_966a.py'
+$firmwareLegacy = Join-Path $firmwareSource 'legacy\work'
+$firmwareOutput = Join-Path $root 'build\release-firmware\DAO_SS001_ENTRY-V1.00.hex'
 $releaseDirectory = Join-Path $root 'release'
-$expectedFirmwareSha256 = '95bc92dac603600b55d945ff672e2e2a4371500af92080ab29afb3371678806f'
-
-if (-not (Test-Path $firmwareInput -PathType Leaf)) {
-    throw "Firmware input not found. $firmwareInput"
-}
 
 $nodeVersion = (node --version).Trim()
 if ($LASTEXITCODE -ne 0 -or $nodeVersion -notmatch '^v24\.') {
     throw "Node.js 24.x is required. Detected $nodeVersion"
 }
 
-$firmwareHash = (Get-FileHash $firmwareInput -Algorithm SHA256).Hash.ToLowerInvariant()
-if ($firmwareHash -ne $expectedFirmwareSha256) {
-    throw "ENTRY firmware SHA-256 mismatch. Expected $expectedFirmwareSha256, got $firmwareHash"
+New-Item -ItemType Directory -Force (Split-Path $firmwareOutput) | Out-Null
+python $firmwareBuilder $firmwareLegacy $firmwareOutput
+if ($LASTEXITCODE -ne 0) {
+    throw "Firmware build failed with exit code $LASTEXITCODE"
+}
+if (-not (Test-Path $firmwareOutput -PathType Leaf)) {
+    throw "Built firmware not found. $firmwareOutput"
 }
 
 Push-Location (Join-Path $root 'app\dao-config')
@@ -56,7 +58,7 @@ $releaseExecutable = Join-Path $releaseDirectory 'DAO-Configurator-V1.00.exe'
 $releaseFirmware = Join-Path $releaseDirectory 'DAO_SS001_ENTRY-V1.00.hex'
 
 Copy-Item $builtExecutable $releaseExecutable -Force
-Copy-Item $firmwareInput $releaseFirmware -Force
+Copy-Item $firmwareOutput $releaseFirmware -Force
 
 $checksumLines = foreach ($file in @($releaseExecutable, $releaseFirmware)) {
     $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
