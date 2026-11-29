@@ -48,7 +48,7 @@ finally {
     Pop-Location
 }
 
-$builtExecutable = Join-Path $root 'app\build\DAO-Configurator-V1.01.exe'
+$builtExecutable = Join-Path $root 'app\build\DAO-Configurator-V1.00.exe'
 if (-not (Test-Path $builtExecutable -PathType Leaf)) {
     throw "Built executable not found. $builtExecutable"
 }
