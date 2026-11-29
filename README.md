@@ -20,6 +20,8 @@ Windows 64-bit、Node.js 24.x、npm、Python 3、PowerShellが必要です。
 
 アプリは `app/dao-config` と `app/desktop` からビルドします。ファームウェアHEXは `firmware/entry-build-20261128/` のソースから生成し、配布フォルダーへコピーします。生成されたファイルのSHA-256は `SHA256SUMS.txt` に記録します。
 
+生成済みの配布HEXはリポジトリに含めていません。`release/DAO_SS001_ENTRY-V1.00.hex` をビルド後に使用してください。
+
 ## ファームウェアの再生成
 
 Entry固定版の生成スクリプトと必要な旧コードは `firmware/entry-build-20261128/` に収録しています。Python 3で次を実行します。

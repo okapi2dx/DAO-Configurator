@@ -2,6 +2,7 @@
 /.pytest_cache/
 /build/
 /release/
+/firmware/DAO_SS001_ENTRY-V1.00.hex
 *.py[cod]
 *.log
 app/**/node_modules/
