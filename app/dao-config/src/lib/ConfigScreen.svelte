@@ -35,6 +35,7 @@
     digital: false,
     pulses: 0,
     gain: 1,
+    gainAvailable: false,
     gainMilliAvailable: false,
     holdMs: 0,
     holdAvailable: false,
@@ -51,6 +52,7 @@
     settings.reverse = value.reverse ?? false;
     settings.digital = value.digital ?? false;
     settings.pulses = value.pulses;
+    settings.gainAvailable = typeof value.gainMilli === 'number' || value.gain >= 0;
     settings.gainMilliAvailable = typeof value.gainMilli === 'number';
     settings.gain = value.gainMilli !== undefined
       ? value.gainMilli / 1000
@@ -243,7 +245,7 @@
         max={2}
         step={settings.gainMilliAvailable ? 0.001 : 0.1}
         id="tt-gain"
-        disabled={!connected}
+        disabled={!connected || !settings.gainAvailable}
         commitOnChange
         onValueChange={value => void saveSetting(
           settings.gainMilliAvailable ? 'gainMilli' : 'gain',
