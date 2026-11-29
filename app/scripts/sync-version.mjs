@@ -12,12 +12,12 @@ if (!match) throw new Error('VERSION must use the V1.01 release format');
 // so V1.10 can later become 1.0.10 without overlapping 1.1.0.
 const [, major, revision] = match;
 const version = `${Number(major)}.0.${Number(revision)}`;
-const configuratorPackagePath = path.join(root, 'beef-config', 'package.json');
+const configuratorPackagePath = path.join(root, 'dao-config', 'package.json');
 const configuratorPackageJson = JSON.parse(fs.readFileSync(configuratorPackagePath, 'utf8'));
 configuratorPackageJson.version = version;
 const configuratorPackageText = JSON.stringify(configuratorPackageJson, null, '\t') + '\n';
 
-const configuratorPackageLockPath = path.join(root, 'beef-config', 'package-lock.json');
+const configuratorPackageLockPath = path.join(root, 'dao-config', 'package-lock.json');
 const configuratorPackageLockJson = JSON.parse(fs.readFileSync(configuratorPackageLockPath, 'utf8'));
 configuratorPackageLockJson.version = version;
 if (configuratorPackageLockJson.packages?.['']) configuratorPackageLockJson.packages[''].version = version;
@@ -40,11 +40,11 @@ const normalizeEol = (text) => text.replace(/\r\n/g, '\n');
 if (process.argv.includes('--check')) {
   let ok = true;
   if (normalizeEol(fs.readFileSync(configuratorPackagePath, 'utf8')) !== configuratorPackageText) {
-    console.error('beef-config/package.json is not synchronized with VERSION');
+    console.error('dao-config/package.json is not synchronized with VERSION');
     ok = false;
   }
   if (normalizeEol(fs.readFileSync(configuratorPackageLockPath, 'utf8')) !== configuratorPackageLockText) {
-    console.error('beef-config/package-lock.json is not synchronized with VERSION');
+    console.error('dao-config/package-lock.json is not synchronized with VERSION');
     ok = false;
   }
   if (normalizeEol(fs.readFileSync(packagePath, 'utf8')) !== packageText) {

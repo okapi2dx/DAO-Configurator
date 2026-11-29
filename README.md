@@ -1,26 +1,21 @@
 # DAO Configurator V1.00
 
-DAO SS001向けWindows x64 Portable ConfiguratorとEntryファームウェアのリリース用ソースです。
+DAO SS001 IIDX Entry Model向けのWindows x64 Portableアプリとファームウェア配布ファイルです。
 
 ## ビルド
 
-Windows 64-bitとNode.js 24.x、npm、PowerShellが必要です。
+Windows 64-bit、Node.js 24.x、npm、PowerShellが必要です。
 
-PowerShellで .\build-release.ps1 を実行してください。
+リポジトリのルートで次を実行します。
 
-実行すると、次の2ファイルを release フォルダーに作成します。
+```powershell
+.\build-release.ps1
+```
 
-- DAO-Configurator-V1.00.exe — app フォルダーのソースからビルドしたWindows x64 Portableアプリ
-- DAO_SS001_ENTRY-V1.00.hex — 固定済みENTRYファームウェア
+`release` フォルダーに次のファイルを生成します。
 
-アプリの内部バージョンは1.0.1です。配布ファイル名はV1.00に統一しています。
+- `DAO-Configurator-V1.00.exe`
+- `DAO_SS001_ENTRY-V1.00.hex`
+- `SHA256SUMS.txt`
 
-ENTRY HEXは firmware/DAO_SS001_ENTRY-V1.00.hex を固定入力として使用し、SHA-256を検証してから配布名でコピーします。SS001 v1.23純正HEXを基準にした8051 Cソース、Pythonのビルド・監査ツール、テスト、日本語設計資料は firmware/source/DAO-SS001-Firmware-Source/ に個別ファイルで収録しています。このソース一式はオフライン開発用で、V1.00 ENTRY HEXを生成するビルド入力ではありません。実機検証とデバイスへの書込み・読戻しは未完了です。
-
-app/beef-tool/avrdude/ は既存のBEEF BOARD用ファームウェア書き込み画面が使用し、Portableアプリに同梱します。SS001のENTRY HEXの生成・書き込みには使用しません。SS001の更新は専用のDAOupdate.exeで行います。
-
-ビルド後のSHA-256は release/SHA256SUMS.txt に出力します。
-
-## GitHub Releases
-
-配布用EXEとHEXは[GitHub Releases V1.00](https://github.com/okapi2dx/DAO-Configurator/releases/tag/V1.00)からダウンロードできます。ソースリポジトリにはビルド入力とアプリのソースを保存しています。
+アプリは `app/dao-config` と `app/desktop` からビルドします。ファームウェアHEXは `firmware/DAO_SS001_ENTRY-V1.00.hex` を固定入力としてSHA-256を検証し、配布フォルダーへコピーします。

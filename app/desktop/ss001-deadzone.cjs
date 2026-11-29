@@ -54,7 +54,7 @@ async function startPhaseMonitor(report) {
 }
 
 async function accessDeadzone(pulses, gain, reverse, digital, timing) {
-  if (process.env.BEEF_TEST_NO_USB === '1') throw new Error('USB disabled in test mode.');
+  if (process.env.DAO_TEST_NO_USB === '1') throw new Error('USB disabled in test mode.');
   if (pulses !== undefined && (!Number.isInteger(pulses) || pulses < 0 || pulses > 50))
     throw new Error('デッドゾーンは0〜50パルスで指定してください。');
   if (gain !== undefined && (!Number.isInteger(gain) || gain < 0 || gain > 20))
