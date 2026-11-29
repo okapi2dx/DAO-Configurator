@@ -86,9 +86,10 @@
     </aside>
 
     <section class="app-content">
-      {#if activeTab === 'settings'}
-        <ConfigScreen bind:this={configScreen} bind:connectionStatus bind:statusMessage active />
-      {:else}
+      <div style:display={activeTab === 'settings' ? 'block' : 'none'}>
+        <ConfigScreen bind:this={configScreen} bind:connectionStatus bind:statusMessage active={activeTab === 'settings'} />
+      </div>
+      {#if activeTab === 'firmware'}
         <Ss001FirmwareScreen />
       {/if}
     </section>

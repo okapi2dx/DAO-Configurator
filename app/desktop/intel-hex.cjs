@@ -24,7 +24,7 @@ function validateIntelHex(text) {
     if (type === 0) {
       for (let index = 0; index < length; index++) {
         const absoluteAddress = base + address + index;
-        if (absoluteAddress >= 0x10000 || used.has(absoluteAddress)) {
+        if (absoluteAddress >= 0x20000 || used.has(absoluteAddress)) {
           throw new Error('Intel HEXのアドレス範囲外、または重複があります。');
         }
         used.add(absoluteAddress);
