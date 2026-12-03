@@ -22,14 +22,6 @@ Windows 64-bit、Node.js 24.x、npm、Python 3、PowerShellが必要です。
 
 生成済みの配布HEXはリポジトリに含めていません。`release/DAO_SS001_ENTRY-V1.00.hex` をビルド後に使用してください。
 
-## ファームウェアの再生成
+## ファームウェア
 
-Entry固定版の生成スクリプトと必要な旧コードは `firmware/entry-build-20261128/` に収録しています。Python 3で次を実行します。
-
-```powershell
-cd firmware/entry-build-20261128
-python build_entry_fixed_966a.py legacy/work "$env:TEMP/DAO_SS001_ENTRY-rebuilt.hex"
-Get-FileHash "$env:TEMP/DAO_SS001_ENTRY-rebuilt.hex" -Algorithm SHA256
-```
-
-配布版と一致する場合のSHA-256は `95bc92dac603600b55d945ff672e2e2a4371500af92080ab29afb3371678806f` です。純正HEXと中間検証HEXを入力として使用します。再生成の一致は実機動作の保証ではありません。
+V1.00の配布HEXはREV9675です。入力設定、LED設定の基板保存とHID-Light出力に対応します。ファームウェアは上記のビルド手順で生成します。実機での全機能検証は完了していません。

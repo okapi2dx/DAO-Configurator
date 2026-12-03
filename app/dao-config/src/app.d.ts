@@ -2,14 +2,22 @@ declare global {
   interface Window {
     daoNative?: {
       getVersion(): Promise<string>;
-      selectSS001Firmware(): Promise<{ name: string; bytes: number; version: string; verified: boolean; updaterName: string } | null>;
-      launchSS001Updater(): Promise<{ success: boolean }>;
+      probeSS001UpdateDevice(): Promise<{ matchingDevices: number; inputBytes?: number; outputBytes?: number; featureBytes?: number }>;
+      inspectSS001Firmware(): Promise<{
+        name: string; recordedBytes: number; applicationBytes: number;
+        reservedBytes: number; applicationSha256: string; transferSha256: string;
+      } | null>;
+      flashSS001Firmware(sha256: string, onProgress: (bytesSent: number) => void, language: 'ja' | 'en'): Promise<{ bytesSent: number }>;
+      monitorSS001Gamepad?: (callback: (sample: { axis: number; buttons: number } | null) => void) => () => void;
       monitorSS001Phases?: (callback: (sample: number | null) => void) => () => void;
-      readSS001Deadzone?: () => Promise<DaoSettingsReadback>;
+      monitorSS001Chatter?: (callback: (sample: number[] | null) => void) => () => void;
+      readSS001Deadzone?: () => Promise<DaoSettingsReadback | { updateMode: true } | { stockMode: true } | null>;
+      onSS001DevicesChanged?: (callback: () => void) => () => void;
       setSS001Deadzone?: (pulses: number) => Promise<DaoSettingsReadback>;
       setSS001Gain?: (gain: number) => Promise<DaoSettingsReadback>;
       setSS001Reverse?: (reverse: boolean) => Promise<DaoSettingsReadback>;
       setSS001Digital?: (digital: boolean) => Promise<DaoSettingsReadback>;
+      setSS001Keyboard?: (field: number, value: number) => Promise<DaoSettingsReadback>;
       setSS001Timing?: (field: number, value: number) => Promise<DaoSettingsReadback>;
     };
   }
@@ -21,6 +29,14 @@ interface DaoSettingsReadback {
   persistent: boolean;
   gainMilli?: number;
   holdMs?: number;
+  delayMs?: number;
+  maxDelayMs?: number;
+  keyboard?: number[];
+  atomicHold?: boolean;
+  extendedHold?: boolean;
+  boardLed?: boolean;
+  turntableLed?: boolean;
+  releaseMs?: number[];
   debounceMs?: number[];
   sensorAB: number | null;
   reverse: boolean | null;

@@ -3,31 +3,56 @@
   import HeadingIcon from '$lib/HeadingIcon.svelte';
   import Switch from '$lib/Switch.svelte';
   import SliderInput from '$lib/SliderInput.svelte';
+  import * as Select from '$lib/components/ui/select';
   import ToolTipLabel from '$lib/ToolTipLabel.svelte';
   import TurntableTest from '$lib/TurntableTest.svelte';
   import { tr } from '$lib/types/locale.svelte';
 
-  type ConnectionStatus = 'connecting' | 'connected' | 'disconnected' | 'saving';
+  type ConnectionStatus = 'connecting' | 'connected' | 'disconnected' | 'saving' | 'updateMode' | 'stockMode';
   type DaoSettingsReadback = {
+    atomicHold?: boolean;
+    extendedHold?: boolean;
+    boardLed?: boolean;
+    turntableLed?: boolean;
+    delayMs?: number;
+    maxDelayMs?: number;
+    keyboard?: number[];
     pulses: number;
     gain: number;
     persistent: boolean;
     gainMilli?: number;
     holdMs?: number;
     debounceMs?: number[];
+    releaseMs?: number[];
     sensorAB: number | null;
     reverse: boolean | null;
     digital: boolean | null;
   };
 
   let {
+    keyboard = $bindable<number[]>([]),
+    boardLed = $bindable(false),
+    turntableLed = $bindable(false),
+    gamepadSample = null,
+    turntableDigital = $bindable(false),
     active = true,
     connectionStatus = $bindable<ConnectionStatus>('disconnected'),
-    statusMessage = $bindable('')
+    statusMessage = $bindable(''),
+    releaseMs = $bindable<number[]>([]),
+    debounceMs = $bindable<number[]>([]),
+    onFirmwareReconnected
   }: {
+    keyboard?: number[];
+    boardLed?: boolean;
+    turntableLed?: boolean;
+    gamepadSample?: { axis: number; buttons: number } | null;
+    turntableDigital?: boolean;
     active?: boolean;
     connectionStatus?: ConnectionStatus;
     statusMessage?: string;
+    debounceMs?: number[];
+    releaseMs?: number[];
+    onFirmwareReconnected?: () => void;
   } = $props();
 
   let settings = $state({
@@ -37,6 +62,7 @@
     gain: 1,
     gainAvailable: false,
     gainMilliAvailable: false,
+    delayMs: 0,
     holdMs: 0,
     holdAvailable: false,
     debounceMs: [] as number[]
@@ -44,13 +70,28 @@
   let readback = $state<DaoSettingsReadback | null>(null);
   let error = $state('');
   let readTask: Promise<void> | undefined;
+  let waitingForFirmwareReconnect = false;
+  let debounceQueue: Promise<void> = Promise.resolve();
 
   const connected = $derived(connectionStatus === 'connected' || connectionStatus === 'saving');
 
+  function clearReadback(): void {
+    readback = null;
+    boardLed = false;
+    turntableLed = false;
+    keyboard = [];
+    debounceMs = [];
+    releaseMs = [];
+  }
+
   function applyReadback(value: DaoSettingsReadback): void {
     readback = value;
+    boardLed = value.boardLed === true;
+    turntableLed = value.turntableLed === true;
+    keyboard = value.keyboard ?? [];
     settings.reverse = value.reverse ?? false;
     settings.digital = value.digital ?? false;
+    turntableDigital = settings.digital;
     settings.pulses = value.pulses;
     settings.gainAvailable = typeof value.gainMilli === 'number' || value.gain >= 0;
     settings.gainMilliAvailable = typeof value.gainMilli === 'number';
@@ -58,8 +99,11 @@
       ? value.gainMilli / 1000
       : value.gain >= 0 ? value.gain / 10 : 1;
     settings.holdAvailable = typeof value.holdMs === 'number';
-    settings.holdMs = value.holdMs ?? 0;
+    settings.delayMs = value.delayMs ?? 0;
+    settings.holdMs = (value.holdMs ?? 0) + (value.extendedHold && ((value.keyboard?.[14] ?? 0) & 1) === 1 ? 250 : 0);
     settings.debounceMs = value.debounceMs ? [...value.debounceMs] : [];
+    debounceMs = [...settings.debounceMs];
+    releaseMs = value.releaseMs ?? [];
     connectionStatus = 'connected';
   }
 
@@ -67,25 +111,84 @@
     await readDaoSettings();
   }
 
-  async function readDaoSettings(): Promise<void> {
+  export async function reconnectAfterFirmware(): Promise<void> {
+    if (readTask) await readTask;
+    clearReadback();
+    waitingForFirmwareReconnect = true;
+    void readDaoSettings(true);
+  }
+
+  function finishFirmwareReconnect(): void {
+    if (!waitingForFirmwareReconnect) return;
+    waitingForFirmwareReconnect = false;
+    onFirmwareReconnected?.();
+  }
+  export async function setButtonDebounce(button: number, value: number): Promise<void> {
+    debounceQueue = debounceQueue.then(() => saveSetting('debounce', value, button));
+    await debounceQueue;
+  }
+
+  async function saveHold(ms: number) {
+    if (readback?.atomicHold) {
+      await saveSetting('holdMs', ms);
+      return;
+    }
+    const extended = readback?.extendedHold === true;
+    const extra = extended && ms > 255;
+    await saveSetting('holdMs', extra ? ms - 250 : ms);
+    if (extended && readback && connectionStatus === 'connected') await setKeyboard(14, ((keyboard[14] ?? 0) & ~1) | Number(extra));
+  }
+
+  export async function setKeyboard(field: number, value: number) {
+    if (keyboard.length === 17 && keyboard[field] !== value) await saveSetting('keyboard', value, field);
+  }
+
+  async function readDaoSettings(background = false): Promise<void> {
     if (readTask) return readTask;
     const read = window.daoNative?.readSS001Deadzone;
     if (!read) {
       error = tr('Windows版アプリで接続してください。', 'Use the Windows desktop application.');
+      statusMessage = error;
       connectionStatus = 'disconnected';
       return;
     }
 
-    connectionStatus = 'connecting';
-    statusMessage = '';
-    error = '';
+    if (!background) {
+      connectionStatus = 'connecting';
+      statusMessage = '';
+      error = '';
+    }
     readTask = (async () => {
       try {
-        applyReadback(await read());
+        const result = await read();
+        if (result === null) {
+          clearReadback();
+          connectionStatus = 'disconnected';
+          statusMessage = '';
+          return;
+        }
+        if ('updateMode' in result || 'stockMode' in result) {
+          clearReadback();
+          if ('updateMode' in result) {
+            connectionStatus = 'updateMode';
+            statusMessage = tr('書き込みモードで接続中', 'Connected in update mode');
+          } else {
+            connectionStatus = 'stockMode';
+            statusMessage = tr('純正ファームウェアで接続中', 'Connected with stock firmware');
+            finishFirmwareReconnect();
+          }
+          return;
+        }
+        if (!background || waitingForFirmwareReconnect || connectionStatus !== 'connected') {
+          applyReadback(result);
+          statusMessage = '';
+          finishFirmwareReconnect();
+        }
       } catch (cause) {
-        readback = null;
+        clearReadback();
         connectionStatus = 'disconnected';
         error = cause instanceof Error ? cause.message : String(cause);
+        statusMessage = error;
       }
     })();
 
@@ -97,7 +200,7 @@
   }
 
   async function saveSetting(
-    field: 'reverse' | 'digital' | 'pulses' | 'gain' | 'gainMilli' | 'holdMs' | 'debounce',
+    field: 'keyboard' | 'reverse' | 'digital' | 'pulses' | 'gain' | 'gainMilli' | 'holdMs' | 'debounce',
     value: number | boolean,
     button = 0
   ): Promise<void> {
@@ -110,7 +213,7 @@
     if (field === 'gain' && value === readback.gain) return;
     if (field === 'gainMilli' && value === readback.gainMilli) return;
     if (field === 'holdMs' && value === readback.holdMs) return;
-    if (field === 'debounce' && value === readback.debounceMs?.[button]) return;
+    if (field === 'debounce' && value === (button < 7 ? readback.debounceMs?.[button] : readback.releaseMs?.[button-7])) return;
 
     const native = window.daoNative;
     connectionStatus = 'saving';
@@ -118,7 +221,9 @@
     error = '';
 
     try {
-      const confirmed = field === 'reverse'
+      const confirmed = field === 'keyboard'
+        ? await native?.setSS001Keyboard?.(button, Number(value))
+        : field === 'reverse'
         ? await native?.setSS001Reverse?.(Boolean(value))
         : field === 'digital'
           ? await native?.setSS001Digital?.(Boolean(value))
@@ -140,63 +245,60 @@
       readback = null;
       connectionStatus = 'disconnected';
       error = cause instanceof Error ? cause.message : String(cause);
+      statusMessage = error;
     }
   }
 
   onMount(() => {
-    void readDaoSettings();
+    void readDaoSettings(true);
+    const unsubscribe = window.daoNative?.onSS001DevicesChanged?.(() => {
+      if (connectionStatus !== 'saving') void readDaoSettings(true);
+    });
     const retry = setInterval(() => {
-      if (connectionStatus === 'disconnected') void readDaoSettings();
+      if (waitingForFirmwareReconnect || connectionStatus === 'disconnected') void readDaoSettings(true);
     }, 2500);
-    return () => clearInterval(retry);
+    return () => {
+      clearInterval(retry);
+      unsubscribe?.();
+    };
   });
 </script>
 
 <div class="settings-screen">
-  <section class="settings-group model-card">
-    <div>
-      <p class="eyebrow">{tr('コントローラーモデル', 'CONTROLLER MODEL')}</p>
-      <h2>IIDX Entry Model</h2>
-      <p class="text-sm text-muted-foreground">DAO SS001</p>
-    </div>
-    <span class:connected class="connection-pill">
-      <span class="status-dot"></span>
-      {connectionStatus === 'connecting'
-        ? tr('接続中', 'Connecting')
-        : connectionStatus === 'saving'
-          ? tr('保存中', 'Saving')
-          : connected
-            ? tr('接続済み', 'Connected')
-            : tr('未接続', 'Disconnected')}
-    </span>
+  {#if connectionStatus === 'updateMode'}
+    <p class="mb-2 text-sm text-muted-foreground">{tr('ファームウェア画面からHEXを選択できます。', 'Select a HEX file on the Firmware screen.')}</p>
+  {:else if connectionStatus === 'stockMode'}
+    <p class="mb-2 text-sm text-muted-foreground">{tr('入力設定を変更するには、Configurator対応のファームウェアが必要です。', 'Changing input settings requires Configurator-compatible firmware.')}</p>
+  {:else if !connected}
+    <p class="mb-2 text-sm text-muted-foreground">{tr('DAOの自動接続を待っています。', 'Waiting for automatic DAO connection.')}</p>
+  {/if}
+  <section class="settings-group mb-4">
+    <div class="mode-field mode-input"><ToolTipLabel forId="input-mode" label={tr('入力モード', 'Input Mode')}><p>{tr('コントローラーをジョイスティックまたはキーボードとして使用します。', 'Use the controller as a joystick or keyboard.')}</p></ToolTipLabel><Select.Root type="single" value={keyboard[0] === 1 ? 'keyboard' : 'joystick'} disabled={keyboard.length !== 17 || connectionStatus !== 'connected'} onValueChange={v => { if (v) void setKeyboard(0, Number(v === 'keyboard')); }}><Select.Trigger class="w-[180px]">{keyboard[0] === 1 ? tr('キーボード', 'Keyboard') : tr('ジョイスティック', 'Joystick')}</Select.Trigger><Select.Content><Select.Group><Select.Item value="joystick">{tr('ジョイスティック', 'Joystick')}</Select.Item><Select.Item value="keyboard">{tr('キーボード', 'Keyboard')}</Select.Item></Select.Group></Select.Content></Select.Root></div>
   </section>
 
-  {#if statusMessage}
-    <p class="status-message" role="status">{statusMessage}</p>
-  {/if}
-  {#if error}
-    <p class="error-message" role="alert">{error}</p>
-  {/if}
 
-  <section class="settings-group">
-    <h3 class="icon-panel-heading"><HeadingIcon kind="turntable" />{tr('ターンテーブル', 'Turntable')}</h3>
+  <section class="settings-group dao-turntable">
+    <h3 class="icon-panel-heading mb-2 text-xl font-bold"><HeadingIcon kind="turntable" />{tr('ターンテーブル', 'Turntable')}</h3>
 
     <Switch
       label={tr('回転方向を反転', 'Reverse Turntable')}
       checked={settings.reverse}
       disabled={!connected || readback?.reverse === null}
       onchange={value => void saveSetting('reverse', value)}
-    />
+    >
+      <p>{tr('ターンテーブルの入力方向を反転します。', 'Reverses the turntable input direction.')}</p>
+    </Switch>
 
     <Switch
-      label={settings.digital ? tr('ターンテーブル入力 デジタル', 'Turntable Input Digital') : tr('ターンテーブル入力 アナログ', 'Turntable Input Analog')}
+      label={settings.digital ? tr('ターンテーブル入力：デジタル', 'Turntable Input: Digital') : tr('ターンテーブル入力：アナログ', 'Turntable Input: Analog')}
       checked={settings.digital}
-      disabled={!connected || readback?.digital === null}
+      disabled={!connected || keyboard[0] === 1 || readback?.digital === null}
       onchange={value => void saveSetting('digital', value)}
       helpWrap
     >
-      <p>{tr('アナログは回転量をX軸で送信します。デジタルは回転方向をボタン入力として送信します。', 'Analog sends rotation on the X axis. Digital sends rotation direction as button input.')}</p>
-      <p>{tr('デジタル入力では保持時間を設定すると入力が途切れにくくなります。', 'A hold time can help prevent gaps in digital input.')}</p>
+      <p>{tr('アナログは、ターンテーブルの回転をX軸として入力します。', 'Analog sends turntable rotation as X-axis input.')}</p>
+      <p>{tr('デジタルは、回転方向に応じてB13またはB14を入力します。', 'Digital sends B13 or B14 depending on the direction of rotation.')}</p>
+      <p>{tr('デジタルでは、入力保持時間が100 ms程度必要です。', 'Digital input requires a hold time of approximately 100 ms.')}</p>
     </Switch>
 
     <div class="setting-field">
@@ -216,23 +318,29 @@
       />
     </div>
 
-    {#if settings.holdAvailable}
-      <div class="setting-field">
+      <div class="setting-field" class:opacity-50={!settings.holdAvailable}>
         <ToolTipLabel forId="tt-hold" label={tr('ターンテーブル保持時間（ms）', 'Turntable Hold Time (ms)')}>
           <p>{tr('回転が止まった後の入力保持時間です。', 'Sets how long input is held after the turntable stops.')}</p>
           <p>{tr('0msでは保持しません。', 'Set 0 ms for no hold time.')}</p>
+          <p>{tr('デジタルでは、入力保持時間が100 ms程度必要です。', 'Digital input requires a hold time of approximately 100 ms.')}</p>
         </ToolTipLabel>
         <SliderInput
           bind:value={settings.holdMs}
           min={0}
-          max={255}
+          max={readback?.extendedHold ? 500 : 255}
           id="tt-hold"
-          disabled={!connected}
+          disabled={!connected || !settings.holdAvailable}
           commitOnChange
-          onValueChange={value => void saveSetting('holdMs', value)}
+          onValueChange={value => void saveHold(value)}
         />
       </div>
-    {/if}
+
+    <div class="setting-field" class:opacity-50={readback?.delayMs === undefined}>
+      <ToolTipLabel forId="tt-delay-ms" label={tr('ターンテーブル入力ディレイ（ms）', 'Turntable Input Delay (ms)')}><p>{tr('回転してから入力するまでの遅延時間です。', 'Sets the delay before turntable input is sent.')}</p><p>{tr('0msで遅延なしになります。', 'Set 0 ms for no delay.')}</p></ToolTipLabel>
+      <SliderInput bind:value={settings.delayMs} min={0} max={readback?.maxDelayMs ?? 50} id="tt-delay-ms"
+        disabled={connectionStatus !== 'connected' || readback?.delayMs === undefined} commitOnChange
+        onValueChange={value => { if (value !== readback?.delayMs) void saveSetting('keyboard', value, 17); }} />
+    </div>
 
     <div class="setting-field">
       <ToolTipLabel forId="tt-gain" label={tr('ターンテーブル感度', 'Turntable Sensitivity')}>
@@ -253,46 +361,22 @@
         )}
       />
     </div>
+    <TurntableTest {gamepadSample} active={active && connected} digital={settings.digital} initialSensorAB={readback?.sensorAB ?? null} />
   </section>
-
-  {#if settings.debounceMs.length === 7}
-    <section class="settings-group">
-      <h3>{tr('ボタン別デバウンス（ms）', 'Per-button Debounce (ms)')}</h3>
-      <p class="text-sm text-muted-foreground">{tr('各ボタンのチャタリング防止時間を設定します。', 'Set the debounce time for each button.')}</p>
-      {#each settings.debounceMs as value, button}
-        <div class="setting-field debounce-field">
-          <label for={'dao-debounce-' + (button + 1)}>B{button + 1}</label>
-          <SliderInput
-            value={settings.debounceMs[button]}
-            min={0}
-            max={255}
-            id={'dao-debounce-' + (button + 1)}
-            disabled={!connected}
-            commitOnChange
-            onValueChange={next => void saveSetting('debounce', next, button)}
-          />
-        </div>
-      {/each}
-    </section>
-  {/if}
-
-  <TurntableTest {active} digital={settings.digital} />
 </div>
 
 <style>
-  .settings-screen { display: grid; gap: 14px; }
-  .settings-group { padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
-  .model-card { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-  .eyebrow { color: var(--muted-foreground); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
-  .model-card h2 { margin-top: 4px; font-size: 20px; font-weight: 800; }
-  .connection-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
-  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
-  .connection-pill.connected .status-dot { background: #16a34a; }
-  .icon-panel-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; font-size: 17px; font-weight: 800; }
-  .setting-field { margin-top: 14px; }
-  .setting-field > label { font-size: 13px; font-weight: 650; }
-  .debounce-field { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 10px; }
-  .status-message { color: #15803d; font-size: 12px; }
-  .error-message { color: var(--destructive); font-size: 13px; }
-  @media (max-width: 640px) { .model-card { align-items: flex-start; flex-direction: column; } }
+  .settings-screen { display: block; }
+  .settings-group { padding:14px; border:1px solid var(--border); border-radius:8px; background:var(--card); margin-bottom:12px; }
+  .mode-input { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .icon-panel-heading { display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:16px; font-weight:650; }
+  .setting-field { margin-bottom:4px; }
+  @media (max-height: 760px) and (min-width: 681px) {
+    .settings-screen .settings-group { padding-top: 8px; padding-bottom: 8px; }
+    .dao-turntable :global(.mb-4) { margin-bottom: 8px; }
+    .dao-turntable :global(.py-3) { padding-top: 6px; padding-bottom: 6px; }
+    .setting-field :global(.mt-2) { margin-top: 0; }
+    .setting-field { margin-bottom: 2px; }
+    .dao-turntable :global(section.mb-5) { margin-bottom: 0; }
+  }
 </style>

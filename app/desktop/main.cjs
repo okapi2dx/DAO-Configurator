@@ -3,10 +3,11 @@ const path = require('node:path');
 const fs = require('node:fs');
 const os = require('node:os');
 const { pathToFileURL } = require('node:url');
-const { createSS001Updater } = require('./ss001-updater.cjs');
-const { accessDeadzone, startPhaseMonitor, stopPhaseMonitor } = require('./ss001-deadzone.cjs');
+const { loadSS001Firmware } = require('./ss001-firmware-image.cjs');
+const { accessDeadzone, startGamepadMonitor, stopGamepadMonitor, startPhaseMonitor, startChatterMonitor, stopPhaseMonitor, probeUpdateDevice, flashUpdateDevice } = require('./ss001-deadzone.cjs');
 
 const ORIGIN = 'https://dao.local';
+const experimentalUpdate32 = require('./package.json').experimentalUpdate32 === true;
 const startupLogPath = path.join(os.tmpdir(), 'DAO Configurator-startup.log');
 let startupLogEnabled = false;
 let window;
@@ -78,8 +79,16 @@ if (!hasInstanceLock) {
 app.on('window-all-closed', () => app.quit());
 
 async function start() {
-  const updater = createSS001Updater();
+  let firmware;
+  let flashing = false;
   const ses = session.fromPartition('persist:dao-configurator');
+  ses.on('select-hid-device', (event, details, callback) => {
+    event.preventDefault();
+    const matches = details.deviceList.filter(d =>
+      (d.vendorId === 0x1ccf && d.productId === 0x1018) ||
+      (d.vendorId === 0xfeed && d.productId === 0));
+    callback(trusted(details.frame?.url) && matches.length === 1 ? matches[0].deviceId : '');
+  });
   const root = app.isPackaged ? path.join(__dirname, 'ui') : path.join(__dirname, '../dao-config/build');
 
   function authorize(event) {
@@ -95,11 +104,25 @@ async function start() {
     const match = /^(\d+)\.0\.(\d+)$/.exec(app.getVersion());
     return match ? match[1] + '.' + match[2].padStart(2, '0') : app.getVersion();
   });
+  ipcMain.handle('dao:ss001-gamepad-monitor', (event, enabled) => {
+    authorize(event);
+    if (!enabled) return stopGamepadMonitor();
+    startGamepadMonitor(sample => {
+      if (!event.sender.isDestroyed()) event.sender.send('dao:ss001-gamepad-sample', sample);
+    });
+  });
   ipcMain.handle('dao:ss001-phase-monitor', (event, enabled) => {
     authorize(event);
     if (!enabled) return stopPhaseMonitor();
     return startPhaseMonitor(sample => {
       if (!event.sender.isDestroyed()) event.sender.send('dao:ss001-phase-sample', sample);
+    });
+  });
+  ipcMain.handle('dao:ss001-chatter-monitor', (event, enabled) => {
+    authorize(event);
+    if (!enabled) return stopPhaseMonitor();
+    return startChatterMonitor(sample => {
+      if (!event.sender.isDestroyed()) event.sender.send('dao:ss001-chatter-sample', sample);
     });
   });
   ipcMain.handle('dao:ss001-read-deadzone', event => {
@@ -125,24 +148,80 @@ async function start() {
     authorize(event);
     return accessDeadzone(undefined, gain);
   });
+  ipcMain.handle('dao:ss001-set-keyboard', (event, field, value) => {
+    authorize(event);
+    return accessDeadzone(undefined, undefined, undefined, undefined, undefined, { field, value });
+  });
   ipcMain.handle('dao:ss001-set-timing', (event, field, value) => {
     authorize(event);
     return accessDeadzone(undefined, undefined, undefined, undefined, { field, value });
   });
-  ipcMain.handle('dao:ss001-select-firmware', async event => {
+  ipcMain.handle('dao:ss001-probe-update-device', event => {
     authorize(event);
+    return probeUpdateDevice();
+  });
+  ipcMain.handle('dao:ss001-inspect-firmware', async event => {
+    authorize(event);
+    if (flashing) throw new Error('ファームウェアを転送中です。');
+    firmware = undefined;
     const result = await dialog.showOpenDialog(window, {
-      title: 'SS001 V1.23ファームウェアを選択',
+      title: 'SS001用HEXを検査',
       properties: ['openFile'],
       filters: [{ name: 'Intel HEX', extensions: ['hex'] }]
     });
-    return updater.select(result.canceled ? null : result.filePaths[0]);
+    if (result.canceled) return null;
+    firmware = await loadSS001Firmware(result.filePaths[0]);
+    return firmware.metadata;
   });
-  ipcMain.handle('dao:ss001-launch-updater', event => {
+  ipcMain.handle('dao:ss001-flash-firmware', async (event, sha256, language) => {
     authorize(event);
-    return updater.launch();
+    if (flashing) throw new Error('ファームウェアを転送中です。');
+    if (!firmware || firmware.metadata.transferSha256 !== sha256) {
+      throw new Error('転送するHEXを選び直してください。');
+    }
+    flashing = true;
+    const english = language === 'en';
+    try {
+      if (experimentalUpdate32) {
+        const choice = await dialog.showMessageBox(window, {
+          type: 'warning',
+          title: english ? 'Experimental 32-byte transfer' : '32バイト転送の実験',
+          message: english
+            ? 'The SS001 may fail to start after this test.'
+            : 'この試験後にSS001が起動しなくなる可能性があります。',
+          detail: english
+            ? 'Sends 32 bytes per report and waits 47 ms after each send. The device has only been verified with 8-byte reports.'
+            : '1レポート32バイトを送信し、送信完了後に毎回47 ms待機します。実機で書き込みを確認できているのは8バイト方式です。',
+          buttons: english ? ['Cancel', 'Start test'] : ['キャンセル', '試験を開始'],
+          defaultId: 0,
+          cancelId: 0
+        });
+        if (choice.response !== 1) throw new Error(english ? 'Test canceled.' : '試験をキャンセルしました。');
+      }
+      const result = await flashUpdateDevice(firmware.transferImage, bytesSent => {
+        if (!event.sender.isDestroyed()) event.sender.send('dao:ss001-flash-progress', bytesSent);
+      }, experimentalUpdate32);
+      try { shell.beep(); } catch (error) { startupLog(String(error)); }
+      try {
+        if (window.isMinimized()) window.restore();
+        window.show();
+        await dialog.showMessageBox(window, {
+          type: 'none',
+          title: english ? 'Firmware transfer complete' : 'ファームウェアの転送完了',
+          message: english ? 'The SS001 firmware transfer is complete.' : 'SS001へのファームウェア転送が完了しました。',
+          detail: english
+            ? 'Reconnect the USB cable, then check that the controller starts in normal mode.'
+            : 'USBを挿し直し、通常モードで起動することを確認してください。',
+          buttons: ['OK']
+        });
+      } catch (error) {
+        startupLog(String(error));
+      }
+      return result;
+    } finally {
+      flashing = false;
+    }
   });
-
   await ses.protocol.handle('https', request => {
     if (!trusted(request.url)) return new Response('Forbidden', { status: 403 });
     let name;
@@ -157,7 +236,7 @@ async function start() {
     return net.fetch(pathToFileURL(target).href);
   });
 
-  app.on('before-quit', () => { void stopPhaseMonitor(); });
+  app.on('before-quit', () => { stopGamepadMonitor(); void stopPhaseMonitor(); });
   window = new BrowserWindow({
     width: 980,
     height: 750,
@@ -167,6 +246,7 @@ async function start() {
     title: 'DAO Configurator',
     autoHideMenuBar: true,
     webPreferences: {
+      backgroundThrottling: false,
       session: ses,
       preload: path.join(__dirname, 'preload.cjs'),
       nodeIntegration: false,
@@ -205,7 +285,20 @@ async function start() {
     }, 300);
   });
   window.on('unresponsive', activateMainWindow);
+  let deviceChangeTimer;
+  window.hookWindowMessage(0x0219, wParam => {
+    // WM_DEVICECHANGE / DBT_DEVNODES_CHANGED
+    if (wParam.readUInt32LE(0) !== 7 || flashing) return;
+    clearTimeout(deviceChangeTimer);
+    deviceChangeTimer = setTimeout(() => {
+      if (!flashing && window && !window.isDestroyed()) {
+        window.webContents.send('dao:ss001-devices-changed');
+      }
+    }, 250);
+  });
+  window.on('close', event => { if (flashing) event.preventDefault(); });
   window.on('closed', () => {
+    clearTimeout(deviceChangeTimer);
     clearStartupTimer();
     window = undefined;
   });

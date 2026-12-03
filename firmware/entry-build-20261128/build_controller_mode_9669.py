@@ -114,12 +114,12 @@ def build_controller_mode(work, *, auto_reconnect=False, compact=False, extra_de
         # CJNE moves three bytes later, so shorten its relative branch by 3.
         patch(0x17cc, '78 86 e6 b4 02 09 75 47 12',
               bytes.fromhex('75 47 12 78 86 e6 b4 02 06'))
-        select = put(1, """
+        select = put(1, f"""
             75 58 27
             90 81 91 e0 60 @ready
             75 58 94
         ready:
-            01 f5
+            01 {'f4' if use_extra_dense else 'f5'}
         """)
     else:
         select = put(1, (f"""

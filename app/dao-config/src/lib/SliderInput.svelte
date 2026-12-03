@@ -13,12 +13,13 @@
 		step?: number;
 		disabled?: boolean;
 		commitOnChange?: boolean;
+		forceDecimal?: boolean;
 	}
 
-	let { value = $bindable(), min, max, id, reversed = false, onValueChange, compact = false, step = 1, disabled = false, commitOnChange = false }: Props = $props();
+	let { value = $bindable(), min, max, id, reversed = false, onValueChange, compact = false, step = 1, disabled = false, commitOnChange = false, forceDecimal = false }: Props = $props();
 
 	let displayedValue = $derived(reversed ? min + max - value : value);
-	let formattedValue = $derived(step < 1
+	let formattedValue = $derived(forceDecimal ? displayedValue.toFixed(1) : step < 1
 		? displayedValue.toFixed(step >= 0.1 ? 1 : step >= 0.01 ? 2 : 3)
 		: String(displayedValue));
 	function change(next: number) {

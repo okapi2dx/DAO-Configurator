@@ -1,8 +1,7 @@
-function validateIntelHex(text) {
+function parseIntelHex(text, limit = 0x20000) {
   let base = 0;
-  let count = 0;
   let eof = false;
-  const used = new Set();
+  const data = new Map();
 
   for (const raw of String(text).trim().split(/\r?\n/)) {
     const line = raw.trim();
@@ -22,13 +21,15 @@ function validateIntelHex(text) {
     const length = record[0];
 
     if (type === 0) {
+      if (address + length > 0x10000) {
+        throw new Error('Intel HEXのデータがセグメント境界をまたいでいます。');
+      }
       for (let index = 0; index < length; index++) {
         const absoluteAddress = base + address + index;
-        if (absoluteAddress >= 0x20000 || used.has(absoluteAddress)) {
+        if (absoluteAddress >= limit || data.has(absoluteAddress)) {
           throw new Error('Intel HEXのアドレス範囲外、または重複があります。');
         }
-        used.add(absoluteAddress);
-        count++;
+        data.set(absoluteAddress, record[4 + index]);
       }
     } else if (type === 1 && length === 0 && address === 0) {
       eof = true;
@@ -41,8 +42,8 @@ function validateIntelHex(text) {
     }
   }
 
-  if (!eof || !count) throw new Error('Intel HEXの終了レコードまたは書き込みデータがありません。');
-  return count;
+  if (!eof || !data.size) throw new Error('Intel HEXの終了レコードまたは書き込みデータがありません。');
+  return data;
 }
 
-module.exports = { validateIntelHex };
+module.exports = { parseIntelHex };

@@ -22,7 +22,7 @@
     },
     "files": [
       "main.cjs",
-      "ss001-updater.cjs",
+      "ss001-firmware-image.cjs",
       "intel-hex.cjs",
       "ss001-deadzone.cjs",
       "ss001-deadzone.ps1",

@@ -1,6 +1,11 @@
 <script lang="ts">
   import '../app.css';
+  import '../equipment-theme.css';
+  import '../simple-theme.css';
+  import '../panel-theme.css';
   import '../blue-line-theme.css';
+  import '../paper-theme.css';
+  import '../instrument-theme.css';
   import { onMount } from 'svelte';
   import { ModeWatcher, setMode } from 'mode-watcher';
 
@@ -12,9 +17,9 @@
 
   onMount(() => {
     document.documentElement.dataset.design = 'blue-line';
-    if (!localStorage.getItem('dao-configurator-theme')) {
-      setMode('light');
-      localStorage.setItem('dao-configurator-theme', '1');
+    if (!localStorage.getItem('beef-blue-line-design')) {
+      setMode('dark');
+      localStorage.setItem('beef-blue-line-design', '1');
     }
   });
 </script>

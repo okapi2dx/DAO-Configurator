@@ -1,10 +1,7 @@
 $ErrorActionPreference = 'Stop'
 
 $root = $PSScriptRoot
-$firmwareSource = Join-Path $root 'firmware\entry-build-20261128'
-$firmwareBuilder = Join-Path $firmwareSource 'build_entry_fixed_966a.py'
-$firmwareLegacy = Join-Path $firmwareSource 'legacy\work'
-$firmwareOutput = Join-Path $root 'build\release-firmware\DAO_SS001_ENTRY-V1.00.hex'
+$firmwareOutput = Join-Path $root 'app\build\DAO_SS001_HID_LIGHT_BOARD_LED_REV9675.hex'
 $releaseDirectory = Join-Path $root 'release'
 
 $nodeVersion = (node --version).Trim()
@@ -13,10 +10,19 @@ if ($LASTEXITCODE -ne 0 -or $nodeVersion -notmatch '^v24\.') {
 }
 
 New-Item -ItemType Directory -Force (Split-Path $firmwareOutput) | Out-Null
-python $firmwareBuilder $firmwareLegacy $firmwareOutput
-if ($LASTEXITCODE -ne 0) {
-    throw "Firmware build failed with exit code $LASTEXITCODE"
+$previousPythonPath = $env:PYTHONPATH
+try {
+    $env:PYTHONPATH = "$(Join-Path $root 'audit');$(Join-Path $root 'firmware\entry-build-20261128')"
+    Push-Location $root
+    try {
+        python audit/build_beef_analog_hold_experiment.py
+        if ($LASTEXITCODE -ne 0) { throw "Firmware base build failed with exit code $LASTEXITCODE" }
+        python audit/build_led_pwm.py --hid-light
+        if ($LASTEXITCODE -ne 0) { throw "Firmware build failed with exit code $LASTEXITCODE" }
+    }
+    finally { Pop-Location }
 }
+finally { $env:PYTHONPATH = $previousPythonPath }
 if (-not (Test-Path $firmwareOutput -PathType Leaf)) {
     throw "Built firmware not found. $firmwareOutput"
 }
