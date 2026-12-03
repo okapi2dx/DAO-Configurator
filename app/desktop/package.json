@@ -52,7 +52,12 @@
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
-    "electron": "44.3.0",
-    "electron-builder": "26.15.3"
+    "electron": "44.12.0",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "minimatch@^9.0.3": "11.0.10",
+    "minimatch@^10.2.5": "11.0.10",
+    "tar": "8.1.0"
   }
 }
