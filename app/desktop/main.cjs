@@ -86,7 +86,8 @@ async function start() {
     event.preventDefault();
     const matches = details.deviceList.filter(d =>
       (d.vendorId === 0x1ccf && d.productId === 0x1018) ||
-      (d.vendorId === 0xfeed && d.productId === 0));
+      (d.vendorId === 0xfeed && d.productId === 0) ||
+      (d.vendorId === 0x034c && d.productId === 0x0368 && d.name === 'DAO SS001'));
     callback(trusted(details.frame?.url) && matches.length === 1 ? matches[0].deviceId : '');
   });
   const root = app.isPackaged ? path.join(__dirname, 'ui') : path.join(__dirname, '../dao-config/build');
@@ -134,6 +135,11 @@ async function start() {
     if (!Number.isInteger(pulses)) throw new Error('デッドゾーンは整数で指定してください。');
     return accessDeadzone(pulses);
   });
+  ipcMain.handle('dao:ss001-set-usb-mode', (event, mode) => {
+    authorize(event);
+    if (mode !== 0 && mode !== 1) throw new Error('Invalid USB mode');
+    return accessDeadzone(undefined, undefined, undefined, undefined, undefined, undefined, mode);
+  });
   ipcMain.handle('dao:ss001-set-digital', (event, digital) => {
     authorize(event);
     if (typeof digital !== 'boolean') throw new Error('ターンテーブル入力モードが不正です。');
@@ -160,12 +166,12 @@ async function start() {
     authorize(event);
     return probeUpdateDevice();
   });
-  ipcMain.handle('dao:ss001-inspect-firmware', async event => {
+  ipcMain.handle('dao:ss001-inspect-firmware', async (event, language) => {
     authorize(event);
     if (flashing) throw new Error('ファームウェアを転送中です。');
     firmware = undefined;
     const result = await dialog.showOpenDialog(window, {
-      title: 'SS001用HEXを検査',
+      title: language === 'en' ? 'Inspect SS001 HEX' : 'SS001用HEXを検査',
       properties: ['openFile'],
       filters: [{ name: 'Intel HEX', extensions: ['hex'] }]
     });

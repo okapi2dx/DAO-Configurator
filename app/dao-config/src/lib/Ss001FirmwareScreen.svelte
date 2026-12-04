@@ -71,7 +71,7 @@
     flashStatus = '';
     flashError = '';
     try {
-      image = await window.daoNative!.inspectSS001Firmware();
+      image = await window.daoNative!.inspectSS001Firmware(locale.current);
     } catch (cause) {
       inspectionError = String(cause);
     } finally {

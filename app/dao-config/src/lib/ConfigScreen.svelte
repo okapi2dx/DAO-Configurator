@@ -10,8 +10,10 @@
 
   type ConnectionStatus = 'connecting' | 'connected' | 'disconnected' | 'saving' | 'updateMode' | 'stockMode';
   type DaoSettingsReadback = {
+    savedUsbMode?: number;
     atomicHold?: boolean;
     extendedHold?: boolean;
+    defaultIdentity?: boolean;
     boardLed?: boolean;
     turntableLed?: boolean;
     delayMs?: number;
@@ -31,6 +33,8 @@
 
   let {
     keyboard = $bindable<number[]>([]),
+    canReset = $bindable(false),
+    defaultIdentity = $bindable(false),
     boardLed = $bindable(false),
     turntableLed = $bindable(false),
     gamepadSample = null,
@@ -43,6 +47,8 @@
     onFirmwareReconnected
   }: {
     keyboard?: number[];
+    canReset?: boolean;
+    defaultIdentity?: boolean;
     boardLed?: boolean;
     turntableLed?: boolean;
     gamepadSample?: { axis: number; buttons: number } | null;
@@ -75,8 +81,71 @@
 
   const connected = $derived(connectionStatus === 'connected' || connectionStatus === 'saving');
 
+  // Defaults from the V1.00 firmware boot with erased settings.
+  const defaultKeys = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0, 0];
+  function supportsReset(value: DaoSettingsReadback | null): value is DaoSettingsReadback {
+    return !!value && value.persistent && value.maxDelayMs === 100 && value.atomicHold === true &&
+      value.boardLed === true && value.keyboard?.length === defaultKeys.length &&
+      value.debounceMs?.length === 7 && value.releaseMs?.length === 7;
+  }
+
+  export async function resetSettings(): Promise<void> {
+    if (readTask) await readTask;
+    if (connectionStatus !== 'connected' || !supportsReset(readback)) return;
+    const native = window.daoNative;
+    if (!native?.setSS001Deadzone || !native.setSS001Reverse || !native.setSS001Digital ||
+        !native.setSS001Timing || !native.setSS001Keyboard || !native.readSS001Deadzone ||
+        (readback.savedUsbMode !== undefined && !native.setSS001UsbMode)) return;
+
+    connectionStatus = 'saving';
+    statusMessage = tr('本体の設定を初期化しています…', 'Restoring controller settings…');
+    error = '';
+    let state = readback;
+    try {
+      if (state.pulses !== 0) state = await native.setSS001Deadzone(0);
+      if (state.reverse !== false) state = await native.setSS001Reverse(false);
+      if (state.digital !== false) state = await native.setSS001Digital(false);
+      const defaults = [1000, ...Array<number>(15).fill(0)];
+      const timings = [state.gainMilli, state.holdMs, ...state.debounceMs!, ...state.releaseMs!];
+      for (const [field, value] of defaults.entries()) {
+        if (timings[field] !== value) state = await native.setSS001Timing(field, value);
+      }
+      for (const [field, value] of defaultKeys.entries()) {
+        if (state.keyboard?.[field] !== value) state = await native.setSS001Keyboard(field, value);
+      }
+      if (state.delayMs !== 0) await native.setSS001Keyboard(17, 0);
+      const shouldChangeMode = state.savedUsbMode !== undefined &&
+        (state.savedUsbMode !== 0 || !state.defaultIdentity);
+      if (shouldChangeMode) {
+        // Switch last because the firmware disconnects this USB interface.
+        await reconnectInMode(0);
+      }
+      const confirmed = await native.readSS001Deadzone();
+      if (!confirmed || !('pulses' in confirmed) || !supportsReset(confirmed) ||
+          confirmed.pulses !== 0 || confirmed.reverse !== false || confirmed.digital !== false ||
+          confirmed.gainMilli !== 1000 || confirmed.holdMs !== 0 || confirmed.delayMs !== 0 ||
+          !confirmed.debounceMs?.every(value => value === 0) || !confirmed.releaseMs?.every(value => value === 0) ||
+          !defaultKeys.every((value, field) => confirmed.keyboard?.[field] === value) ||
+          (confirmed.savedUsbMode !== undefined && (confirmed.savedUsbMode !== 0 || !confirmed.defaultIdentity))) {
+        throw new Error(tr('初期値を読み戻せませんでした。', 'Could not verify the default settings.'));
+      }
+      applyReadback(confirmed);
+      statusMessage = tr('本体の設定を初期値に戻しました。', 'Controller settings restored to defaults.');
+    } catch (cause) {
+      clearReadback();
+      // Recover the actual current settings, including any writes that completed.
+      connectionStatus = 'connecting';
+      await readDaoSettings(true);
+      const detail = cause instanceof Error ? cause.message : String(cause);
+      error = tr('初期化を完了できませんでした。一部の設定は変更された可能性があります。', 'Reset did not finish. Some settings may have changed.');
+      statusMessage = error + ' ' + detail;
+    }
+  }
+
   function clearReadback(): void {
     readback = null;
+    canReset = false;
+    defaultIdentity = false;
     boardLed = false;
     turntableLed = false;
     keyboard = [];
@@ -86,6 +155,8 @@
 
   function applyReadback(value: DaoSettingsReadback): void {
     readback = value;
+    canReset = supportsReset(value);
+    defaultIdentity = value.defaultIdentity === true;
     boardLed = value.boardLed === true;
     turntableLed = value.turntableLed === true;
     keyboard = value.keyboard ?? [];
@@ -144,6 +215,7 @@
   }
 
   async function readDaoSettings(background = false): Promise<void> {
+    if (connectionStatus === 'saving') return;
     if (readTask) return readTask;
     const read = window.daoNative?.readSS001Deadzone;
     if (!read) {
@@ -179,7 +251,7 @@
           }
           return;
         }
-        if (!background || waitingForFirmwareReconnect || connectionStatus !== 'connected') {
+        if (!background || waitingForFirmwareReconnect || connectionStatus !== 'connected' || defaultIdentity !== (result.defaultIdentity === true)) {
           applyReadback(result);
           statusMessage = '';
           finishFirmwareReconnect();
@@ -197,6 +269,48 @@
     } finally {
       readTask = undefined;
     }
+  }
+
+  async function changeControllerMode(value: string) {
+    if (readTask) await readTask;
+    const mode = Number(value);
+    const native = window.daoNative;
+    if (!native?.setSS001UsbMode || !native.readSS001Deadzone || connectionStatus !== 'connected' ||
+        !['0','1'].includes(value) || readback?.savedUsbMode === undefined ||
+        (readback.savedUsbMode === mode && defaultIdentity === (mode === 0))) return;
+    connectionStatus = 'saving';
+    error = '';
+    statusMessage = tr('コントローラーの再接続を待っています…', 'Waiting for the controller to reconnect…');
+    try {
+      applyReadback(await reconnectInMode(mode));
+      statusMessage = tr('再接続しました。', 'Controller reconnected.');
+    } catch (cause) {
+      clearReadback();
+      connectionStatus = 'disconnected';
+      error = cause instanceof Error ? cause.message : String(cause);
+      statusMessage = error;
+    }
+  }
+
+  async function reconnectInMode(mode: number): Promise<DaoSettingsReadback> {
+    const native = window.daoNative;
+    if (!native?.setSS001UsbMode || !native.readSS001Deadzone) throw new Error('USB mode unavailable');
+    let detail = '';
+    // The old HID handle can disappear before its readback completes.
+    try { await native.setSS001UsbMode(mode); }
+    catch (cause) { detail = cause instanceof Error ? cause.message : String(cause); }
+    const deadline = Date.now() + 20000;
+    while (Date.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 350));
+      try {
+        const state = await native.readSS001Deadzone();
+        if (state && 'savedUsbMode' in state && state.savedUsbMode === mode && state.defaultIdentity === (mode === 0)) {
+          return state;
+        }
+      } catch { /* Windows is still enumerating the device. */ }
+    }
+    const message = tr('切り替え先のモードで再接続を確認できませんでした。', 'Could not confirm reconnection in the selected mode.');
+    throw new Error(detail ? message + ' ' + detail : message);
   }
 
   async function saveSetting(
@@ -242,7 +356,7 @@
         ? tr('本体に保存しました。', 'Saved to the controller.')
         : tr('本体への反映を確認しました。', 'Applied to the controller.');
     } catch (cause) {
-      readback = null;
+      clearReadback();
       connectionStatus = 'disconnected';
       error = cause instanceof Error ? cause.message : String(cause);
       statusMessage = error;
@@ -273,6 +387,17 @@
     <p class="mb-2 text-sm text-muted-foreground">{tr('DAOの自動接続を待っています。', 'Waiting for automatic DAO connection.')}</p>
   {/if}
   <section class="settings-group mb-4">
+    {#if readback?.savedUsbMode !== undefined}
+      <div class="mode-field mode-input"><ToolTipLabel forId="controller-type" label={tr('コントローラーモード', 'Controller Mode')} wrap><p>{tr('接続モードを切り替えます。変更後、自動で再接続します。', 'Changes the controller mode and reconnects automatically.')}</p></ToolTipLabel>
+        <Select.Root type="single" value={String(readback.savedUsbMode)} disabled={connectionStatus !== 'connected'} onValueChange={changeControllerMode}>
+          <Select.Trigger id="controller-type" class="w-[180px]">{readback.savedUsbMode === 0 ? tr('デフォルト','Default') : 'IIDX Entry'}</Select.Trigger>
+          <Select.Content><Select.Group>
+            <Select.Item value="0">{tr('デフォルト','Default')}</Select.Item>
+            <Select.Item value="1">IIDX Entry</Select.Item>
+          </Select.Group></Select.Content>
+        </Select.Root>
+      </div>
+    {/if}
     <div class="mode-field mode-input"><ToolTipLabel forId="input-mode" label={tr('入力モード', 'Input Mode')}><p>{tr('コントローラーをジョイスティックまたはキーボードとして使用します。', 'Use the controller as a joystick or keyboard.')}</p></ToolTipLabel><Select.Root type="single" value={keyboard[0] === 1 ? 'keyboard' : 'joystick'} disabled={keyboard.length !== 17 || connectionStatus !== 'connected'} onValueChange={v => { if (v) void setKeyboard(0, Number(v === 'keyboard')); }}><Select.Trigger class="w-[180px]">{keyboard[0] === 1 ? tr('キーボード', 'Keyboard') : tr('ジョイスティック', 'Joystick')}</Select.Trigger><Select.Content><Select.Group><Select.Item value="joystick">{tr('ジョイスティック', 'Joystick')}</Select.Item><Select.Item value="keyboard">{tr('キーボード', 'Keyboard')}</Select.Item></Select.Group></Select.Content></Select.Root></div>
   </section>
 
@@ -368,7 +493,8 @@
 <style>
   .settings-screen { display: block; }
   .settings-group { padding:14px; border:1px solid var(--border); border-radius:8px; background:var(--card); margin-bottom:12px; }
-  .mode-input { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .mode-input { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .mode-input :global([data-slot="select-trigger"]) { max-width: 100%; }
   .icon-panel-heading { display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:16px; font-weight:650; }
   .setting-field { margin-bottom:4px; }
   @media (max-height: 760px) and (min-width: 681px) {

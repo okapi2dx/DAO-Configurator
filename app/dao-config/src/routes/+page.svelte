@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { Activity, Cpu, Gamepad2, Keyboard, Monitor, RotateCcw, Settings, Sun } from '@lucide/svelte';
+  import * as AlertDialog from '$lib/components/ui/alert-dialog';
   import { Button } from '$lib/components/ui/button';
   import KeyboardBindings from '$lib/KeyboardBindings.svelte';
   import ConfigScreen from '$lib/ConfigScreen.svelte';
@@ -14,8 +15,12 @@
   import { initializeLocale, tr } from '$lib/types/locale.svelte';
 
   type ConnectionStatus = 'connecting' | 'connected' | 'disconnected' | 'saving' | 'updateMode' | 'stockMode';
+  let canReset = $state(false);
+  let resetOpen = $state(false);
   let configScreen = $state<ConfigScreen>();
   let activeTab = $state<'device' | 'settings' | 'chatter' | 'keys' | 'led' | 'monitor' | 'firmware'>('device');
+  let defaultIdentity = $state(false);
+  const normalName = $derived(defaultIdentity ? tr('デフォルトモード', 'Default mode') : 'IIDX Entry Model');
   let connectionStatus = $state<ConnectionStatus>('disconnected');
   let waitingForFirmwareReconnect = $state(false);
   let firmwareReconnected = $state(false);
@@ -38,11 +43,12 @@
   let gamepadSample = $state<{ axis: number; buttons: number } | null>(null);
   const gamepadConnected = $derived(connectionStatus === 'connected' || connectionStatus === 'saving');
   $effect(() => {
-    if (!gamepadConnected) {
-      gamepadSample = null;
-      return;
-    }
-    return window.daoNative?.monitorSS001Gamepad?.(sample => { gamepadSample = sample; });
+    gamepadSample = null;
+    if (!gamepadConnected) return;
+    const connectedAsDefault = defaultIdentity;
+    return window.daoNative?.monitorSS001Gamepad?.(sample => {
+      if (defaultIdentity === connectedAsDefault) gamepadSample = sample;
+    });
   });
   let appVersion = $state('');
 
@@ -87,7 +93,7 @@
     <aside class="app-sidebar sidebar-icon-style">
       <div class="sidebar-label">{tr('デバイス', 'DEVICE')}</div>
       <button class="sidebar-device-card" class:active={visibleTab === 'device'} disabled={!tabsAvailable} type="button" aria-label={tr('ボード情報を表示', 'Show board information')} onclick={() => activeTab = 'device'}>
-        <div class="device-status-row"><span class="device-status-icon" aria-hidden="true"><span class:connected={connectionStatus === 'connected' || connectionStatus === 'saving' || connectionStatus === 'updateMode' || connectionStatus === 'stockMode'} class="status-dot"></span></span><div><div class="status-title">DAO SS001</div><div class="status-subtitle">{connectionStatus === 'connected' || connectionStatus === 'saving' ? 'IIDX Entry Model' : connectionStatus === 'updateMode' ? tr('書き込みモード', 'Update mode') : connectionStatus === 'stockMode' ? tr('純正ファームウェア', 'Stock firmware') : tr('未接続', 'Disconnected')}</div></div></div>
+        <div class="device-status-row"><span class="device-status-icon" aria-hidden="true"><span class:connected={connectionStatus === 'connected' || connectionStatus === 'saving' || connectionStatus === 'updateMode' || connectionStatus === 'stockMode'} class="status-dot"></span></span><div><div class="status-title">DAO SS001</div><div class="status-subtitle">{connectionStatus === 'connected' || connectionStatus === 'saving' ? normalName : connectionStatus === 'updateMode' ? tr('書き込みモード', 'Update mode') : connectionStatus === 'stockMode' ? tr('純正ファームウェア', 'Stock firmware') : tr('未接続', 'Disconnected')}</div></div></div>
       </button>
       <nav class="sidebar-nav" aria-label={tr('メインメニュー', 'Main menu')}>
         <div class="sidebar-label">{tr('設定', 'SETTINGS')}</div>
@@ -98,7 +104,7 @@
         <button class="sidebar-item" class:active={visibleTab === 'chatter'} disabled={!tabsAvailable} onclick={() => activeTab = 'chatter'}><span class="nav-icon" aria-hidden="true"><Activity size={23} /></span><span class="nav-title">{tr('チャタリングテスト', 'Chatter Test')}</span><span class="nav-subtitle">{tr('個別設定・入力エッジ・ログ', 'Per-button settings & input log')}</span></button>
         <button class="sidebar-item" class:active={visibleTab === 'firmware'} disabled={!tabsAvailable} onclick={() => activeTab = 'firmware'}><span class="nav-icon" aria-hidden="true"><Cpu size={23} /></span><span class="nav-title">{tr('ファームウェア', 'Firmware')}</span><span class="nav-subtitle">{tr('更新・書き込み', 'Update & flash')}</span></button>
       </nav>
-      <div class="sidebar-reset"><div class="sidebar-label">{tr('メンテナンス', 'MAINTENANCE')}</div><button class="sidebar-item sidebar-reset-button" disabled title="SS001では非対応"><span class="nav-icon" aria-hidden="true"><RotateCcw size={23} /></span><span class="nav-title">{tr('設定を初期化', 'Reset Config')}</span><span class="nav-subtitle">{tr('すべての設定を初期値に戻す', 'Restore all settings to defaults')}</span></button></div>
+      <div class="sidebar-reset"><div class="sidebar-label">{tr('メンテナンス', 'MAINTENANCE')}</div><button class="sidebar-item sidebar-reset-button" disabled={!canReset || connectionStatus !== 'connected'} onclick={() => resetOpen = true}><span class="nav-icon" aria-hidden="true"><RotateCcw size={23} /></span><span class="nav-title">{tr('設定を初期化', 'Reset Config')}</span><span class="nav-subtitle">{tr('すべての設定を初期値に戻す', 'Restore all settings to defaults')}</span></button></div>
     </aside>
     <section class="app-content">
       {#if visibleTab === 'device'}
@@ -106,23 +112,23 @@
           <div class="device-info-heading">
             <div>
               <p class="device-info-eyebrow">{tr('デバイス', 'DEVICE')}</p>
-              <h2>接続中の基板</h2>
+              <h2>{tr('接続中の基板', 'Connected Board')}</h2>
             </div>
           </div>
           <div class="device-hero-card"><h3>DAO SS001</h3></div>
           <div class="device-info-grid">
             <div class="device-info-card">
               <span>{tr('コントローラーモデル', 'Controller Model')}</span>
-              <strong>IIDX Entry Model</strong>
+              <strong>{gamepadConnected ? normalName : '—'}</strong>
             </div>
             <div class="device-info-card">
-              <span>USB ID（VID / PID）</span>
-              <strong>{(connectionStatus === 'connected' || connectionStatus === 'saving') ? 'VID 0x1CCF　/　PID 0x1018' : connectionStatus === 'updateMode' ? 'VID 0x034C　/　PID 0x0368' : connectionStatus === 'stockMode' ? 'VID 0x1CCF　/　PID 0x8048' : '—'}</strong>
+              <span>{tr('USB ID（VID / PID）', 'USB ID (VID / PID)')}</span>
+              <strong>{(connectionStatus === 'connected' || connectionStatus === 'saving') ? (defaultIdentity ? 'VID 0x034C　/　PID 0x0368' : 'VID 0x1CCF　/　PID 0x1018') : connectionStatus === 'updateMode' ? 'VID 0x034C　/　PID 0x0368' : connectionStatus === 'stockMode' ? 'VID 0x1CCF　/　PID 0x8048' : '—'}</strong>
             </div>
           </div>
         </section>
       {/if}
-      <div style:display={visibleTab === 'settings' ? 'block' : 'none'}><ConfigScreen {gamepadSample} bind:turntableDigital bind:this={configScreen} bind:connectionStatus bind:statusMessage bind:debounceMs bind:releaseMs bind:boardLed bind:turntableLed bind:keyboard active={visibleTab === 'settings'} onFirmwareReconnected={finishFirmwareReconnect} /></div>
+      <div style:display={visibleTab === 'settings' ? 'block' : 'none'}><ConfigScreen {gamepadSample} bind:canReset bind:defaultIdentity bind:turntableDigital bind:this={configScreen} bind:connectionStatus bind:statusMessage bind:debounceMs bind:releaseMs bind:boardLed bind:turntableLed bind:keyboard active={visibleTab === 'settings'} onFirmwareReconnected={finishFirmwareReconnect} /></div>
       <div hidden={visibleTab !== 'led'}>{#if boardLed}<BoardLed {keyboard} {turntableLed} busy={connectionStatus !== 'connected'} save={async (i,v) => { await configScreen?.setKeyboard(i,v); }} />{:else}<Ss001Led notify={message => statusMessage = message} />{/if}</div>
       {#if visibleTab === 'keys'}<KeyboardBindings {keyboard} disabled={connectionStatus !== 'connected'} save={(i,v) => configScreen?.setKeyboard(i,v)} />{/if}
       {#if visibleTab === 'monitor'}<ControllerMonitor {gamepadSample} digital={turntableDigital} />{/if}
@@ -141,6 +147,22 @@
 
 <!-- Original Beef Board shell styles include selectors for unsupported pages. -->
 <!-- svelte-ignore css_unused_selector -->
+<AlertDialog.Root bind:open={resetOpen}>
+  <AlertDialog.Content>
+    <AlertDialog.Header>
+      <AlertDialog.Title>{tr('本体の設定を初期化しますか？', 'Restore controller defaults?')}</AlertDialog.Title>
+      <AlertDialog.Description>{tr('入力、キー割り当て、LEDなどの本体設定が初期値に戻ります。', 'This restores the controller’s input, key bindings, LEDs and other onboard settings.')}</AlertDialog.Description>
+    </AlertDialog.Header>
+    <AlertDialog.Footer>
+      <AlertDialog.Cancel>{tr('キャンセル', 'Cancel')}</AlertDialog.Cancel>
+      <AlertDialog.Action disabled={!canReset || connectionStatus !== 'connected'} onclick={() => {
+        resetOpen = false;
+        void configScreen?.resetSettings();
+      }}>{tr('初期化する', 'Restore defaults')}</AlertDialog.Action>
+    </AlertDialog.Footer>
+  </AlertDialog.Content>
+</AlertDialog.Root>
+
 <style>
 	.app-shell {
 		width: min(1500px, 100%);

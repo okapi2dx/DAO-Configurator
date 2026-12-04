@@ -10,6 +10,7 @@
   let disabled = $state(false);
   let running = $state(false), busy = $state(false);
   let device: HIDDevice | undefined;
+  let nativeRunning = false;
   let buttons = 0, timer = 0;
   const buttonMask = 0x7f;
 
@@ -24,7 +25,10 @@
   function save() {
     localStorage.setItem('ss001-led', JSON.stringify({ invert, disabled }));
     notify(tr('LED設定をPCに保存しました。', 'LED settings saved on this PC.'));
+    if (nativeRunning) void window.daoNative?.updateSS001Led?.(ledFlags()).catch(e => notify(String(e)));
   }
+
+  function ledFlags(): number { return Number(invert) | (Number(disabled) << 1); }
   function setInverted(next: boolean) {
     invert = next;
     save();
@@ -46,6 +50,10 @@
     device = undefined;
     clearTimeout(timer);
     running = false;
+    if (nativeRunning) {
+      nativeRunning = false;
+      try { await window.daoNative?.stopSS001Led?.(); } catch (e) { notify(String(e)); }
+    }
     if (hid) {
       hid.removeEventListener('inputreport', input);
       try { await hid.sendReport(1,new Uint8Array(2)); } catch {}
@@ -55,14 +63,23 @@
   async function start() {
     busy = true;
     try {
+      if (window.daoNative?.startSS001Led) {
+        await window.daoNative.startSS001Led(ledFlags());
+        nativeRunning = true;
+        running = true;
+        return;
+      }
       const devices = await navigator.hid.requestDevice({filters:[
         {vendorId:0x1ccf,productId:0x1018,usagePage:1,usage:4},
-        {vendorId:0xfeed,productId:0,usagePage:1,usage:4}
+        {vendorId:0xfeed,productId:0,usagePage:1,usage:4},
+        {vendorId:0x034c,productId:0x0368,usagePage:1,usage:4}
       ]});
       function hasLedReport(c: HIDCollectionInfo): boolean {
         return !!c.outputReports?.some(r => r.reportId === 1) || !!c.children?.some(hasLedReport);
       }
-      const hid = devices.find(d => d.collections.some(c => c.usagePage === 1 && c.usage === 4 && hasLedReport(c)));
+      const hid = devices.find(d =>
+        (d.vendorId !== 0x034c || d.productName === 'DAO SS001') &&
+        d.collections.some(c => c.usagePage === 1 && c.usage === 4 && hasLedReport(c)));
       if (!hid) throw Error(tr('LED出力対応のSS001が見つかりません。', 'No SS001 with LED output was found.'));
       await hid.open();
       buttons = 0;
@@ -78,7 +95,11 @@
       invert = settings.invert === true;
       disabled = settings.disabled === true;
     } catch {}
-    return () => { void stop(); };
+    const unsubscribe = window.daoNative?.onSS001LedStopped?.(() => {
+      nativeRunning = false;
+      running = false;
+    });
+    return () => { unsubscribe?.(); void stop(); };
   });
 </script>
 <div class="settings-group">

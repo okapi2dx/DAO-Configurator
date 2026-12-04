@@ -3,7 +3,7 @@ declare global {
     daoNative?: {
       getVersion(): Promise<string>;
       probeSS001UpdateDevice(): Promise<{ matchingDevices: number; inputBytes?: number; outputBytes?: number; featureBytes?: number }>;
-      inspectSS001Firmware(): Promise<{
+      inspectSS001Firmware(language?: 'ja' | 'en'): Promise<{
         name: string; recordedBytes: number; applicationBytes: number;
         reservedBytes: number; applicationSha256: string; transferSha256: string;
       } | null>;
@@ -13,9 +13,14 @@ declare global {
       monitorSS001Chatter?: (callback: (sample: number[] | null) => void) => () => void;
       readSS001Deadzone?: () => Promise<DaoSettingsReadback | { updateMode: true } | { stockMode: true } | null>;
       onSS001DevicesChanged?: (callback: () => void) => () => void;
+      startSS001Led?: (flags: number) => Promise<void>;
+      updateSS001Led?: (flags: number) => Promise<void>;
+      stopSS001Led?: () => Promise<void>;
+      onSS001LedStopped?: (callback: () => void) => () => void;
       setSS001Deadzone?: (pulses: number) => Promise<DaoSettingsReadback>;
       setSS001Gain?: (gain: number) => Promise<DaoSettingsReadback>;
       setSS001Reverse?: (reverse: boolean) => Promise<DaoSettingsReadback>;
+      setSS001UsbMode?: (mode: number) => Promise<void>;
       setSS001Digital?: (digital: boolean) => Promise<DaoSettingsReadback>;
       setSS001Keyboard?: (field: number, value: number) => Promise<DaoSettingsReadback>;
       setSS001Timing?: (field: number, value: number) => Promise<DaoSettingsReadback>;
@@ -24,6 +29,7 @@ declare global {
 }
 
 interface DaoSettingsReadback {
+  savedUsbMode?: number;
   pulses: number;
   gain: number;
   persistent: boolean;
@@ -34,6 +40,7 @@ interface DaoSettingsReadback {
   keyboard?: number[];
   atomicHold?: boolean;
   extendedHold?: boolean;
+  defaultIdentity?: boolean;
   boardLed?: boolean;
   turntableLed?: boolean;
   releaseMs?: number[];

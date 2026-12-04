@@ -1,4 +1,4 @@
-﻿param([switch]$AllowStockStatus,[switch]$FlashUpdateDevice,[switch]$ExperimentalUpdate32,[switch]$TestUpdateCodec,[switch]$TestUpdateInput,[switch]$ProbeUpdateDevice,[ValidateRange(-1,50)][int]$Pulses=-1,[ValidateRange(-1,20)][int]$Gain=-1,[switch]$MonitorPhases,[switch]$MonitorGamepad,[switch]$MonitorChatter,[ValidateRange(-1,1)][int]$ReverseDirection=-1,[ValidateRange(-1,1)][int]$DigitalMode=-1,[switch]$MeasureScan,[switch]$SampleRam,[switch]$TestTimingCodec,[switch]$CheckRamRetention,[ValidateRange(-1,15)][int]$TimingField=-1,[ValidateRange(-1,2000)][int]$TimingValue=-1,[ValidateRange(-1,17)][int]$KeyboardField=-1,[ValidateRange(-1,231)][int]$KeyboardValue=-1)
+﻿param([ValidateRange(-1,1)][int]$UsbMode=-1,[switch]$AllowStockStatus,[switch]$FlashUpdateDevice,[switch]$ExperimentalUpdate32,[switch]$TestUpdateCodec,[switch]$TestUpdateInput,[switch]$ProbeUpdateDevice,[ValidateRange(-1,50)][int]$Pulses=-1,[ValidateRange(-1,20)][int]$Gain=-1,[switch]$MonitorPhases,[switch]$MonitorGamepad,[switch]$MonitorChatter,[ValidateRange(-1,1)][int]$ReverseDirection=-1,[ValidateRange(-1,1)][int]$DigitalMode=-1,[switch]$MeasureScan,[switch]$SampleRam,[switch]$TestTimingCodec,[switch]$CheckRamRetention,[ValidateRange(-1,15)][int]$TimingField=-1,[ValidateRange(-1,2000)][int]$TimingValue=-1,[ValidateRange(-1,17)][int]$KeyboardField=-1,[ValidateRange(-1,231)][int]$KeyboardValue=-1,[ValidateRange(-1,3)][int]$ControlLed=-1)
 $ErrorActionPreference='Stop'
 Add-Type -TypeDefinition @"
 using System;
@@ -42,6 +42,53 @@ public static class Ss001Deadzone {
     if(sample==previous)continue;
     previous=sample;
     Console.WriteLine(axis+","+buttons);
+   }
+  }
+ }
+ public static bool HasGamepadLed(SafeFileHandle handle) {
+  IntPtr data;
+  if(!HidD_GetPreparsedData(handle,out data))return false;
+  try {
+   Caps caps;
+   return HidP_GetCaps(data,out caps)==0x00110000 && caps.UsagePage==1 &&
+     caps.Usage==4 && caps.InputReportByteLength==6 && caps.OutputReportByteLength==3;
+  } finally { HidD_FreePreparsedData(data); }
+ }
+ public static void ControlGamepadLed(string path,int flags) {
+  const uint overlapped=0x40000000;
+  using(var input=CreateFile(path,0x80000000,3,IntPtr.Zero,3,overlapped,IntPtr.Zero))
+  using(var output=CreateFile(path,0x40000000,3,IntPtr.Zero,3,overlapped,IntPtr.Zero)) {
+   if(input.IsInvalid || output.IsInvalid)throw new IOException("SS001 LED interface is unavailable.");
+   using(var reader=new FileStream(input,FileAccess.Read,1,true))
+   using(var writer=new FileStream(output,FileAccess.Write,1,true)) {
+    var command=System.Threading.Tasks.Task.Run(()=>Console.ReadLine());
+    var report=new byte[6];
+    var pending=reader.BeginRead(report,0,report.Length,null,null);
+    int buttons=0;
+    bool ready=false;
+    try {
+     while(true) {
+      if(command.IsCompleted) {
+       string line=command.GetAwaiter().GetResult();
+       if(line==null)break;
+       int value;
+       if(Int32.TryParse(line,out value) && value>=0 && value<=3)flags=value;
+       command=System.Threading.Tasks.Task.Run(()=>Console.ReadLine());
+      }
+      if(pending.IsCompleted) {
+       if(reader.EndRead(pending)!=report.Length)break;
+       if(report[0]==1)buttons=report[3]&127;
+       pending=reader.BeginRead(report,0,report.Length,null,null);
+      }
+      int mask=(flags&2)!=0 ? 0 : buttons^((flags&1)!=0 ? 127 : 0);
+      SendUpdateReport(writer,output,new byte[]{1,(byte)mask,0});
+      if(!ready){Console.WriteLine("ready");ready=true;}
+      Thread.Sleep(4);
+     }
+    } finally {
+     CancelIoEx(input,IntPtr.Zero);
+     try {SendUpdateReport(writer,output,new byte[]{1,0,0});} catch(IOException) {}
+    }
    }
   }
  }
@@ -209,7 +256,7 @@ public static class Ss001Deadzone {
   var a=new Attr();a.Size=Marshal.SizeOf(typeof(Attr));
   if(!HidD_GetAttributes(h,ref a))return false;
   if(a.VersionNumber==0x9669 || a.VersionNumber==0x966a || a.VersionNumber==0x966b || (a.VersionNumber==0x966c || a.VersionNumber==0x966d || a.VersionNumber==0x966e || a.VersionNumber==0x966f || a.VersionNumber==0x9670 || a.VersionNumber==0x9671 || a.VersionNumber==0x9672 || a.VersionNumber==0x9673 || a.VersionNumber==0x9674 || a.VersionNumber==0x9675)){
-   if(!((a.VendorID==0xfeed && a.ProductID==0) || (a.VendorID==0x1ccf && a.ProductID==0x1018)))return false;
+   if(!((a.VendorID==0x034c && a.ProductID==0x0368 && a.VersionNumber==0x9675) || (a.VendorID==0xfeed && a.ProductID==0) || (a.VendorID==0x1ccf && a.ProductID==0x1018)))return false;
   }else if(a.VendorID!=0x1ccf || a.ProductID!=0x8048 ||
      (a.VersionNumber<0x9651 || (a.VersionNumber>0x9665 && a.VersionNumber!=0x9667 && a.VersionNumber!=0x9668)))return false;
   IntPtr p;if(!HidD_GetPreparsedData(h,out p))return false;
@@ -240,15 +287,18 @@ public static class Ss001Deadzone {
   if(a.VersionNumber==0x9667 || a.VersionNumber==0x9668 || a.VersionNumber==0x9669 || a.VersionNumber==0x966a || a.VersionNumber==0x966b || (a.VersionNumber==0x966c || a.VersionNumber==0x966d || a.VersionNumber==0x966e || a.VersionNumber==0x966f || a.VersionNumber==0x9670 || a.VersionNumber==0x9671 || a.VersionNumber==0x9672 || a.VersionNumber==0x9673 || a.VersionNumber==0x9674 || a.VersionNumber==0x9675)){
     bool hasMode=a.VersionNumber==0x9669 || a.VersionNumber==0x966a || a.VersionNumber==0x966b || (a.VersionNumber==0x966c || a.VersionNumber==0x966d || a.VersionNumber==0x966e || a.VersionNumber==0x966f || a.VersionNumber==0x9670 || a.VersionNumber==0x9671 || a.VersionNumber==0x9672 || a.VersionNumber==0x9673 || a.VersionNumber==0x9674 || a.VersionNumber==0x9675);
    int[] keyboard=null;
+   bool unified=(b[20]&0xfc)==0x40 && DelayValue(b[22])>=0 && a.VersionNumber==0x9675;
+   int savedMode=(b[20]>>1)&1;
+   if(unified)b[20]&=1;
    int delay=DelayValue(b[22]);
    if(hasMode && (b[22]==0xc9 || delay>=0)){
     keyboard=UnpackKeyboard(b);
     if(keyboard==null)return null;
    }
    var timing=ParseTimingFields(b,hasMode);
-    if(hasMode && (b[20]!=1 || b[21]!=1 || a.VendorID!=0x1ccf || a.ProductID!=0x1018))return null;
+    if(hasMode && (b[20]!=1 || b[21]!=1 || !((a.VendorID==0x1ccf && a.ProductID==0x1018) || (a.VendorID==0x034c && a.ProductID==0x0368 && a.VersionNumber==0x9675))))return null;
    if(timing==null || timing[0]/100!=gain)return null;
-    var values=new int[6+timing.Length+(keyboard==null?0:17)+(delay>=0?1:0)];
+    var values=new int[6+timing.Length+(keyboard==null?0:17)+(delay>=0?1:0)+(unified?1:0)];
    values[0]=b[5];values[1]=gain;values[2]=phases;values[3]=reverse;values[4]=digital;values[5]=-1;
    Array.Copy(timing,0,values,6,timing.Length);
    if((a.VersionNumber==0x9673 || a.VersionNumber==0x9674 || a.VersionNumber==0x9675) && keyboard!=null){
@@ -257,6 +307,7 @@ public static class Ss001Deadzone {
    }
    if(keyboard!=null)Array.Copy(keyboard,0,values,6+timing.Length,17);
    if(delay>=0)values[39]=delay;
+   if(unified)values[40]=savedMode;
    return values;
   }
   int scanCount=a.VersionNumber>=0x9663 ? b[10] : -1;
@@ -280,6 +331,7 @@ public static class Ss001Deadzone {
   return keys;
  }
  static byte[] DecodeChatter(byte[] b) {
+  if(b.Length==65 && DelayValue(b[22])>=0 && (b[20]&0xfc)==0x40)b[20]&=1;
   if(b.Length==65 && (b[22]==0xc9 || DelayValue(b[22])>=0) && UnpackKeyboard(b)==null)return null;
   if(b.Length!=65 || b[0]!=0 || b[1]!=0x44 || b[2]!=0x5a || b[3]!=0x50 || b[4]!=0x31 ||
      (b[22]!=0xc7 && b[22]!=0xc8))return null;
@@ -337,6 +389,13 @@ public static class Ss001Deadzone {
    for(int bit=0;bit<8;bit++) crc=((crc<<1)^((crc&0x8000)!=0?0x1021:0))&0xffff;
   }
   b[63]=(byte)crc;b[64]=(byte)(crc>>8);
+ }
+ public static int SendMode(SafeFileHandle h,int mode,int pulses){
+  if(mode<0 || mode>1)return 87;
+  var b=CreateSettingsFrame(pulses);
+  b[7]=0x4d;b[17]=(byte)mode;b[18]=0;
+  FinishSettingsFrame(b);
+  return HidD_SetFeature(h,b,b.Length)?0:Marshal.GetLastWin32Error();
  }
  public static int SendKeyboard(SafeFileHandle h,int field,int value,int pulses){
   if(field<0 || field>17 || value<0 || value>(field==0?1:field==17?100:231))return 87;
@@ -447,7 +506,7 @@ if($ProbeUpdateDevice -or $FlashUpdateDevice){
   try {
    if(!$device.IsInvalid){
     $caps=[Ss001Deadzone]::UpdateCaps($device)
-    if($null -ne $caps -and $caps[0] -eq 1 -and $caps[1] -eq 4){
+    if($null -ne $caps -and $caps[0] -eq 1 -and $caps[1] -eq 4 -and $caps[2] -eq 49 -and $caps[3] -eq 49 -and $caps[4] -eq 49){
      [pscustomobject]@{Path=$devicePath;Caps=$caps}
     }
    }
@@ -482,7 +541,7 @@ if($TestTimingCodec){
 }
 if(($KeyboardField -ge 0) -ne ($KeyboardValue -ge 0) -or ($KeyboardField -eq 0 -and $KeyboardValue -gt 1)){throw 'Invalid keyboard field/value'}
 if(($TimingField -ge 0) -ne ($TimingValue -ge 0)){throw 'Timing field and value must be supplied together'}
-if((($TimingField -eq 1 -and $TimingValue -gt 500) -or ($TimingField -gt 1 -and $TimingValue -gt 255)) -or @(@($Pulses,$Gain,$ReverseDirection,$DigitalMode,$TimingField,$KeyboardField) | Where-Object {$_ -ge 0}).Count -gt 1){throw 'Invalid settings request'}
+if((($TimingField -eq 1 -and $TimingValue -gt 500) -or ($TimingField -gt 1 -and $TimingValue -gt 255)) -or @(@($Pulses,$Gain,$ReverseDirection,$DigitalMode,$TimingField,$KeyboardField,$UsbMode) | Where-Object {$_ -ge 0}).Count -gt 1){throw 'Invalid settings request'}
 if(($CheckRamRetention -or $SampleRam -or $MeasureScan -or $MonitorPhases) -and $TimingField -ge 0){throw 'Diagnostics must run independently of timing writes'}
 function Wait-Ss001Settings($Handle, [int]$ExpectedPulses, [Nullable[int]]$ExpectedGain, [Nullable[int]]$ExpectedReverse, [Nullable[int]]$ExpectedDigital) {
  for($attempt=0;$attempt -lt 80;$attempt++){
@@ -496,22 +555,28 @@ function Wait-Ss001Settings($Handle, [int]$ExpectedPulses, [Nullable[int]]$Expec
   }
  }
 }
-if($MonitorGamepad){
- $gamepadPattern='(\\\\\?\\HID#VID_(?:1CCF&PID_1018|FEED&PID_0000)[^\r\n]*)'
+if($MonitorGamepad -or $ControlLed -ge 0){
+ $gamepadPattern='(\\\\\?\\HID#VID_(?:1CCF&PID_1018|034C&PID_0368|FEED&PID_0000)[^\r\n]*)'
  $gamepads=@(& (Join-Path $env:SystemRoot 'System32\pnputil.exe') /enum-interfaces /enabled |
   Select-String $gamepadPattern | ForEach-Object {$_.Matches[0].Groups[1].Value.Trim()} |
   Where-Object {$_ -match '#\{4d1e55b2-f16f-11cf-88cb-001111000030\}$'} | Sort-Object -Unique)
  $matching=@(foreach($devicePath in $gamepads){
   $device=[Ss001Deadzone]::CreateFile($devicePath,0,3,[IntPtr]::Zero,3,0,[IntPtr]::Zero)
-  try {if(!$device.IsInvalid -and [Ss001Deadzone]::IsGamepad($device)){$devicePath}} finally {$device.Dispose()}
+  try {
+   if(!$device.IsInvalid){
+    $isMatch=if($ControlLed -ge 0){[Ss001Deadzone]::HasGamepadLed($device)}else{[Ss001Deadzone]::IsGamepad($device)}
+    if($isMatch){$devicePath}
+   }
+  } finally {$device.Dispose()}
  })
  if($matching.Count -eq 1){
+  if($ControlLed -ge 0){[Ss001Deadzone]::ControlGamepadLed($matching[0],$ControlLed);return}
   $device=[Ss001Deadzone]::CreateFile($matching[0],2147483648L,3,[IntPtr]::Zero,3,0,[IntPtr]::Zero)
   try {if(!$device.IsInvalid){[Ss001Deadzone]::MonitorGamepad($device)}} finally {$device.Dispose()}
  }
  return
 }
-$pattern='(\\\\\?\\HID#VID_(?:1CCF&PID_(?:8048|1018)|FEED&PID_0000)(?:&MI_00)?[^\r\n]*)'
+$pattern='(\\\\\?\\HID#VID_(?:1CCF&PID_(?:8048|1018)|034C&PID_0368|FEED&PID_0000)(?:&MI_00)?[^\r\n]*)'
 $paths=@(& (Join-Path $env:SystemRoot 'System32\pnputil.exe') /enum-interfaces /enabled |
  Select-String $pattern | ForEach-Object {$_.Matches[0].Groups[1].Value.Trim()} |
  Where-Object {$_ -match '#\{4d1e55b2-f16f-11cf-88cb-001111000030\}$'} | Sort-Object -Unique)
@@ -549,7 +614,7 @@ try {
   }
  }
  if($MonitorPhases){
-  if(@(@($Pulses,$Gain,$ReverseDirection,$DigitalMode,$TimingField,$KeyboardField) |
+  if(@(@($Pulses,$Gain,$ReverseDirection,$DigitalMode,$TimingField,$KeyboardField,$UsbMode) |
       Where-Object {$_ -ge 0}).Count){throw 'Phase monitor is read-only'}
   $failedReads=0
   while($failedReads -lt 50){
@@ -653,12 +718,22 @@ try {
  if($KeyboardField -ge 0 -and ($current.Length -lt 39 -or (22+$KeyboardField) -ge $current.Length -or $KeyboardValue -lt 0)){
   '{"error":"unsupported-keyboard"}';return
  }
+ if($UsbMode -ge 0 -and $current.Length -ne 41){throw "Unsupported USB mode selection"}
  if($current.Length -ge 15){
   # Convert the legacy sensitivity request on the PC and reuse the fine-setting protocol.
   if($Gain -ge 0){
    $TimingField=0
    $TimingValue=$Gain*100
    $Gain=-1
+  }
+  # A mode change detaches this interface. The caller verifies the saved mode
+  # and identity on a newly opened device.
+  if($UsbMode -ge 0){
+   if($current[40] -ne $UsbMode){
+    $writeError=[Ss001Deadzone]::SendMode($handle,$UsbMode,$current[0])
+    if($writeError -ne 0){@{error='write';win32=$writeError}|ConvertTo-Json -Compress;return}
+   }
+   '{"usbModeAccepted":true}';return
   }
   # Verify the complete settings snapshot.
   $expected=$current.Clone()
@@ -688,8 +763,9 @@ try {
    }
    if(!$verified){'{"error":"unverified"}';return}
   }
-  $result=@{atomicHold=([Ss001Deadzone]::Revision($handle) -in @(0x9673,0x9674,0x9675));boardLed=([Ss001Deadzone]::Revision($handle) -in @(0x966d,0x966e,0x966f,0x9670,0x9671,0x9672,0x9673,0x9675));turntableLed=([Ss001Deadzone]::Revision($handle) -in @(0x966e,0x966f,0x9670,0x9671,0x9672,0x9673,0x9675));extendedHold=([Ss001Deadzone]::Revision($handle) -in @(0x966f,0x9670,0x9671,0x9672,0x9673,0x9674,0x9675));pulses=$current[0];gain=$current[1];sensorAB=$current[2];reverse=$current[3];digital=$current[4];persistent=[Ss001Deadzone]::Persistent($handle);gainMilli=$current[6];holdMs=$current[7];debounceMs=@($current[8..14])}
-  if($current.Length -eq 40){
+  $result=@{defaultIdentity=($qualified[0] -match 'VID_034C&PID_0368');atomicHold=([Ss001Deadzone]::Revision($handle) -in @(0x9673,0x9674,0x9675));boardLed=([Ss001Deadzone]::Revision($handle) -in @(0x966d,0x966e,0x966f,0x9670,0x9671,0x9672,0x9673,0x9675));turntableLed=([Ss001Deadzone]::Revision($handle) -in @(0x966e,0x966f,0x9670,0x9671,0x9672,0x9673,0x9675));extendedHold=([Ss001Deadzone]::Revision($handle) -in @(0x966f,0x9670,0x9671,0x9672,0x9673,0x9674,0x9675));pulses=$current[0];gain=$current[1];sensorAB=$current[2];reverse=$current[3];digital=$current[4];persistent=[Ss001Deadzone]::Persistent($handle);gainMilli=$current[6];holdMs=$current[7];debounceMs=@($current[8..14])}
+  if($current.Length -eq 41){$result.savedUsbMode=$current[40]}
+  if($current.Length -ge 40){
    $result.delayMs=$current[39]
    $result.maxDelayMs=if([Ss001Deadzone]::Revision($handle) -in @(0x9672,0x9673,0x9674,0x9675)){100}else{50}
   }
@@ -731,7 +807,7 @@ try {
   $current=Wait-Ss001Settings $handle $targetPulses -ExpectedGain $targetGain -ExpectedReverse $targetReverse -ExpectedDigital $targetDigital
   if($null -eq $current){'{"error":"unverified"}';return}
  }
- $result=@{atomicHold=([Ss001Deadzone]::Revision($handle) -in @(0x9673,0x9674,0x9675));boardLed=([Ss001Deadzone]::Revision($handle) -in @(0x966d,0x966e,0x966f,0x9670,0x9671,0x9672,0x9673,0x9675));turntableLed=([Ss001Deadzone]::Revision($handle) -in @(0x966e,0x966f,0x9670,0x9671,0x9672,0x9673,0x9675));extendedHold=([Ss001Deadzone]::Revision($handle) -in @(0x966f,0x9670,0x9671,0x9672,0x9673,0x9674,0x9675));pulses=$current[0];gain=$current[1];sensorAB=$current[2];reverse=$current[3];digital=$current[4];persistent=[Ss001Deadzone]::Persistent($handle)}
+ $result=@{defaultIdentity=($qualified[0] -match 'VID_034C&PID_0368');atomicHold=([Ss001Deadzone]::Revision($handle) -in @(0x9673,0x9674,0x9675));boardLed=([Ss001Deadzone]::Revision($handle) -in @(0x966d,0x966e,0x966f,0x9670,0x9671,0x9672,0x9673,0x9675));turntableLed=([Ss001Deadzone]::Revision($handle) -in @(0x966e,0x966f,0x9670,0x9671,0x9672,0x9673,0x9675));extendedHold=([Ss001Deadzone]::Revision($handle) -in @(0x966f,0x9670,0x9671,0x9672,0x9673,0x9674,0x9675));pulses=$current[0];gain=$current[1];sensorAB=$current[2];reverse=$current[3];digital=$current[4];persistent=[Ss001Deadzone]::Persistent($handle)}
  if($current.Length -eq 15){$result.gainMilli=$current[6];$result.holdMs=$current[7];$result.debounceMs=@($current[8..14])}
  $result|ConvertTo-Json -Compress
 } finally {$handle.Dispose()}

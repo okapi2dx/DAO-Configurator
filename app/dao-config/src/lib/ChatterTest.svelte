@@ -706,7 +706,7 @@
 					<div class="wave-actions">
 						<div class="wave-mode" role="group" aria-label={tr('波形の表示', 'Waveform display')}>
 							<button type="button" class:wave-mode-selected={waveMode === 'before'} aria-pressed={waveMode === 'before'} onclick={() => { if (waveMode !== 'before') measurementEdges = []; waveMode = 'before'; }}>{tr('抑制前', 'Before suppression')}</button>
-							<button type="button" title="抑制後は参考表示です" class:wave-mode-selected={waveMode === 'after'} aria-pressed={waveMode === 'after'} onclick={() => { if (waveMode !== 'after') measurementEdges = []; waveMode = 'after'; }}>{tr('抑制後', 'After suppression')}</button>
+							<button type="button" title={tr('抑制後は参考表示です', 'Suppressed waveform is shown for reference')} class:wave-mode-selected={waveMode === 'after'} aria-pressed={waveMode === 'after'} onclick={() => { if (waveMode !== 'after') measurementEdges = []; waveMode = 'after'; }}>{tr('抑制後', 'After suppression')}</button>
 						</div>
 					{#if detailView}
   <button type="button" class="wave-detail-button" onclick={closeLogDetail}>{tr('戻る', 'Back')}</button>
