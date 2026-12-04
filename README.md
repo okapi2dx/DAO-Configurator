@@ -2,6 +2,12 @@
 
 DAO SS001 IIDX Entry Model向けのWindows x64 Portableアプリとファームウェア配布ファイルです。
 
+## 対応基板
+
+DAOコントローラーの **SS001 V0.4 基板**に対応しています。お使いの基板が対象かどうかは、写真のように基板上に印字された `SS001 V0.4` を確認してください。入力やLEDの設定を変更するには、SS001用の対応ファームウェアが必要です。
+
+![基板上に SS001 V0.4 と印字されたDAOコントローラーの基板](docs/images/dao-ss001-v04.jpg)
+
 ## ビルド
 
 Windows 64-bit、Node.js 24.x、npm、Python 3、PowerShellが必要です。
